@@ -1,0 +1,53 @@
+partdown 3
+assembly "Wysuwana listwa pod biurko" {
+  param keeper_x = 100 mm in 7..100 mm "Odległość zaczepów od środka"
+
+  use rail_r = part("rail.part")
+  use rail_l = part("rail.part", mirror: yz)
+  use carriage = part("carriage.part")
+  use strip = part("strip.part")
+  use keeper_r = part("keeper.part")
+  use keeper_l = part("keeper.part")
+  use bumper_r = part("bumper.part")
+  use bumper_l = part("bumper.part", mirror: yz)
+  use bolts_r = part("screw.part", copies: 2)
+  use bolts_l = part("screw.part", copies: 2)
+  use nuts_r = part("nut.part", copies: 2)
+  use nuts_l = part("nut.part", copies: 2)
+  use wood_r = part("wood_screw.part", seat: 4 mm, copies: 3)
+  use wood_l = part("wood_screw.part", seat: 4 mm, copies: 3)
+  use long_r = part("wood_screw.part", length: 30 mm, seat: 18 mm, copies: 5)
+  use long_l = part("wood_screw.part", length: 30 mm, seat: 18 mm, copies: 5)
+  use wood_stop_r = part("wood_screw.part", copies: 2)
+  use wood_stop_l = part("wood_screw.part", copies: 2)
+
+  // z = 0 is the desk's underside, and y = 0 the rails' front ends.
+  // The left side is a mirror image, so its frame faces the other way.
+  frame desk_left = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  joint right_rail = fixed(world, rail_r.zero, same_way: true)
+  joint left_rail = fixed(desk_left, rail_l.zero, same_way: true)
+  joint right_stop = fixed(world, bumper_r.zero, same_way: true)
+  joint left_stop = fixed(desk_left, bumper_l.zero, same_way: true)
+
+  // The tray slides out toward the user. At 0 it is tucked away, against the rear stops.
+  frame home = place(origin: [0, 59.8 mm, 4 mm - rail_r.roof], z: [0, -1, 0], x: [1, 0, 0])
+  joint pull = prismatic(home, carriage.slide, same_way: true, limit: 0..119.6 mm, at: 119.6 mm)
+  pose closed = [pull: 0 mm]
+  pose open = [pull: 119.6 mm]
+
+  joint strip_seat = fixed(carriage.seat, strip.back)
+
+  // The strip sticks out 1.5 mm, so the keepers clamp it to the back wall.
+  joint keeper_right = fixed(carriage.front, keeper_r.back, offset_a: place(origin: [keeper_x, 0, 1.5 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint keeper_left = fixed(carriage.front, keeper_l.back, offset_a: place(origin: [-keeper_x, 0, 1.5 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint bolt_right = fixed(keeper_r.bolt_seats, bolts_r.under)
+  joint bolt_left = fixed(keeper_l.bolt_seats, bolts_l.under)
+  joint nut_right = fixed(keeper_r.nut_seats, nuts_r.face, same_way: true)
+  joint nut_left = fixed(keeper_l.nut_seats, nuts_l.face, same_way: true)
+  joint screws_right = fixed(rail_r.screw_seats, wood_r.under)
+  joint screws_left = fixed(rail_l.screw_seats, wood_l.under)
+  joint long_right = fixed(rail_r.long_seats, long_r.under)
+  joint long_left = fixed(rail_l.long_seats, long_l.under)
+  joint screws_stop_right = fixed(bumper_r.screw_seats, wood_stop_r.under)
+  joint screws_stop_left = fixed(bumper_l.screw_seats, wood_stop_l.under)
+}

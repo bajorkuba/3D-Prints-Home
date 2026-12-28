@@ -1,0 +1,61 @@
+partdown 3
+part "Ramka wysuwana" {
+  material "PETG"
+  color "#efeae0"
+  made by print(walls: 6, infill: 100, layer: 0.3 mm)
+  or made by print(walls: 6, infill: 100, layer: 0.3 mm), material "PLA", warning "Trzymaj z dala od ciepła: PLA mięknie przy ok. 55 °C."
+
+  param tall = 30 mm in 26..30 mm "Wysokość ramki"
+  param foot = 13 mm in 10..14 mm "Grubość ślizgu"
+
+  // Wysokie boki; z tyłu dwa ramiona, które trzymają się szyn przy pełnym wysuwie.
+  sketch body_plan on xy {
+    all = rect(188 mm, 250 mm, center: [0, 62 mm])
+    gap = rect(168 mm, 90 mm, center: [0, 173 mm], corner: 8 mm)
+    outline = all - gap
+  }
+  body = extrude(body_plan, tall)
+
+  // Płaskie ślizgi, które wchodzą w szyny.
+  sketch foot_plan on xy {
+    outline = rect(20 mm, 250 mm, center: [95.5 mm, 62 mm]) + rect(20 mm, 250 mm, center: [-95.5 mm, 62 mm])
+  }
+  feet = extrude(foot_plan, foot)
+
+  // why: garby zahaczają o zderzaki szyn i trzymają tył pod stropem szyny.
+  sketch hump_plan on yz(90 mm) { outline = polygon([[140 mm, 7 mm], [187 mm, 7 mm], [187 mm, 20.7 mm], [184 mm, 22.5 mm], [173 mm, 22.5 mm], [173 mm, 18.5 mm], [152 mm, 10 mm], [140 mm, 10 mm]]) }
+  hump = extrude(hump_plan, 15.5 mm)
+  // Ścięty narożnik omija zaokrąglenie szyny.
+  sketch hump_trim_plan on xz(-130 mm) { outline = polygon([[107 mm, 16.4 mm], [105.5 mm, 17.9 mm], [100.4 mm, 23 mm], [107 mm, 23 mm]]) }
+  hump_trim = cut(hump_trim_plan, depth: 60 mm)
+  hump_left = mirror(hump + hump_trim, across: yz)
+
+  // Ramiona schodzą do wysokości garbów, żeby nie było karbu.
+  sketch tail_plan on yz { outline = polygon([[125 mm, tall + 1 mm], [125 mm, tall], [165 mm, 22.5 mm], [188 mm, 22.5 mm], [188 mm, tall + 1 mm]]) }
+  tail = cut(tail_plan)
+
+  // Otwór na kosz ze skosem, na którym kosz siada i zaciska worek.
+  sketch bin_plan on body.top { outline = rect(168 mm, 148 mm, center: [0, 26 mm], corner: 20.5 mm) }
+  bin_opening = cut(bin_plan)
+  bin_seat = chamfer(edges(body.top, bin_opening.walls), 5 mm)
+
+  // Śruby M4, które trzymają przód; łby schowane za ścianą kosza.
+  sketch bolt_plan on xz(64 mm) { outline = repeat(circle(d: 4.4 mm), at: grid(center: [0, 11 mm], count: [3, 2], step: [60 mm, 8 mm])) }
+  bolt_holes = cut(bolt_plan, depth: 40 mm)
+  sketch head_plan on xz(51.5 mm) { outline = repeat(circle(d: 7.8 mm), at: grid(center: [0, 11 mm], count: [3, 2], step: [60 mm, 8 mm])) }
+  bolt_heads = cut(head_plan, depth: 20 mm)
+
+  // Faza ślizgów: omija zaokrąglenie w szynie i rozlaną pierwszą warstwę.
+  low_edge = chamfer(edges(body.bottom, feet.sides, near: [105.5 mm, 0, 0]) + edges(body.bottom, feet.sides, near: [-105.5 mm, 0, 0]), 4.6 mm)
+
+  frame glide = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame bin_place = place(origin: [0, 26 mm, tall + 2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame nose_place = place(origin: [0, 0, tall], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, -62 mm])
+  frame b1 = place(origin: [-60 mm, -51.5 mm, 7 mm], z: [0, 1, 0])
+  frame b2 = place(origin: [0, -51.5 mm, 7 mm], z: [0, 1, 0])
+  frame b3 = place(origin: [60 mm, -51.5 mm, 7 mm], z: [0, 1, 0])
+  frame b4 = place(origin: [-60 mm, -51.5 mm, 15 mm], z: [0, 1, 0])
+  frame b5 = place(origin: [0, -51.5 mm, 15 mm], z: [0, 1, 0])
+  frame b6 = place(origin: [60 mm, -51.5 mm, 15 mm], z: [0, 1, 0])
+}

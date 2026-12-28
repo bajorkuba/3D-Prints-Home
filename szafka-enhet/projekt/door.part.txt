@@ -1,0 +1,18 @@
+partdown 3
+part "Drzwi z lustrem (makieta)" {
+  material "Chipboard" (density: 650 kg/m3)
+  color "#f3f3f0"
+  bought
+  designation ""
+  // rough: pokazany tylko dolny pas drzwi.
+  param width = 197 mm in 100..450 mm "Szerokość drzwi"
+  param door_t = 16 mm in 12..30 mm "Grubość razem z lustrem"
+  param mirror_t = 4 mm in 0..8 mm "Grubość lustra"
+  param shown = 32 mm in 20..900 mm "Pokazana wysokość"
+  sketch board_plan on xy { board = rect(width, door_t - mirror_t, center: [0, -(door_t - mirror_t) / 2]) }
+  board = extrude(board_plan, shown)
+  sketch mirror_plan on board.front { glass = rect(width, shown, center: [0, shown / 2]) }
+  glass = extrude(mirror_plan, mirror_t)
+  color glass "#bcd3dc"
+  frame edge = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

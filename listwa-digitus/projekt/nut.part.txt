@@ -1,0 +1,9 @@
+partdown 3
+part "Nakrętka M4" {
+  bought
+  material "304 stainless"
+  designation "ISO 4032 M4"
+  sketch plan on xy { hex = ngon(6, across: 7 mm) - circle(d: 4 mm) }
+  hex = extrude(plan, 3.2 mm)
+  frame face = place(origin: [0, 0, -6 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

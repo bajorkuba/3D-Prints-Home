@@ -1,0 +1,34 @@
+partdown 3
+part "Płyta gridfinity" {
+  material "PETG"
+  color "#c9cfcc"
+  made by print(walls: 2, infill: 15)
+  or made by print(walls: 2, infill: 15), material "PLA"
+
+  param nx: count = 4 in 1..6 "Pola w szerokości"
+  param ny: count = 3 in 1..6 "Pola w głębokości"
+  param pad_l = 14 mm in 0..42 mm "Margines z lewej"
+  param pad_r = 0 mm in 0..42 mm "Margines z prawej"
+  param pad_f = 10 mm in 0..42 mm "Margines z przodu"
+  param pad_b = 0 mm in 0..42 mm "Margines z tyłu"
+  // why: standard gridfinity, pole 42 mm. Nie zmieniaj, bo pojemniki przestaną pasować.
+  let cell = 42 mm
+  let high = 4.4 mm
+  let w = nx * cell + pad_l + pad_r
+  let d = ny * cell + pad_f + pad_b
+
+  sketch plan on xy { outline = rect(w, d, center: [(nx * cell + pad_r - pad_l) / 2, (ny * cell + pad_b - pad_f) / 2]) }
+  plate = extrude(plan, high)
+
+  // Każde pole to trzy stopnie: skos, pion i dolny skos stopki pojemnika.
+  let places = grid(center: [nx * cell / 2, ny * cell / 2], count: [nx, ny], step: [cell, cell])
+  sketch top_plan on xy(high) { cells = repeat(rect(41.5 mm, 41.5 mm, corner: 3.75 mm), at: places) }
+  top_slope = cut(top_plan, depth: 1.9 mm, draft: 45 deg)
+  sketch mid_plan on xy(high - 1.85 mm) { cells = repeat(rect(37.7 mm, 37.7 mm, corner: 1.85 mm), at: places) }
+  mid_wall = cut(mid_plan, depth: 1.85 mm)
+  sketch low_plan on xy(0.72 mm) { cells = repeat(rect(37.7 mm, 37.7 mm, corner: 1.85 mm), at: places) }
+  low_slope = cut(low_plan, depth: 1.7 mm, draft: 45 deg)
+
+  frame print_bed = place(plate.bottom, at: [nx * cell / 2, -ny * cell / 2])
+  frame corner = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

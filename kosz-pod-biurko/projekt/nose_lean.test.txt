@@ -1,0 +1,54 @@
+{
+ "title": "Oparcie na uchwycie",
+ "format": "5.160",
+ "target": 2,
+ "body": "nose",
+ "inputs": [
+  "nose.plate"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d359e302166136261;axis=z;parts=3qtsf,1,1 3wjl1,1,0 41miw,1,1 czyni,8,0 fuf7y,1,1 gzcab,6,6 skaq5,6,6 t3b50,2,0;3qtsf:contact=-115.5,115.5,-105.5,105.5 -137,-63,-63,-63 -30,0,-30,0;41miw:contact=-115.5,115.5,-56.5,-3.5 -137,-63,-125,-72 -30,0,-30,0;fuf7y:contact=-115.5,115.5,-66,6 -137,-63,-134.5,-63 -30,0,-30,0;gzcab:contact=-115.5,115.5,-64,-64,-4,-4,56,56,-56,-56,4,4,64,64 -137,-63,-80.2,-80.2,-80.2,-80.2,-80.2,-80.2,-77,-77,-77,-77,-77,-77 -30,0,-26.5,-26.5,-26.5,-18.5,-18.5,-18.5,-19.5,-19.5,-19.5,-11.5,-11.5,-11.5;skaq5:contact=-115.5,115.5,-63.5,-63.5,-3.5,-3.5,56.5,56.5,-56.5,-56.5,3.5,3.5,63.5,63.5 -137,-63,-81.5,-81.5,-81.5,-81.5,-81.5,-81.5,-63,-63,-63,-63,-63,-63 -30,0,-26.5,-26.5,-26.5,-18.5,-18.5,-18.5,-19.5,-19.5,-19.5,-11.5,-11.5,-11.5;fuf7y:material=PETG;skaq5:material=1018 steel;3qtsf:material=PETG;nose.plate @ nose.plate:mm1:9 @ nose.plate=9;#=1kvjvhv",
+  "touches": "0=1;0:fuf7y=0.67;0:skaq5=1;1=1;1:3qtsf=1;1:fuf7y=0.39;2=0",
+  "strength": "formed=",
+  "answer": "source=d359e302166136261;axis=z;solid=2725287361;strength=3684783628;up=[0,0,1];asked=3724988427;seconds=17",
+  "edges": "ifcu=x -85~-85 -115.5~115.5 near min0:-64.49 min:-115.5,y -128~-128 -137~-63 near min:-137 min1:-95.4,z 0~0 0~0 near min:0 min:0|cup_seat concave [0,0,1] from [-64.49,-132.98,-4] to [4.47,-64,0] 0t7z-lpm3-24-@rzma|body flat [0,1,0] from [-112.5,-95.4,-24.36] to [-94,-95.4,0] 0t7z-beti-100-1qmr-bn1k-@muy1"
+ },
+ "partBox": [
+  [-115.5,-137,-30],
+  [115.5,-63,0]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Śruby M4",
+   "faces": [
+    "bolt_holes hole [0,1,0] from [-62.2,-77,-25.2] to [-57.8,-63,-20.8] 0t7z-kip0-314-vo89-ohg6-@yu0x",
+    "bolt_holes hole [0,1,0] from [-2.2,-77,-25.2] to [2.2,-63,-20.8] 0t7z-c87e-314-mx6b-rmjz-@jgia",
+    "bolt_holes hole [0,1,0] from [57.8,-77,-25.2] to [62.2,-63,-20.8] 0t7z-742g-314-u42e-ohg6-@z45v",
+    "bolt_holes hole [0,1,0] from [-62.2,-77,-17.2] to [-57.8,-63,-12.8] 0t7z-tpxp-314-dnbw-mx6b-@kw4c",
+    "bolt_holes hole [0,1,0] from [-2.2,-77,-17.2] to [2.2,-63,-12.8] 0t7z-covz-314-ohg6-vo89-@84ot",
+    "bolt_holes hole [0,1,0] from [57.8,-77,-17.2] to [62.2,-63,-12.8] 0t7z-2mxt-314-rmjz-mx6b-@0nby"
+   ]
+  },
+  {
+   "name": "Czoło ramki",
+   "faces": [
+    "body flat [0,1,0] from [-94,-63,-30] to [94,-63,0] 0t7z-eww0-98-88u1-bn1k-@rbu3"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Ręka na rogu",
+   "faces": [
+    "body flat [0,0,1] from [-115.5,-137,0] to [115.5,-63,0] 0t7z-lpm3-69-@rkz7"
+   ],
+   "spot": ["-85 mm","-128 mm",0],
+   "force": [0,0,"-100 N"]
+  }
+ ]
+}

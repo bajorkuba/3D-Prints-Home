@@ -1,0 +1,135 @@
+partdown 3
+part "Korpus" {
+  material "PETG"
+  color "#ece7dc"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PLA"
+
+  // rough: typical hard tablet in its film. Measure yours before printing.
+  param tab_l = 37 mm in 30..42 mm "Długość tabletki"
+  param tab_w = 27 mm in 22..32 mm "Szerokość tabletki"
+  param tab_h = 17 mm in 12..20 mm "Grubość tabletki"
+  param count: count = 13 in 6..13 "Tabletek w kolumnie"
+  param lean = 8.5 deg in 5..9 deg "Pochylenie kolumn"
+  param push = 10 mm in 7..12 mm "Wysokość popychacza"
+  param side = 4.2 mm in 3.5..6 mm "Grubość boku"
+
+  // Room round a tablet, and round a drawer.
+  let col_w = tab_l + 2.2 mm
+  // why: wider than a tablet's diagonal, or one that tips jams across the column.
+  let col_d = sqrt(tab_w * tab_w + tab_h * tab_h) + 0.8 mm
+  let rim = 1.6 mm
+  let gap = 0.35 mm
+  let tunnel_w = col_w + 2 * rim + 2 * gap
+  let pitch = tunnel_w + 2.4 mm
+  let width = pitch + tunnel_w + 2 * side
+  // The columns start behind the drawers' latches.
+  let col_y = 9.9 mm
+  // why: well behind the column, or the last light tablets stay leaning on the pusher.
+  let edge_y = col_y + col_d + 2.5 mm
+  let block_d = 33.5 mm
+  // Travel that brings the whole tablet out in front of the body.
+  let stroke = edge_y + 1.6 mm
+  let root_y = edge_y + block_d - 9 mm
+  let depth = edge_y + block_d + 1.2 mm + 3 mm
+  // Heights: groove under the spring, drawer's floor, pocket, tunnel's ceiling.
+  let trough = 3 mm
+  let slide_z = 6.2 mm
+  let floor_t = 4 mm
+  let pocket_z = slide_z + floor_t
+  // why: low enough that the next tablet drops flat. At a tablet's full height it tumbled and jammed.
+  let block_z = pocket_z + push
+  let low = block_z + 0.8 mm
+  // why: room for a tablet that tips up while the stack drags on it.
+  let ceiling = pocket_z + tab_h + 4 mm
+  let height = pocket_z + count * tab_h + 6 mm
+  let lid_t = 2.6 mm
+  let lid_w = width - 10 mm
+  let shift = (height - ceiling) * tan(lean)
+  let brow = ceiling + 6.5 mm
+  let top_y = col_y + shift - 3.2 mm
+  let screw_x = 17 mm
+  let screw_y = 12 mm
+
+  // Wedge with a flat back, for the wall or the tape.
+  sketch profile on yz(-width / 2) {
+    outline = polygon([[0, 0], [depth, 0], [depth, height], [top_y, height], [0, brow]], corner: [0, 0, 0, 0, 120 mm])
+  }
+  wedge = extrude(profile, width)
+  // Soft front corners.
+  soft_front = fillet(edges(wedge.side(outline.edge[4]), wedge.start + wedge.end), 7 mm)
+
+  // One leaning column for each stack.
+  sketch lane_plan on yz(pitch / 2 + col_w / 2) {
+    lane = polygon([[col_y, ceiling - 1 mm], [col_y + col_d, ceiling - 1 mm], [col_y + col_d + shift, height + 1 mm], [col_y + shift, height + 1 mm]])
+  }
+  lane_right = cut(lane_plan, depth: col_w)
+  lane_left = mirror(lane_right, across: yz)
+
+  // Tunnels for the two drawers. Behind the column the ceiling is higher, since it sags in printing.
+  sketch tunnel_plan on yz(pitch / 2 + tunnel_w / 2) {
+    low_part = polygon([[-1 mm, slide_z], [depth - 3 mm, slide_z], [depth - 3 mm, low + 0.8 mm], [col_y + col_d, low + 0.8 mm], [col_y + col_d, low], [-1 mm, low]])
+    front_bay = rect(8.6 mm, ceiling - low + 1 mm, center: [3.3 mm, (ceiling + low - 1 mm) / 2])
+    tunnel = low_part + front_bay
+  }
+  tunnel_right = cut(tunnel_plan, depth: tunnel_w)
+  tunnel_left = mirror(tunnel_right, across: yz)
+
+  // Narrower way out for the tablet. The ledges beside it hold the drawer down.
+  sketch throat_plan on yz(pitch / 2 + col_w / 2) {
+    throat = rect(col_y + col_d, ceiling - low + 1 mm, center: [(col_y + col_d) / 2, (ceiling + low - 1 mm) / 2])
+  }
+  throat_right = cut(throat_plan, depth: col_w)
+  throat_left = mirror(throat_right, across: yz)
+
+  // Notch that the drawer's catch springs up into.
+  sketch notch_plan on yz(pitch / 2 + tunnel_w / 2) {
+    notch = polygon([[2.1 mm, ceiling - 0.5 mm], [7.5 mm, ceiling - 0.5 mm], [7.5 mm, ceiling + 0.8 mm], [4.2 mm, ceiling + 2.8 mm], [2.1 mm, ceiling + 2.8 mm]])
+  }
+  notch_right = cut(notch_plan, depth: tunnel_w)
+  notch_left = mirror(notch_right, across: yz)
+
+  // Room under the spring and the drawer's front, so that both can be pressed down.
+  sketch dip_plan on xy(slide_z) {
+    groove = rect(24 mm, root_y + 4 mm, center: [pitch / 2, root_y / 2])
+    sill = rect(tunnel_w, 9 mm, center: [pitch / 2, 2.7 mm])
+    dip = groove + sill
+  }
+  dip_right = cut(dip_plan, depth: slide_z - trough)
+  dip_left = mirror(dip_right, across: yz)
+
+  // Screws from below end each drawer's travel.
+  stop_screws = hole(wedge.bottom, at: [[pitch / 2 - screw_x, -screw_y], [-pitch / 2 - screw_x, -screw_y]], d: 2.6 mm, counterbore_d: 6 mm, counterbore_depth: 2.8 mm, depth: 7 mm)
+
+  // The lid slides in from the front, under two sloped rails.
+  sketch rail_plan on xz(-(top_y - 10 mm)) {
+    lid = polygon([[-lid_w / 2, height + 0.5 mm], [lid_w / 2, height + 0.5 mm], [lid_w / 2, height], [lid_w / 2 + lid_t, height - lid_t], [-lid_w / 2 - lid_t, height - lid_t], [-lid_w / 2, height]])
+  }
+  rails = cut(rail_plan, depth: depth - 3 mm - top_y + 10 mm)
+  // why: a screw holds the lid, so that a child can't slide it open by hand. Asked for by the safety check.
+  let lock_y = depth - 7 mm
+  let nut_top = height - lid_t - 3.8 mm
+  sketch lock_plan on xy(height - lid_t) { lock = circle(d: 3.4 mm, center: [0, lock_y]) }
+  lid_lock = cut(lock_plan, depth: 9 mm)
+  // Slot for its M3 nut, from the back. The wall behind the dispenser covers it.
+  sketch nut_plan on wedge.back { slot = rect(5.8 mm, 2.7 mm, center: [0, nut_top - 1.35 mm]) }
+  nut_slot = cut(nut_plan, depth: 10.3 mm)
+
+  // why: tablets look like sweets, and the pack with its warning isn't here.
+  sketch warning_plan on wedge.side(outline.edge[3]) at [0, top_y / 2, 170 mm] {
+    line_1 = text("DETERGENT", height: 9.5 mm, font: bold, at: [0, 21 mm], align: center)
+    line_2 = text("NIE JEŚĆ", height: 9.5 mm, font: bold, at: [0, 3 mm], align: center)
+    line_3 = text("CHROŃ PRZED", height: 7 mm, font: bold, at: [0, -13 mm], align: center)
+    line_4 = text("DZIEĆMI", height: 7 mm, font: bold, at: [0, -26 mm], align: center)
+  }
+  warning = extrude(warning_plan, 0.8 mm)
+
+  frame lock_seat = place(origin: [0, lock_y, height - lid_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_seat = place(origin: [0, lock_y, nut_top], z: [0, 0, 1], x: [0, 1, 0])
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame right_slide = place(origin: [pitch / 2, 0, slide_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame left_slide = place(origin: [-pitch / 2, 0, slide_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame lid_slide = place(origin: [0, top_y, height - lid_t], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw_seats = axis(stop_screws, at: stop_screws.counterbore_floor)
+  frame print_bed = place(wedge.bottom, at: [0, 0])
+}

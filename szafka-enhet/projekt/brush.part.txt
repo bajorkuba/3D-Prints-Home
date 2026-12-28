@@ -1,0 +1,19 @@
+partdown 3
+part "Szczoteczka (makieta)" {
+  material "ABS"
+  color "#dfe6ea"
+  mass 124 g
+  bought
+  designation "Oral-B (Braun) iO3, masz już"
+  // rough: kształt jest zgadnięty. Z danych producenta są tylko wysokości 183 i 245 mm oraz masa.
+  param handle_d = 30 mm in 26..34 mm "Średnica rączki"
+  let r = handle_d / 2
+  sketch half on xz {
+    outline = path([0, 0], line([r - 2.5 mm, 0]), line([r, 2.5 mm]), line([r, 100 mm]), spline([[r - 1 mm, 130 mm], [r - 4 mm, 160 mm], [7 mm, 183 mm]]), line([4 mm, 186 mm]), line([3.5 mm, 240 mm]), line([0, 240 mm]))
+  }
+  body = revolve(half, axis: y)
+  sketch head_plan on xz(-3 mm) { head = circle(d: 13.5 mm, center: [0, 238 mm]) }
+  head = extrude(head_plan, 14 mm)
+  color head "#ffffff"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

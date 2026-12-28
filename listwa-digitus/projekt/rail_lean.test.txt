@@ -1,0 +1,76 @@
+{
+ "title": "Szyna: oparcie",
+ "format": "5.160",
+ "target": 2,
+ "maxDeflection": "1.5 mm",
+ "body": "rail_r",
+ "inputs": [
+  "230 N * (carriage.depth - 8 mm) / (carriage.depth - 68 mm)",
+  "rail_r.stop_y"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d18wn35x2166136261;axis=z;parts=4v8hu,1,1 czyni,4,0 gzcab,4,0 kuef2,2,0 my38c,1,0 t3b50,1,0 tc0am,20,8 uzcx9,2,1;4v8hu:contact=62,126,62,107 0,250,0,130.2 -27,0,-27,-0.6;tc0am:contact=62,126,67,82,82,110.5,110.5,110.5,110.5,110.5,75,90,90,118.5,118.5,118.5,118.5,118.5 0,250,7,10,24,46,102,136,228,234,15,18,32,54,110,144,236,242 -27,0,-21,-21,-21,-21,-21,-7,-7,-7,0,0,0,0,0,0,0,0;uzcx9:contact=62,126,80,126 0,250,250,250 -27,0,-23,0;tc0am:material=1018 steel;4v8hu:material=PETG;230 N * (carriage.depth - 8 mm) / (carriage.depth - 68 mm) @ carriage.depth:mm1:190 @ 230*(carriage.depth-8)/(carriage.depth-68)=343.1148;rail_r.stop_y @ rail_r.stop_y:mm1:97 @ rail_r.stop_y=97;4v8hu:layout=40700,0,0,35.2,-49.8,64,250,27;#=1b1kk3z",
+  "touches": "0=1;0:tc0am=1;1=1;1:tc0am=1;2=1;2:tc0am=1;3=1;3:4v8hu=1;3:tc0am=1;4=1;4:4v8hu=1;4:tc0am=1;5=0.41;5:4v8hu=0.35;6=1;6:4v8hu=1",
+  "strength": "formed=",
+  "answer": "source=d18wn35x2166136261;axis=z;solid=138328400;strength=4216712304;up=[0,0,1];asked=3000660630;seconds=17",
+  "edges": "g6dchq=x 104.5~104.5 103.2~107.4 near min:103.2 max:107.4,y 8~8 0~250 near max0:4 min1:246,z -18.2~-18.2 -19.5~-15.3 near min:-19.5 max:-15.3|corners flat [-0.71,-0.71,0] from [101.6,0,-26.71] to [105.6,4,-17.1] 0t7z-lpm3-79-@jc3g|corners flat [-0.71,0.71,0] from [101.6,246,-26.71] to [105.6,250,-17.1] 0t7z-lpm3-79-@fcet"
+ },
+ "partBox": [
+  [62,0,-27],
+  [126,250,0]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "30 °C",
+ "clamps": [
+  {
+   "name": "Wkręt długi 1",
+   "faces": [
+    "long_heads flat [0,0,-1] from [110,6.5,-18] to [119,15.5,-18] 0t7z-k4dz-59-u9lp-92nh-@69pt"
+   ]
+  },
+  {
+   "name": "Wkręt długi 2",
+   "faces": [
+    "long_heads flat [0,0,-1] from [110,23.5,-18] to [119,32.5,-18] 0t7z-mxic-59-o9va-92nh-@69pt"
+   ]
+  },
+  {
+   "name": "Wkręt długi 3",
+   "faces": [
+    "long_heads flat [0,0,-1] from [110,45.5,-18] to [119,54.5,-18] 0t7z-8sm5-59-u9lp-o9va-@69pt"
+   ]
+  },
+  {
+   "name": "Wkręt krótki",
+   "faces": [
+    "heads flat [0,0,-1] from [81.5,9.5,-4] to [90.5,18.5,-4] 0t7z-rmna-59-k3n0-nduw-@3maq"
+   ]
+  },
+  {
+   "name": "Wkręt stopki",
+   "faces": [
+    "heads flat [0,0,-1] from [66.5,101.5,-4] to [75.5,110.5,-4] 0t7z-nq4e-59-exdy-nduw-@3maq"
+   ]
+  },
+  {
+   "name": "Blat",
+   "faces": [
+    "stop flat [0,0,1] from [62,0,0] to [126,250,0] 0t7z-lpm3-74-@l356"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Krawędź wózka",
+   "faces": [
+    "body flat [-0.71,0,0.71] from [103.2,0,-19.5] to [107.4,250,-15.3] 0t7z-lpm3-141-@j924"
+   ],
+   "spot": ["104.5 mm","8 mm","-18.2 mm"],
+   "force": ["334 N",0,"-334 N"]
+  }
+ ]
+}

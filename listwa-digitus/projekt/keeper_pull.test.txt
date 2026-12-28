@@ -1,0 +1,51 @@
+{
+ "title": "Szarpnij wtyczkę",
+ "format": "5.160",
+ "target": 3,
+ "maxDeflection": "1.5 mm",
+ "body": "keeper_r",
+ "inputs": [
+  "keeper_r.reach",
+  "keeper_r.width"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d18wn35x2166136261;axis=z;parts=4v8hu,1,0 czyni,4,2 gzcab,4,0 kuef2,1,0 my38c,1,1 t3b50,2,0 tc0am,20,0 uzcx9,2,0;czyni:contact=-7,7,-3.8,-3.8,3.8,3.8 -6,0,-6,-6,0,0 -36,36,-32.8,25.2,-25.2,32.8;my38c:contact=-7,7,-7,7 -6,0,0,0 -36,36,-22.5,22.5;czyni:material=304 stainless;keeper_r.reach @ keeper_r.reach:mm1:58 @ keeper_r.reach=58;keeper_r.width @ keeper_r.width:mm1:14 @ keeper_r.width=14;my38c:layout=11400,0,-100,22.5,0,14,6,72;#=vsxnsg",
+  "touches": "0=1;0:czyni=1;1=1;1:czyni=1;2=1;2:my38c=1",
+  "strength": "formed=",
+  "answer": "source=d18wn35x2166136261;axis=z;solid=2046830683;strength=1163095192;up=[0,0,1];asked=3549494330;seconds=10",
+  "edges": "roh6s2=x 0~0 -6~6 middle min:-6 max:6,y 0~0 0~0 near min:0 min:0,z 0~0 -35~35 middle max0:-26.8 min1:26.8|screws hole [0,1,0] from [-2.2,-6,-31.2] to [2.2,0,-26.8] 0t7z-m3x4-314-cwoo-@p8lg|screws hole [0,1,0] from [-2.2,-6,26.8] to [2.2,0,31.2] 0t7z-bt4j-314-la1p-@qtuz"
+ },
+ "partBox": [
+  [-7,-6,-36],
+  [7,0,36]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "40 °C",
+ "clamps": [
+  {
+   "name": "Śruba górna",
+   "faces": [
+    "screws hole [0,1,0] from [-2.2,-6,26.8] to [2.2,0,31.2] 0t7z-bt4j-314-la1p-@qtuz"
+   ]
+  },
+  {
+   "name": "Śruba dolna",
+   "faces": [
+    "screws hole [0,1,0] from [-2.2,-6,-31.2] to [2.2,0,-26.8] 0t7z-m3x4-314-cwoo-@p8lg"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Szarpnięcie",
+   "faces": [
+    "bar flat [0,1,0] from [-7,0,-36] to [7,0,36] 0t7z-lpm3-93-@lygg"
+   ],
+   "spot": [0,0,0],
+   "force": [0,"-100 N",0]
+  }
+ ]
+}

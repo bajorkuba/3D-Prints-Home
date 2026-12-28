@@ -1,0 +1,48 @@
+partdown 3
+assembly "Wysuwany kosz pod biurko" {
+  param bin_depth = 125 mm in 80..200 mm "Głębokość kosza"
+  param can_d = 53 mm in 50..56 mm "Średnica puszki"
+  param can_h = 38 mm in 30..60 mm "Wysokość puszki"
+
+  use rail_right = part("rail.part")
+  use rail_left = part("rail.part", mirror: yz)
+  use slider = part("slider.part")
+  use nose = part("nose.part", can_d: can_d)
+  use bin = part("bin.part", depth: bin_depth)
+  use cup = part("cup.part", can_d: can_d, can_h: can_h)
+  use can = part("can.part", can_d: can_d, can_h: can_h)
+  use screws = part("screw.part", copies: 8)
+  use bolts = part("bolt.part", copies: 6)
+  use nuts = part("nut.part", copies: 6)
+
+  joint pair = fixed(rail_right.home, rail_left.home, same_way: true)
+  joint pull = prismatic(rail_right.track, slider.glide, same_way: true, limit: 0..206 mm, at: 150 mm)
+  joint bin_in = fixed(slider.bin_place, bin.seat, same_way: true)
+  joint nose_on = fixed(slider.nose_place, nose.seat, same_way: true)
+  joint cup_in = fixed(nose.cup_place, cup.seat, same_way: true)
+  joint can_in = fixed(cup.can_place, can.foot_place, same_way: true)
+  joint a1 = fixed(rail_right.s1, screws[0].head, same_way: true)
+  joint a2 = fixed(rail_right.s2, screws[1].head, same_way: true)
+  joint a3 = fixed(rail_right.s3, screws[2].head, same_way: true)
+  joint a4 = fixed(rail_right.s4, screws[3].head, same_way: true)
+  joint b1 = fixed(rail_left.s1, screws[4].head, same_way: true)
+  joint b2 = fixed(rail_left.s2, screws[5].head, same_way: true)
+  joint b3 = fixed(rail_left.s3, screws[6].head, same_way: true)
+  joint b4 = fixed(rail_left.s4, screws[7].head, same_way: true)
+
+  joint c1 = fixed(slider.b1, bolts[0].seat, same_way: true)
+  joint c2 = fixed(slider.b2, bolts[1].seat, same_way: true)
+  joint c3 = fixed(slider.b3, bolts[2].seat, same_way: true)
+  joint c4 = fixed(slider.b4, bolts[3].seat, same_way: true)
+  joint c5 = fixed(slider.b5, bolts[4].seat, same_way: true)
+  joint c6 = fixed(slider.b6, bolts[5].seat, same_way: true)
+  joint n1 = fixed(nose.n1, nuts[0].seat, same_way: true)
+  joint n2 = fixed(nose.n2, nuts[1].seat, same_way: true)
+  joint n3 = fixed(nose.n3, nuts[2].seat, same_way: true)
+  joint n4 = fixed(nose.n4, nuts[3].seat, same_way: true)
+  joint n5 = fixed(nose.n5, nuts[4].seat, same_way: true)
+  joint n6 = fixed(nose.n6, nuts[5].seat, same_way: true)
+
+  pose zamkniety = [pull: 0 mm]
+  pose wysuniety = [pull: 206 mm]
+}

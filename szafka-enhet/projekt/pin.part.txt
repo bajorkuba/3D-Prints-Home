@@ -1,0 +1,20 @@
+partdown 3
+part "Kołek" {
+  material "PETG"
+  color "#e6ded0"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PLA"
+  param d = 6 mm in 5..7 mm "Średnica"
+  param length = 23.5 mm in 15..30 mm "Długość pod łbem"
+
+  sketch shank_plan on xy { shank = circle(d: d) }
+  shank = extrude(shank_plan, length, down: true)
+  // Łeb nie pozwala kołkowi wypaść w dół.
+  sketch head_plan on xy { head = circle(d: d + 5 mm) }
+  head = extrude(head_plan, 2 mm)
+  head_edge = chamfer(edges(head.top, head.sides), 0.6 mm)
+  tip = chamfer(edges(shank.end, shank.sides), 1 mm)
+
+  frame print_bed = place(head.top, at: [0, 0])
+  frame under_head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

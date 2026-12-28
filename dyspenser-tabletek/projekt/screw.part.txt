@@ -1,0 +1,12 @@
+partdown 3
+part "Śruba M3 x 6" {
+  material "304 stainless"
+  color "#aeb2b6"
+  bought
+  designation "Śruba M3 x 6, łeb walcowy do 5,5 mm (ISO 7380)"
+  sketch head_plan on xy { head = circle(d: 5.5 mm) }
+  head = extrude(head_plan, 1.65 mm)
+  sketch shank_plan on xy { shank = circle(d: 3 mm) }
+  shank = extrude(shank_plan, 6 mm, down: true)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

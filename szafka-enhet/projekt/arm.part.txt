@@ -1,0 +1,48 @@
+partdown 3
+part "Ramię" {
+  material "PETG"
+  color "#e6ded0"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PLA"
+
+  // rough: średnica rączki nie jest zmierzona. Zmierz ją w miejscu chwytu i wpisz tutaj.
+  param handle_d = 30 mm in 26..34 mm "Średnica rączki w miejscu chwytu"
+  param height = 15.2 mm in 10..15.2 mm "Wysokość ramienia"
+  param pin_d = 6 mm in 5..7 mm "Średnica kołka"
+  param grip_t = 5 mm in 4..6 mm "Grubość palca i pazura"
+
+  let r = handle_d / 2
+  // Oś rączki leżącej w rowku V, liczona od osi obrotu ramienia.
+  let axis_x = -24.5 mm
+  let axis_y = 17.58 mm - r / cos(40 deg)
+  let bd = r + 0.1 mm + grip_t / 2
+  let fd = r + grip_t / 2
+  let bx = axis_x + bd * sin(40 deg)
+  let by = axis_y + bd * cos(40 deg)
+  let fx = axis_x + fd * sin(50 deg)
+  let fy = axis_y - fd * cos(50 deg)
+
+  sketch plan on xy {
+    // Piasta z rowkami, w które wskakuje ząbek policzka: klik na -12, 0, 16 i 32 stopniach.
+    hub = circle(r: 10 mm)
+    // Palec za rączką zamyka ramię, gdy wciskasz szczoteczkę.
+    finger = slot(from: [bx - 3.6 mm * cos(40 deg), by + 3.6 mm * sin(40 deg)], to: [bx + 3 mm * cos(40 deg), by - 3 mm * sin(40 deg)], width: grip_t)
+    finger_root = slot(from: [bx + 3 mm * cos(40 deg), by - 3 mm * sin(40 deg)], to: [1 mm, 3 mm], width: grip_t)
+    // Pazur obejmuje rączkę od przodu.
+    claw = slot(from: [fx - 3 mm * cos(50 deg), fy - 3 mm * sin(50 deg)], to: [fx + 4 mm * cos(50 deg), fy + 4 mm * sin(50 deg)], width: grip_t)
+    claw_root = slot(from: [fx + 4 mm * cos(50 deg), fy + 4 mm * sin(50 deg)], to: [1 mm, -3 mm], width: grip_t)
+    room = circle(r: r + 0.1 mm, center: [axis_x, axis_y])
+    body = hub + finger + finger_root + claw + claw_root
+    // why: skos ok. 30 stopni i rowki bez półek między nimi. Stromszy ząbek klinuje ramię, a na półce ramię staje w połowie.
+    notch = polygon([[9.3 mm, 0], [9.9 mm, -1.39 mm], [10.6 mm, -1.39 mm], [10.6 mm, 1.39 mm], [9.9 mm, 1.39 mm]])
+    notch_shut = polygon([[9.3 mm, 0], [9.9 mm, -1.39 mm], [10.6 mm, -1.39 mm], [10.6 mm, 1.05 mm], [9.95 mm, 1.05 mm]])
+    notch_tight = polygon([[9.3 mm, 0], [9.95 mm, -1.05 mm], [10.6 mm, -1.05 mm], [10.6 mm, 1.05 mm], [9.95 mm, 1.05 mm]])
+    notches = turn(notch_tight, 12 deg) + notch_shut + turn(notch, -16 deg) + turn(notch, -32 deg)
+    bore = circle(d: pin_d + 0.5 mm)
+    outline = round(body, 2 mm) - room - notches - bore
+  }
+  arm = extrude(plan, height, both: true)
+
+  frame print_bed = place(arm.bottom, at: [0, 0])
+  frame bore = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

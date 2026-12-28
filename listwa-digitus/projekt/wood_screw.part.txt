@@ -1,0 +1,11 @@
+partdown 3
+part "Wkręt do drewna 4 mm" {
+  bought
+  material "1018 steel"
+  designation "Wkręt do drewna 4 x {length:mm}, łeb płaski od spodu (panhead)"
+  param length = 20 mm in 16..40 mm "Długość"
+  param seat = 7 mm in 4..20 mm "Głębokość pod blatem"
+  sketch side on xz { half = polygon([[0, -3 mm], [3.6 mm, -3 mm], [4 mm, -2.4 mm], [4 mm, 0], [1.9 mm, 0], [1.9 mm, length - 4 mm], [0, length]]) }
+  body = revolve(side, axis: y)
+  frame under = place(origin: [0, 0, seat], z: [0, 0, -1], x: [1, 0, 0])
+}

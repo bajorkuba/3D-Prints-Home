@@ -1,0 +1,32 @@
+partdown 3
+part "Listwa DIGITUS DN-95418" {
+  bought
+  mass 800 g
+  color "#b9bec4"
+  designation "DIGITUS DN-95418, 10 cali 1U, 4 x Schuko, 254 x 45 x 45 mm"
+
+  // rough: the maker states only 254 x 45 x 45 mm. Body length, socket spacing, angles and cable exit are guesses.
+  param body_l = 220 mm in 200..254 mm "Długość profilu"
+  param size = 45 mm in 43..46 mm "Bok profilu"
+  param pitch = 44 mm in 42..50 mm "Rozstaw gniazd"
+
+  sketch section on yz { box = rect(size, size, center: [-size / 2, 0], corner: 1.5 mm) }
+  box = extrude(section, body_l, both: true)
+  // Metal rack angles, at the maker's overall width of 254 mm.
+  sketch ear_plan on xz(size - 2 mm) {
+    ears = rect(254 mm, 43 mm) - rect(body_l - 1 mm, 60 mm) - repeat(slot(from: [-2 mm, 0], to: [2 mm, 0], width: 6.5 mm), at: [[-118.25 mm, -14 mm], [-118.25 mm, 14 mm], [118.25 mm, -14 mm], [118.25 mm, 14 mm]])
+  }
+  ears = extrude(ear_plan, 2 mm)
+  let centers = row(from: [-1.5 * pitch, 0], to: [1.5 * pitch, 0], count: 4)
+  sketch well_plan on box.front { round = repeat(circle(d: 39 mm), at: centers) }
+  wells = cut(well_plan, depth: 17 mm)
+  pins = hole(wells.floor.near([-1.5 * pitch, -28 mm, 0]), at: [[-1.5 * pitch - 9.5 mm, 0], [-1.5 * pitch + 9.5 mm, 0], [-0.5 * pitch - 9.5 mm, 0], [-0.5 * pitch + 9.5 mm, 0], [0.5 * pitch - 9.5 mm, 0], [0.5 * pitch + 9.5 mm, 0], [1.5 * pitch - 9.5 mm, 0], [1.5 * pitch + 9.5 mm, 0]], d: 5 mm, depth: 10 mm)
+  color wells.walls + wells.floor "#26282b"
+  color pins.wall + pins.floor "#101112"
+  // Cable gland, drawn at the right end.
+  sketch gland_plan on box.right { gland = circle(d: 13 mm, center: [-14 mm, 0]) }
+  gland = extrude(gland_plan, 14 mm)
+  color gland.sides + gland.end "#26282b"
+
+  frame back = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

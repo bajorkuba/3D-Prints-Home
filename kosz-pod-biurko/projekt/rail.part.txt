@@ -1,0 +1,66 @@
+partdown 3
+part "Szyna" {
+  material "PETG"
+  color "#c9c7c1"
+  made by print(walls: 6, infill: 100, layer: 0.3 mm)
+  or made by print(walls: 6, infill: 100, layer: 0.3 mm), material "PLA", warning "Trzymaj z dala od ciepła: PLA mięknie przy ok. 55 °C."
+
+  param lip = 19 mm in 14..22 mm "Grubość dolnej półki"
+  param web = 9 mm in 7..10 mm "Grubość ścianki"
+  param screw_d = 4.5 mm in 3.5..5 mm "Otwór na wkręt"
+  param head_d = 8.6 mm in 8.2..9 mm "Dostęp dla łba i wkrętaka"
+  let roof = 12 mm
+  let shelf = 35.1 mm
+  let inner = 95.5 mm
+  let wall_x = 106.5 mm
+  let outer = wall_x + web
+  let low = shelf + lip
+  let r = 5 mm
+  let screw_rows = [[101.5 mm, -68 mm], [101.5 mm, -54 mm], [101.5 mm, 40 mm], [101.5 mm, 135 mm]]
+
+  // Pełny kształt szyny, od tyłu do przodu.
+  sketch profile on xz(-155 mm) {
+    outline = polygon([[inner, -low], [outer - 6 mm, -low], [outer, -low + 6 mm], [outer, 0], [inner, 0]])
+  }
+  rail = extrude(profile, 250 mm)
+
+  // Kanał, w którym jeździ ramka. Otwarty na obu końcach.
+  sketch channel_plan on xz(95 mm) {
+    outline = path([inner - 5 mm, -shelf], line([wall_x - r, -shelf]), arc([wall_x, -shelf + r], center: [wall_x - r, -shelf + r], way: ccw), line([wall_x, -roof - r]), arc([wall_x - r, -roof], center: [wall_x - r, -roof - r], way: ccw), line([inner - 5 mm, -roof]))
+  }
+  channel = cut(channel_plan)
+
+  // why: zatrzymuje pełny kosz przy szarpnięciu; ramka schodzi dopiero po uniesieniu przodu.
+  sketch stop_plan on yz(inner) {
+    outline = polygon([[-33 mm, -roof + 1 mm], [-33 mm, -roof - 2.5 mm], [-39 mm, -roof - 2.5 mm], [-48 mm, -roof], [-48 mm, -roof + 1 mm]])
+  }
+  stop = extrude(stop_plan, 11.5 mm)
+
+  // why: skośne zagłębienie; po uniesieniu przodu tył ramki opada w nie o ok. 4 mm i garb mija zderzak.
+  let scoop = formula(d, is: polygon([[inner - 1 mm, -shelf - d], [101.2 mm, -shelf - d], [106.4 mm, -shelf - d + 5.2 mm], [106.4 mm, -shelf + 7 mm], [inner - 1 mm, -shelf + 7 mm]]))
+  sketch dip_front on xz(80 mm) { outline = scoop(0.02 mm) }
+  sketch dip_deep on xz(14 mm) { outline = scoop(4.62 mm) }
+  sketch dip_back on xz(4 mm) { outline = scoop(0.02 mm) }
+  dip = cut(loft: [dip_front, dip_deep])
+  dip_ramp = cut(loft: [dip_deep, dip_back])
+
+  // Otwory na wkręty 4 mm w stropie.
+  sketch screw_plan on xy(1 mm) { outline = repeat(circle(d: screw_d), at: screw_rows) }
+  screw_holes = cut(screw_plan, depth: 14 mm)
+
+  // Gniazda łbów i dojście wkrętakiem przez dolną półkę.
+  sketch access_plan on xy(-8.8 mm) { outline = repeat(circle(d: head_d), at: screw_rows) }
+  access = cut(access_plan, depth: 50 mm)
+
+  // Miękkie wejście na obu końcach.
+  end_edges = chamfer(edges(rail.end) + edges(rail.start), 1.2 mm)
+
+  frame track = place(origin: [0, 0, -shelf], z: [0, -1, 0], x: [1, 0, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // why: na stojąco warstwy leżą w poprzek szyny, więc obciążenie półki ich nie rozrywa.
+  frame print_bed = place(rail.end, at: [0, 0])
+  frame s1 = place(origin: [101.5 mm, -68 mm, -8.8 mm], z: [0, 0, 1])
+  frame s2 = place(origin: [101.5 mm, -54 mm, -8.8 mm], z: [0, 0, 1])
+  frame s3 = place(origin: [101.5 mm, 40 mm, -8.8 mm], z: [0, 0, 1])
+  frame s4 = place(origin: [101.5 mm, 135 mm, -8.8 mm], z: [0, 0, 1])
+}

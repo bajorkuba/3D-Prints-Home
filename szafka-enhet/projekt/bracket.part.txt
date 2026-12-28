@@ -1,0 +1,77 @@
+partdown 3
+part "Wspornik" {
+  material "PETG"
+  color "#3d4348"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "PLA"
+
+  param grip_h = 70 mm in 55..95 mm "Wysokość chwytu nad dołem wspornika"
+  param plate_t = 4 mm in 3..6 mm "Grubość pleców"
+  param cheek_t = 2.4 mm in 1.6..3 mm "Grubość sprężystych policzków"
+  param pin_d = 6 mm in 5..7 mm "Średnica kołka"
+  let pivot_x = 24.5 mm
+  let pivot_y = -26 mm
+  let half_w = 37.4 mm
+  let top_z = grip_h + 18 mm
+
+  // Plecy: cała ta powierzchnia trzyma się na taśmie.
+  sketch back_plan on xz {
+    outline = polygon([[-24 mm, 0], [24 mm, 0], [24 mm, grip_h - 40 mm], [half_w, grip_h - 20 mm], [half_w, top_z], [-half_w, top_z], [-half_w, grip_h - 20 mm], [-24 mm, grip_h - 40 mm]], corner: [4 mm, 4 mm, 14 mm, 14 mm, 8 mm, 8 mm, 14 mm, 14 mm])
+  }
+  back = extrude(back_plan, plate_t)
+
+  // Dwie półki z rowkiem V: rączka opiera się o nie plecami.
+  sketch jaw_plan on xy(grip_h - 12 mm) {
+    web = rect(64 mm, 25 mm, center: [0, -13.5 mm])
+    ear_r = circle(r: 7.5 mm, center: [pivot_x, pivot_y])
+    ear_l = circle(r: 7.5 mm, center: [-pivot_x, pivot_y])
+    vee = polygon([[0, -8.42 mm], [16.9 mm, -22.6 mm], [16.9 mm, -60 mm], [-16.9 mm, -60 mm], [-16.9 mm, -22.6 mm]], corner: [9 mm, 3 mm, 0, 0, 3 mm])
+    jaw = web + ear_r + ear_l - vee
+  }
+  jaw_low = extrude(jaw_plan, 4 mm)
+  sketch jaw_plan_high on xy(grip_h + 8 mm) {
+    web = rect(64 mm, 25 mm, center: [0, -13.5 mm])
+    ear_r = circle(r: 7.5 mm, center: [pivot_x, pivot_y])
+    ear_l = circle(r: 7.5 mm, center: [-pivot_x, pivot_y])
+    vee = polygon([[0, -8.42 mm], [16.9 mm, -22.6 mm], [16.9 mm, -60 mm], [-16.9 mm, -60 mm], [-16.9 mm, -22.6 mm]], corner: [9 mm, 3 mm, 0, 0, 3 mm])
+    jaw = web + ear_r + ear_l - vee
+  }
+  jaw_high = extrude(jaw_plan_high, 4 mm)
+
+  // Sprężyste policzki: ząbek na końcu wskakuje w rowki piasty i trzyma ramię.
+  sketch cheek_plan on xy(grip_h - 12 mm) {
+    leaf_r = polygon([[half_w, 0], [half_w, -29.5 mm], [half_w - cheek_t, -29.5 mm], [half_w - cheek_t, -5.5 mm], [half_w - cheek_t - 1.5 mm, -4 mm], [half_w - cheek_t - 1.5 mm, 0]], corner: [0, 1 mm, 1 mm, 0, 0, 0])
+    // why: skos ok. 30 stopni, żeby ząbek wyskakiwał z rowka bez klinowania.
+    tooth_r = polygon([[33.88 mm, pivot_y], [35.6 mm, pivot_y - 2.9 mm], [35.6 mm, pivot_y + 2.9 mm]], corner: [0.3 mm, 0, 0])
+    right = leaf_r + tooth_r
+    cheeks = right + mirror(right, across: y)
+  }
+  cheeks = extrude(cheek_plan, 24 mm)
+
+  // Półka pod stopkę szczoteczki.
+  sketch shelf_plan on xy {
+    outline = path([-24 mm, 0], line([-24 mm, -28 mm]), arc([24 mm, -28 mm], through: [0, -52 mm]), line([24 mm, 0]))
+  }
+  shelf = extrude(shelf_plan, 7.5 mm)
+  // Miseczka zbiera krople, żeby nie spływały na płytę szafki.
+  sketch dish_plan on shelf.top {
+    outline = path([-22 mm, -4 mm], line([-22 mm, -28 mm]), arc([22 mm, -28 mm], through: [0, -50 mm]), line([22 mm, -4 mm]))
+  }
+  dish = cut(dish_plan, depth: 3.5 mm, draft: 40 deg)
+  // Żeberka trzymają stopkę nad wodą, żeby schła.
+  sketch rib_plan on xy(3 mm) {
+    bars = repeat(rect(2 mm, 38 mm, center: [0, -23 mm]), at: [[-10 mm, 0], [0, 0], [10 mm, 0]])
+  }
+  bars = extrude(rib_plan, 2.6 mm)
+
+  // Otwory na kołki, z luzem na wsunięcie palcami.
+  pin_holes = hole(jaw_high.top, at: [[pivot_x, pivot_y], [-pivot_x, pivot_y]], d: pin_d + 0.3 mm, depth: 25 mm)
+
+  frame print_bed = place(back.back, at: [0, 40 mm])
+  frame wall_side = place(origin: [0, 0, 0], z: [0, 1, 0], x: [0, 0, 1])
+  frame pivot_r = place(origin: [pivot_x, pivot_y, grip_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivot_l = place(origin: [-pivot_x, pivot_y, grip_h], z: [0, 0, 1], x: [-1, 0, 0])
+  frame pin_r = place(origin: [pivot_x, pivot_y, grip_h + 12 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_l = place(origin: [-pivot_x, pivot_y, grip_h + 12 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot = place(origin: [0, 0, 5.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

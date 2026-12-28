@@ -1,0 +1,54 @@
+partdown 3
+part "Przód z uchwytem" {
+  material "PETG"
+  color "#efeae0"
+  made by print(walls: 5, infill: 100, layer: 0.3 mm)
+  or made by print(walls: 5, infill: 100, layer: 0.3 mm), material "PLA", warning "Trzymaj z dala od ciepła: PLA mięknie przy ok. 55 °C."
+
+  param can_d = 53 mm in 50..56 mm "Średnica puszki"
+  param plate = 9 mm in 8..11 mm "Grubość płyty"
+  let cup_r = can_d / 2 + 3.5 mm
+  let tall = 30 mm
+
+  // Obrys od góry; z = 0 to wierzch, który leży na stole drukarki.
+  sketch plan on xy {
+    neck = rect(188 mm, 50 mm, center: [0, -88 mm])
+    lip = rect(231 mm, 41.6 mm, center: [0, -116.2 mm], corner: [16 mm, 16 mm, 3 mm, 3 mm])
+    outline = neck + lip
+  }
+  body = extrude(plan, tall, down: true)
+
+  // Spód jest pusty: palce wchodzą od dołu za przednią krawędź.
+  sketch under_plan on xy(-plate) {
+    room = rect(174 mm, 44 mm, center: [0, -99 mm], corner: 6 mm) + rect(215 mm, 25 mm, center: [0, -116.5 mm], corner: [9 mm, 9 mm, 3 mm, 3 mm])
+    spine = rect(6 mm, 90 mm, center: [12 mm, -96 mm])
+    rib = rect(6 mm, 90 mm, center: [40 mm, -96 mm])
+    outline = room - spine - rib
+  }
+  under = cut(under_plan, depth: tall)
+
+  // Zaokrąglone naroże przy ściance ze śrubami, żeby nie było karbu.
+  strong_corner = fillet(edges(under.start, under.walls, near: [26 mm, -77 mm, -plate]) + edges(under.start, under.walls, near: [62 mm, -77 mm, -plate]) + edges(under.start, under.walls, near: [-36 mm, -77 mm, -plate]), 1.5 mm)
+
+  // Spód wznosi się ku przodowi, żeby był lżejszy i nie zawadzał kolanom.
+  sketch slope_plan on yz { outline = polygon([[-75 mm, -31 mm], [-75 mm, -30 mm], [-122 mm, -17 mm], [-140 mm, -17 mm], [-140 mm, -31 mm]]) }
+  slope = cut(slope_plan)
+
+  // Gniazdo koszyczka z metalową puszką na gorące resztki.
+  sketch cup_plan on body.start { outline = circle(r: cup_r + 0.5 mm, center: [-30 mm, -98.5 mm]) }
+  cup_opening = cut(cup_plan)
+  cup_seat = chamfer(edges(body.start, cup_opening.walls), 4 mm)
+
+  // Śruby M4 do ramki; nakrętki od strony wnęki.
+  sketch bolt_plan on xz(84 mm) { outline = repeat(circle(d: 4.4 mm), at: grid(center: [0, -19 mm], count: [3, 2], step: [60 mm, 8 mm])) }
+  bolt_holes = cut(bolt_plan, depth: 24 mm)
+  frame n1 = place(origin: [-60 mm, -77 mm, -23 mm], z: [0, -1, 0])
+  frame n2 = place(origin: [0 mm, -77 mm, -23 mm], z: [0, -1, 0])
+  frame n3 = place(origin: [60 mm, -77 mm, -23 mm], z: [0, -1, 0])
+  frame n4 = place(origin: [-60 mm, -77 mm, -15 mm], z: [0, -1, 0])
+  frame n5 = place(origin: [0 mm, -77 mm, -15 mm], z: [0, -1, 0])
+  frame n6 = place(origin: [60 mm, -77 mm, -15 mm], z: [0, -1, 0])
+  frame cup_place = place(origin: [-30 mm, -98.5 mm, 1.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.start, at: [0, -100 mm])
+}

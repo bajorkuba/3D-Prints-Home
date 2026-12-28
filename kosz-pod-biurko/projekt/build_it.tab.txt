@@ -1,0 +1,224 @@
+{
+ "title": "Build it",
+ "about": "Wydrukuj części i zamontuj kosz pod blatem",
+ "show": "build",
+ "format": "4.160",
+ "buy": [
+  {
+   "name": "Filament {material}",
+   "parts": [
+    "rail.part",
+    "slider.part",
+    "nose.part",
+    "bin.part",
+    "cup.part"
+   ],
+   "note": "Około {parts.mass as mass}, na: {parts}",
+   "inputs": [
+    "material = PLA or PETG"
+   ]
+  },
+  {
+   "name": "Worki na śmieci 20 l",
+   "note": "Szerokość na płasko co najmniej 37 cm, żeby przeszły przez kołnierz kosza",
+   "count": 1
+  }
+ ],
+ "tools": [
+  "Wiertarka i wiertło do drewna 2,5 mm",
+  "Śrubokręt do użytych wkrętów",
+  "Klucz imbusowy 3 mm",
+  "Klucz płaski 7 mm",
+  "Kątownik i miarka",
+  "Ołówek",
+  "Nożyk i pilnik",
+  "Taśma malarska"
+ ],
+ "inputs": [
+  "80 mm <= main.bin_depth <= 200 mm",
+  "50 mm <= main.can_d <= 56 mm",
+  "30 mm <= main.can_h <= 60 mm"
+ ],
+ "before": [
+  {
+   "title": "Sprawdź blat od spodu",
+   "note": "Blat: lite drewno, sklejka lub płyta, min. 18 mm grubości.\nNie montuj w blacie o pustym środku (plaster miodu).\nPotrzebne miejsce: 24 cm szerokości, 29 cm w głąb, {main.bin_depth + 10 mm as length} w dół.\nUchwyt wystaje ok. 4 cm przed blat.\nBez belek i kabli."
+  },
+  {
+   "title": "Zmierz puszkę przed drukiem",
+   "note": "Puszka ma mieć ok. {main.can_d as length} średnicy i {main.can_h as length} wysokości.\nInna? Zmień te dwa wymiary w projekcie, potem drukuj."
+  },
+  {
+   "title": "Drukuj szyny na stojąco",
+   "note": "Obie szyny: czołem na stole, z brimem 8 mm. Nie kładź ich, bo wtedy są dużo słabsze.\nSzyny, ramka i przód: pełne wypełnienie.\nKoszyczek na puszkę drukuj tylko z PETG, nie z PLA."
+  }
+ ],
+ "steps": [
+  {
+   "title": "Ustaw prawą szynę pod blatem",
+   "note": "Prawa strona: gdy siedzisz przy biurku.\nPrzód to koniec z dwoma otworami blisko siebie.\nPrzód szyny równo z krawędzią blatu (0 mm), pod kątem prostym do niej. Cofnięta szyna nie pozwoli wyjąć kosza.\nOdrysuj ołówkiem 4 otwory.",
+   "moves": [
+    {
+     "on": "rail_right"
+    }
+   ]
+  },
+  {
+   "title": "Nawierć i przykręć prawą szynę",
+   "note": "Załóż okulary, wiercisz nad głową.\nOwiń wiertło 2,5 mm taśmą 14 mm od końca i nie wierć głębiej.\nWkręty 4 x 25 wprowadź od dołu przez otwory w dolnej półce.\nDokręć ręcznie, do oporu łba.",
+   "inputs": [
+    "rail_right.screw_d = 4.5 mm"
+   ],
+   "moves": [
+    {
+     "add": [
+      "screws[0]",
+      "screws[1]",
+      "screws[2]",
+      "screws[3]"
+     ],
+     "on": "rail_right",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Przykręć lewą szynę na dwa wkręty",
+   "note": "Odstęp między szynami: {2 * rail_right.inner as length}, taki sam z przodu i z tyłu.\nPrzód też równo z krawędzią blatu.\nNawierć jak poprzednio.\nWkręć tylko pierwszy i ostatni wkręt.",
+   "moves": [
+    {
+     "add": "rail_left",
+     "on": "rail_right",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "screws[4]",
+      "screws[7]"
+     ],
+     "on": "rail_left",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Skręć przód z ramką",
+   "note": "Rób to na stole.\n6 śrub M4 x 30 od strony otworu na kosz, nakrętki we wnęce przodu.\nDokręcaj na krzyż, aż ścianki się zejdą.",
+   "moves": [
+    {
+     "add": "nose",
+     "on": "slider",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "bolts[0]",
+      "bolts[1]",
+      "bolts[2]",
+      "bolts[3]",
+      "bolts[4]",
+      "bolts[5]"
+     ],
+     "on": "slider",
+     "from": "+z",
+     "slide": [
+      0,
+      "36 mm",
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "nuts[3]",
+      "nuts[4]",
+      "nuts[5]"
+     ],
+     "on": "nose",
+     "from": "-z",
+     "slide": [
+      0,
+      "-12 mm",
+      0
+     ]
+    },
+    {
+     "add": [
+      "nuts[0]",
+      "nuts[1]",
+      "nuts[2]"
+     ],
+     "on": "nose",
+     "from": "-z",
+     "slide": [
+      0,
+      "-12 mm",
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Wypróbuj pustą ramkę i dokręć resztę",
+   "note": "Unieś przód ramki o ok. 1,5 cm, wsuń tył w szyny za zderzaki, opuść przód.\nMa jeździć lekko do końca. Jeśli trze, popraw odstęp lewej szyny.\nWyjmij ramkę: wysuń do oporu, unieś przód, pociągnij.\nWkręć dwa ostatnie wkręty.",
+   "moves": [
+    {
+     "add": [
+      "screws[5]",
+      "screws[6]"
+     ],
+     "on": "rail_left",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Włóż koszyczek i puszkę",
+   "note": "Spiłuj ostry brzeg puszki, umyj ją i wysusz.\nKoszyczek wchodzi w okrągły otwór, puszka w koszyczek.\nGorące resztki z lutowania wrzucaj tylko do puszki, nigdy do kosza z workiem. Nie wkładaj do niej papieru.\nZanim wsuniesz szufladę lub opróżnisz puszkę, poczekaj, aż resztki całkiem wystygną.\nNie wylewaj do niej cyny z tygla.",
+   "moves": [
+    {
+     "add": "cup",
+     "on": "nose",
+     "from": "+z"
+    },
+    {
+     "add": "can",
+     "on": "cup",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Załóż worek i wciśnij kosz",
+   "note": "Włóż worek do kosza i wywiń go ok. 4 cm przez kołnierz.\nWstaw kosz w prostokątny otwór ramki.\nDociśnij brzeg: skos ma przytrzymać worek.",
+   "moves": [
+    {
+     "add": "bin",
+     "on": "slider",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Wsuń całość w szyny",
+   "note": "Unieś przód o ok. 1,5 cm, wsuń tył za zderzaki, opuść i wsuń do końca.\nWysuń do oporu: ma się zatrzymać.\nPrzy opróżnianiu wysuń do oporu, najpierw wyjmij zimną puszkę, potem przytrzymaj ramkę i wyjmij kosz do góry.\nNie opieraj się na wysuniętej szufladzie.",
+   "moves": [
+    {
+     "add": "slider",
+     "on": "rail_right",
+     "from": "-y"
+    }
+   ]
+  }
+ ],
+ "flexible": [
+  "slider"
+ ]
+}

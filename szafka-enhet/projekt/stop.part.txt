@@ -1,0 +1,28 @@
+partdown 3
+part "Ogranicznik" {
+  material "PETG"
+  color "#3d4348"
+  made by print(walls: 3, infill: 30)
+  or made by print(walls: 3, infill: 30), material "PLA"
+
+  param length = 182 mm in 60..250 mm "Długość połówki"
+  param above = 15 mm in 8..40 mm "Wysokość nad płytą gridfinity"
+  param foot = 14 mm in 10..30 mm "Głębokość stopki na taśmę"
+  param wall = 3.6 mm in 2.4..6 mm "Grubość ścianki"
+  let base = 4.4 mm
+
+  // Przekrój: stopka równa z płytą i niska ścianka z przodu.
+  sketch section on yz {
+    foot_bar = rect(foot, base, center: [foot / 2, base / 2])
+    fence = rect(wall, base + above, center: [wall / 2, (base + above) / 2])
+    corner = polygon([[wall - 0.5 mm, base - 0.5 mm], [wall + 4 mm, base - 0.5 mm], [wall + 4 mm, base], [wall, base + 4 mm], [wall - 0.5 mm, base + 4 mm]])
+    outline = foot_bar + fence + corner
+  }
+  strip = extrude(section, length)
+  // Zaokrąglony górny róg przy boku szafki, bez ostrej krawędzi.
+  end_round = fillet(edges(near: [0, wall / 2, base + above]), 8 mm)
+  soft_top = fillet(edges(strip.top, strip.front) + edges(strip.top, strip.side(fence.right)), 1.4 mm)
+
+  frame print_bed = place(strip.bottom, at: [length / 2, -foot / 2])
+  frame outer = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,28 @@
+partdown 3
+part "Kosz" {
+  material "PETG"
+  color "#9fb3a1"
+  made by print(walls: 3, infill: 15, layer: 0.3 mm)
+  or made by print(walls: 3, infill: 15, layer: 0.3 mm), material "PLA", warning "Gorące resztki topią PLA; wrzucaj je tylko do metalowej puszki."
+
+  param depth = 125 mm in 80..200 mm "Głębokość kosza"
+  param wall = 2 mm in 1.2..3 mm "Grubość ścianki"
+  let taper = (depth - 7.5 mm) * 0.06
+
+  // Zwężone ściany: kosz łatwo wychodzi z ramki.
+  sketch floor_plan on xy(-depth) { outline = rect(167 mm - 2 * taper, 147 mm - 2 * taper, corner: 14 mm) }
+  sketch neck_plan on xy(-7.5 mm) { outline = rect(167 mm, 147 mm, corner: 20 mm) }
+  body = loft([floor_plan, neck_plan])
+
+  // why: kołnierz pod 45 stopni siada w ramce, zaciska worek i drukuje się bez podpór.
+  sketch rim_plan on xy { outline = rect(182 mm, 162 mm, corner: 27.5 mm) }
+  rim = loft([neck_plan, rim_plan])
+
+  // Fazka przy dnie.
+  base_edge = chamfer(edges(body.start, body.sides), 3 mm)
+  hollow = shell(open: rim.end, wall: wall)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.start, at: [0, 0])
+  check capacity(rim.end) >= 2 L
+}

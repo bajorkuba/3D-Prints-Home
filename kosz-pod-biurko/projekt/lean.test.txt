@@ -1,0 +1,85 @@
+{
+ "title": "Simulate leaning",
+ "format": "5.160",
+ "target": 2,
+ "body": "slider",
+ "inputs": [
+  "bin.mass + cup.mass + can.mass",
+  "nose.mass",
+  "bin.depth",
+  "nose.ysize"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d359e302166136261;axis=z;parts=3wjl1,1,1 41miw,1,0 czyni,8,6 fuf7y,1,1 gzcab,6,0 skaq5,6,6 t3b50,2,2 x7wfd,1,1;3wjl1:contact=-105.5,105.5,-91,91 -63,187,-55,107 0,30,0,30;czyni:contact=-105.5,105.5,-105.5,-105.5,-105.5,97.5,97.5,97.5,-97.5,-97.5,-97.5,105.5,105.5,105.5 -63,187,78,78,92,92,186,186,86,86,100,100,187,187 0,30,23.7,23.7,23.7,23.7,23.7,23.7,30,30,30,30,30,30;fuf7y:contact=-105.5,105.5,-66,6 -63,187,-63,-62.5 0,30,0,30;skaq5:contact=-105.5,105.5,-63.5,-63.5,-3.5,-3.5,56.5,56.5,-56.5,-56.5,3.5,3.5,63.5,63.5 -63,187,-63,-63,-63,-63,-63,-63,-47.5,-47.5,-47.5,-47.5,-47.5,-47.5 0,30,3.5,3.5,3.5,11.5,11.5,11.5,10.5,10.5,10.5,18.5,18.5,18.5;t3b50:contact=-105.5,105.5,-105.5,95.5,-95.5,105.5 -63,187,55,55,187,187 0,30,0,0,30,30;x7wfd:contact=-105.5,105.5,-105.5,105.5 -63,187,-63,-63 0,30,0,30;t3b50:material=PETG;bin.mass + cup.mass + can.mass @ bin.mass:g1:225.3973 cup.mass:g1:25.6633 can.mass:g1:52.27652 @ bin.mass+cup.mass+can.mass=303.3372;nose.mass @ nose.mass:g1:252.7934 @ nose.mass=252.7934;bin.depth @ bin.depth:mm1:125 @ bin.depth=125;nose.ysize @ nose.ysize:mm1:74 @ nose.ysize=74;x7wfd:layout=17100,0,0,-100,15,211,250,30;3wjl1:layout=29500,0,0,26,-30.5,211,250,30;fuf7y:layout=5180,0,-30,-98.5,11.8,211,250,30;41miw:layout=2810,0,-30,-98.5,13.5,211,250,30;making=48rzqs;weighed=1yek1jh,jbqc2c 165rd52,1pwshzv gz0brw,1pwshzv sng8cb,qhhciq;#=10s7mgb",
+  "touches": "0=1;0:t3b50=1;1=1;1:t3b50=1;2=0.27;2:t3b50=0.27;3=0.27;3:t3b50=0.27;4=1;4:x7wfd=1;4:fuf7y=0.38;5=1;5:3wjl1=1",
+  "strength": "formed=",
+  "answer": "source=d359e302166136261;axis=z;solid=151427196;strength=85933970;up=[0,0,1];asked=2919190092;seconds=15",
+  "edges": "k3cbd2=x 95~100.9 -100.9~100.9 near max:100.9 max0:84,y 111~122 -63~187 near min0:128 max1:100|body concave [0,0,1] from [76,128,0] to [84,136,29.44] 0t7z-s0yb-154-ewp4-@24w3|bin_opening concave [0,0,-1] from [63.5,79.5,0] to [84,100,25] 0t7z-seke-157-4rtb-3v7q-@pnrp;1utikkc=x -100.9~-95 -100.9~100.9 near min:-100.9 min0:-84,y 111~122 -63~187 near min0:128 max1:100|body concave [0,0,1] from [-84,128,0] to [-76,136,29.44] 0t7z-m3x4-154-pdyx-@5vyk|bin_opening concave [0,0,-1] from [-84,79.5,0] to [-63.5,100,25] 0t7z-bkrc-157-dtuu-uivz-@ahjq;1fulama=x 75~75 -105.5~105.5 near max0:62.2 min1:94,y -130~-130 -63~-63 near min:-63 min:-63,z 30~30 0~30 near max:30 max:30|bolt_holes hole [0,1,0] from [57.8,-63,12.8] to [62.2,-51.5,17.2] 0t7z-2mxt-314-txzj-zmie-@0nby|body flat [1,0,0] from [94,-63,13] to [94,173,30] 0t7z-zu0h-94-r6ue-vpyf-@q6e8"
+ },
+ "partBox": [
+  [-105.5,-63,0],
+  [105.5,187,30]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Prawa szyna",
+   "faces": [
+    "feet flat [0,0,-1] from [-100.9,-63,0] to [100.9,187,0] 0t7z-lpm3-32-@rkz7"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["95 mm","100.9 mm"],
+    "y": ["111 mm","122 mm"]
+   }
+  },
+  {
+   "name": "Lewa szyna",
+   "faces": [
+    "feet flat [0,0,-1] from [-100.9,-63,0] to [100.9,187,0] 0t7z-lpm3-32-@rkz7"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["-100.9 mm","-95 mm"],
+    "y": ["111 mm","122 mm"]
+   }
+  },
+  {
+   "name": "Tył prawy",
+   "faces": [
+    "tail flat [0,0,1] from [84,165,22.5] to [100.9,187,22.5] 0t7z-xghk-80-7lzi-x4mj-@veud"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Tył lewy",
+   "faces": [
+    "tail flat [0,0,1] from [-100.9,165,22.5] to [-84,187,22.5] 0t7z-nq4e-80-7lzi-jl82-@wqs9"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Ręka na rogu",
+   "faces": [
+    "feet flat [0,-1,0] from [-105.5,-63,0] to [105.5,-63,30] 0t7z-lpm3-92-@lgr9"
+   ],
+   "through": ["75 mm","-130 mm","30 mm"],
+   "force": [0,0,"-100 N"]
+  },
+  {
+   "name": "Pełny kosz",
+   "faces": [
+    "bin_seat flat [0,0.71,0.71] from [-63.5,-53,25] to [63.5,-48,30] 0t7z-lpm3-141-@9efk",
+    "bin_seat flat [0,-0.71,0.71] from [-63.5,100,25] to [63.5,105,30] 0t7z-lpm3-141-@ains",
+    "bin_seat flat [-0.71,0,0.71] from [84,-27.5,25] to [89,79.5,30] 0t7z-lpm3-141-@vhxv",
+    "bin_seat flat [0.71,0,0.71] from [-89,-27.5,25] to [-84,79.5,30] 0t7z-lpm3-141-@ug96"
+   ],
+   "force": [0,0,"-35 N"]
+  }
+ ]
+}

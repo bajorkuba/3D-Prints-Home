@@ -1,0 +1,75 @@
+partdown 3
+part "Szufladka" {
+  material "PETG"
+  color "#c96f4a"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PLA"
+  use body = part("body.part")
+
+  param spring_w = 22 mm in 16..23 mm "Szerokość sprężyny"
+  param ledge = 9 mm in 7..12 mm "Wysięg półki na kciuk"
+
+  let width = body.tunnel_w - 2 * body.gap
+  let plate = body.floor_t
+  let top = body.ceiling - body.slide_z
+  let block_top = body.block_z - body.slide_z
+  let back = body.edge_y + body.block_d
+  let root = body.root_y
+  // Room beside and above the spring.
+  let slit = 0.8 mm
+  let strip_x = spring_w / 2 + slit
+
+  // Floor with the spring cut free on both sides. The strips slide in the body.
+  sketch floor_plan on xy {
+    strips = rect(width, back - 7.3 mm, center: [0, (back + 7.3 mm) / 2])
+    slits = rect(2 * strip_x, root - 4 mm, center: [0, (root + 4 mm) / 2])
+    spring = rect(spring_w, root + 1 mm - 3 mm, center: [0, (root + 4 mm) / 2])
+    outline = strips - slits + spring
+  }
+  floor = extrude(floor_plan, plate)
+
+  // Front with a thumb ledge and the catch. It hangs on the spring alone.
+  sketch front_plan on yz(-width / 2) {
+    face = polygon([[0, 0], [6.5 mm, 0], [6.5 mm, top - 0.7 mm], [-ledge, top - 0.7 mm], [-ledge, top - 3.2 mm], [0, top - 3.2 mm - ledge]])
+  }
+  front = extrude(front_plan, width)
+  soft_ledge = fillet(edges(front.side(face.edge[3]), front.start + front.end), 5 mm)
+  soft_lip = fillet(edges(front.side(face.edge[3]), front.side(face.edge[2]) + front.side(face.edge[4])), 0.8 mm)
+
+  // Catch that springs up behind the body's edge. Its slope lets the drawer click shut.
+  sketch catch_plan on yz(-15 mm) {
+    hook = polygon([[2.5 mm, top - 1.5 mm], [6.4 mm, top - 1.5 mm], [6.4 mm, top - 0.7 mm], [3.6 mm, top + 1.9 mm], [2.6 mm, top + 1.9 mm]])
+  }
+  catch = extrude(catch_plan, 30 mm)
+
+  // Low rim that keeps the tablet from sliding off.
+  sketch rim_plan on xy(plate - 0.5 mm) {
+    ends = rect(body.rim, body.edge_y - 7.3 mm + 2 mm, center: [width / 2 - body.rim / 2, (body.edge_y + 7.3 mm + 2 mm) / 2])
+    lips = rect(width / 2 - strip_x, 2.1 mm, center: [(width / 2 + strip_x) / 2, 7.3 mm + 1.05 mm])
+    outline = ends + lips
+  }
+  rim_right = extrude(rim_plan, 5.5 mm)
+  rim_left = mirror(rim_right, across: yz)
+
+  // The block carries the stack while the drawer is out. It pushes the lowest tablet out.
+  sketch block_plan on yz(-width / 2) {
+    block = polygon([[body.edge_y, plate], [back, plate], [back, block_top], [body.edge_y + 0.5 mm, block_top], [body.edge_y, block_top - 0.5 mm]])
+  }
+  block = extrude(block_plan, width)
+  // Room above the spring, so that it bends along its whole length.
+  sketch over_plan on xz(-(body.edge_y - 1 mm)) { over = rect(2 * strip_x, 3.2 mm, center: [0, plate + 1.6 mm]) }
+  over = cut(over_plan, depth: root - body.edge_y + 1 mm)
+
+  // Soft root, where the spring bends most.
+  soft_root = fillet(edges(near: [0, root, plate]), 2 mm)
+
+  // Slot for the stop screw.
+  sketch slot_plan on xy(plate + 0.4 mm) {
+    slot = slot(from: [-body.screw_x, body.screw_y], to: [-body.screw_x, body.screw_y + body.stroke + 0.3 mm], width: 3.8 mm)
+  }
+  stop_slot = cut(slot_plan, depth: plate + 1 mm)
+
+  frame slide = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, body.edge_y - body.tab_w / 2 - 2.7 mm, plate], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(floor.bottom, at: [0, 0])
+}

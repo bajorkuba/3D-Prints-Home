@@ -1,0 +1,17 @@
+partdown 3
+part "Tabletka do zmywarki" {
+  material "Sprasowany detergent" (density: 1050 kg/m3)
+  color "#8fb3c9"
+  bought
+  designation "Twarde tabletki do zmywarki, ok. {tab_l:mm} x {tab_w:mm} x {tab_h:mm}"
+  use body = part("body.part")
+  // rough: a plain block for a pressed tablet in its film.
+  let tab_l = body.tab_l
+  let tab_w = body.tab_w
+  let tab_h = body.tab_h
+
+  sketch plan on xy { outline = rect(tab_l, tab_w, corner: 3 mm) }
+  brick = extrude(plan, tab_h)
+  soft = chamfer(edges(brick.top + brick.bottom), 1.2 mm)
+  frame foot = place(brick.bottom, at: [0, 0], x: [1, 0, 0])
+}

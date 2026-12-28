@@ -1,0 +1,36 @@
+partdown 3
+part "Wieczko" {
+  material "PETG"
+  color "#c96f4a"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PLA"
+  use body = part("body.part")
+
+  param tongue_w = 20 mm in 16..22 mm "Szerokość uchwytu"
+  param reach = 8 mm in 6..12 mm "Wysięg uchwytu"
+  param play = 0.3 mm in 0.2..0.5 mm "Luz w prowadnicach"
+
+  let thick = body.lid_t - 0.1 mm
+  let long = body.depth - 3 mm - body.top_y - 0.4 mm
+  let half = body.lid_w / 2 - play
+  // Plate with sloped sides that the rails hold down.
+  sketch section on xz {
+    plate = polygon([[-half - thick, 0], [half + thick, 0], [half, thick], [-half, thick]])
+  }
+  plate = extrude(section, long, down: true)
+  // Front corners that follow the body's round ones.
+  sketch outline_plan on xy { outline = rect(body.width, long + 10 mm, center: [0, long / 2 + 5 mm], corner: [7.5 mm, 7.5 mm, 0, 0]) }
+  soft = cut(outline_plan, outside: true)
+
+  // Finger tab in front.
+  sketch tab_plan on xy { tab = rect(tongue_w, reach + 2 mm, center: [0, 1 mm - reach / 2], corner: [5 mm, 5 mm, 0, 0]) }
+  tab = extrude(tab_plan, thick)
+
+  // Its screw goes through here into the nut in the body.
+  let lock_y = body.lock_y - body.top_y
+  lock = hole(plate.side(plate.edge[2]), at: [0, lock_y, thick], d: 3.4 mm)
+
+  frame lock_seat = axis(lock, at: plate.side(plate.edge[2]))
+  frame slide = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(plate.side(plate.edge[2]), at: [0, 0])
+}

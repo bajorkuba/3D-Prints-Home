@@ -1,0 +1,45 @@
+{
+ "title": "Naciśnij zatrzask",
+ "format": "5.160",
+ "target": 3,
+ "body": "drawer_left",
+ "inputs": [
+  "drawer_left.spring_w * drawer_left.ledge",
+  "body.root_y",
+  "drawer_left.zsize"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=danvcvo2166136261;axis=z;parts=2n8jk,1,0 34kmh,1,0 4w1e5,1,0 czyni,2,1 ez29o,1,0 ns457,1,0 qnuvs,1,1;czyni:contact=-21.2,21.2,-19.8,-14.3 -9,78.6,9.3,14.7 0,26.9,0,2.6;qnuvs:contact=-21.2,21.2,-21.2,21.2 -9,78.6,0,78.6 0,26.9,0,26.9;qnuvs:material=PETG;drawer_left.spring_w * drawer_left.ledge @ drawer_left.spring_w:mm1:22 drawer_left.ledge:mm1:9 @ drawer_left.spring_w*drawer_left.ledge=198;body.root_y @ body.root_y:mm1:69.60611 @ body.root_y=69.60611;drawer_left.zsize @ drawer_left.zsize:mm1:26.9 @ drawer_left.zsize=26.9;qnuvs:layout=23000,0,22.8,41.4,112.4,42.4,87.6,26.9;#=1elbec2",
+  "touches": "0=1;0:qnuvs=1;1=0",
+  "strength": "formed=",
+  "answer": "source=dc2wam2166136261;axis=z;solid=1368097166;strength=640402405;up=[0,0,1];asked=3947766268;seconds=7",
+  "edges": "1gtwk43=x 0~0 -20.4~20.4 middle min0:-16.2 max0:16.2,y -5~-5 -8.2~6.5 near min:-8.2 min1:2.52,z 24.3~24.3 24.3~24.3 near min:24.3 min:24.3|soft_lip convex [1,0,0] from [-16.2,-9,23.5] to [16.2,-8.2,24.3] 0t7z-n300-157-08hg-@tbdl|catch flat [0,-1,0.03] from [-15,2.52,24.3] to [15,2.6,26.9] 0t7z-lpm3-100-@rv8m"
+ },
+ "partBox": [
+  [-21.2,-9,0],
+  [21.2,78.61,26.9]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "3600 s",
+ "temperature": "30 °C",
+ "clamps": [
+  {
+   "name": "Tylny blok",
+   "faces": [
+    "floor flat [0,1,0] from [-21.2,78.61,0] to [21.2,78.61,14] 0t7z-lpm3-100-@spgn"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Kciuk",
+   "faces": [
+    "front flat [0,0,1] from [-20.4,-8.2,24.3] to [20.4,6.5,24.3] 0t7z-lpm3-79-@it72"
+   ],
+   "spot": [0,"-5 mm","24.3 mm"],
+   "force": [0,0,"-4.6 N"]
+  }
+ ]
+}

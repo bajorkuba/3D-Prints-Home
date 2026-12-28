@@ -1,0 +1,22 @@
+partdown 3
+part "Szafka (makieta)" {
+  material "Chipboard" (density: 650 kg/m3)
+  color "#f3f3f0"
+  bought
+  designation ""
+  // rough: to tylko tło, bez zawiasów i półek. Grubość ścianek jest założona.
+  param inside_w = 365 mm in 250..450 mm "Szerokość wnętrza"
+  param inside_d = 280 mm in 200..440 mm "Głębokość wnętrza"
+  param panel = 16 mm in 12..20 mm "Grubość ścianek"
+  let ow = inside_w + 2 * panel
+  sketch floor_plan on xy(-panel) { outline = rect(ow, inside_d + 6 mm, center: [0, -inside_d / 2 + 3 mm]) }
+  base = extrude(floor_plan, panel)
+  sketch side_plan on xy {
+    left = rect(panel, inside_d, center: [-(inside_w + panel) / 2, -inside_d / 2])
+    back = rect(ow, 6 mm, center: [0, 3 mm])
+  }
+  sides = extrude(side_plan, 120 mm)
+  sketch right_plan on xy { right = rect(panel, inside_d, center: [(inside_w + panel) / 2, -inside_d / 2]) }
+  right_side = extrude(right_plan, 40 mm)
+  frame inside = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

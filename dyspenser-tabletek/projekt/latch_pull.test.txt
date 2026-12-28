@@ -1,0 +1,52 @@
+{
+ "title": "Szarpnięcie",
+ "format": "5.160",
+ "target": 2,
+ "body": "drawer_left",
+ "inputs": [
+  "drawer_left.ledge",
+  "body.root_y",
+  "drawer_left.zsize"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=danvcvo2166136261;axis=z;parts=2n8jk,1,0 34kmh,1,0 4w1e5,1,0 czyni,2,1 ez29o,1,0 ns457,1,0 qnuvs,1,1;czyni:contact=-21.2,21.2,-19.8,-14.3 -9,78.6,9.3,14.7 0,26.9,0,2.6;qnuvs:contact=-21.2,21.2,-21.2,21.2 -9,78.6,0,78.6 0,26.9,0,26.9;qnuvs:material=PETG;drawer_left.ledge @ drawer_left.ledge:mm1:9 @ drawer_left.ledge=9;body.root_y @ body.root_y:mm1:69.60611 @ body.root_y=69.60611;drawer_left.zsize @ drawer_left.zsize:mm1:26.9 @ drawer_left.zsize=26.9;qnuvs:layout=23000,0,22.8,41.4,112.4,42.4,87.6,26.9;#=xvd2wq",
+  "touches": "0=1;0:qnuvs=1;1=0;2=1;2:qnuvs=1",
+  "strength": "formed=",
+  "answer": "source=dc2wam2166136261;axis=z;solid=1368097166;strength=3470634738;up=[0,0,1];asked=3956597596;seconds=7"
+ },
+ "partBox": [
+  [-21.2,-9,0],
+  [21.2,78.61,26.9]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "30 °C",
+ "clamps": [
+  {
+   "name": "Tylny blok",
+   "faces": [
+    "floor flat [0,1,0] from [-21.2,78.61,0] to [21.2,78.61,14] 0t7z-lpm3-100-@spgn"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Szarpnięcie",
+   "faces": [
+    "front flat [0,-0.71,-0.71] from [-20.4,-8.77,12.8] to [20.4,0,21.57] 0t7z-lpm3-138-@ktfs"
+   ],
+   "force": [0,"-80 N",0],
+   "supports": false
+  },
+  {
+   "name": "Zaczep",
+   "faces": [
+    "catch flat [0,-1,0.03] from [-15,2.52,24.3] to [15,2.6,26.9] 0t7z-lpm3-100-@rv8m"
+   ],
+   "force": [0,"80 N",0],
+   "supports": false
+  }
+ ]
+}

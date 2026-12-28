@@ -1,0 +1,5 @@
+{"v":1,"createdOnFiles":{"v":1,"at":"2026-12-28T13:20:00Z"},"title":"Wysuwana listwa Digitus pod biurko","units":"metric","couldInjure":true,"risks":["injury"],"suggest":[
+ {"title":"Try it","about":"Wysuń listwę i wepnij ładowarkę"},
+ {"title":"Build it","about":"Wydruk, wkręty i montaż pod blatem"},
+ {"title":"Obciąż wózek","about":"Czy wózek zniesie oparcie dłoni?"},
+ {"title":"Szarpnij wtyczkę","about":"Szarpnięcie wtyczki 100 N"}],"safetyCheck":{"risks":["injury"],"outcome":"done","at":"2026-12-28T13:45:21.503Z"}}

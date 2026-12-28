@@ -1,0 +1,96 @@
+{
+ "title": "Obciąż wózek",
+ "format": "5.160",
+ "target": 2,
+ "maxDeflection": "6 mm",
+ "body": "carriage",
+ "inputs": [
+  "strip.mass * gravity + 22 N",
+  "carriage.depth",
+  "carriage.strip_h",
+  "rail_r.stop_y"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d18wn35x2166136261;axis=z;parts=czyni,4,4 gzcab,4,4 kuef2,2,2 my38c,1,1 t3b50,2,2 tc0am,20,4 uzcx9,2,0;czyni:contact=-107,107,-103.8,-103.8,96.2,96.2,-96.2,-96.2,103.8,103.8 0,190,0,0,0,0,8.5,8.5,8.5,8.5 -98,0.4,-95.8,-95.8,-37.8,-37.8,-88.2,-88.2,-30.2,-30.2;gzcab:contact=-107,107,-104,-104,96,96,-96,-96,104,104 0,190,4.5,4.5,4.5,4.5,7.7,7.7,7.7,7.7 -98,0.4,-95.5,-95.5,-37.5,-37.5,-88.5,-88.5,-30.5,-30.5;kuef2:contact=-107,107,-107,93,-93,107 0,190,0,0,0,0 -98,0.4,-98,-98,-27,-27;my38c:contact=-107,107,-107,107 0,190,0,43.5 -98,0.4,-85.5,-40.5;t3b50:contact=-107,107,-107,62,-62,107 0,190,59.8,59.8,190,190 -98,0.4,-26,-26,0.4,0.4;tc0am:contact=-107,107,-90,-75,67,82,-82,-67,75,90 0,190,69.8,69.8,161.8,161.8,77.8,77.8,169.8,169.8 -98,0.4,-6,-6,-6,-6,0.4,0.4,0.4,0.4;t3b50:material=PETG;strip.mass * gravity + 22 N @ strip.mass:g1:800 @ ((strip.mass*9806.65+((22)*1000000))/1000000)=29.84532;carriage.depth @ carriage.depth:mm1:190 @ carriage.depth=190;carriage.strip_h @ carriage.strip_h:mm1:46 @ carriage.strip_h=46;rail_r.stop_y @ rail_r.stop_y:mm1:97 @ rail_r.stop_y=97;t3b50:layout=32000,94,0,184.8,-12.5,214,190,98.4;my38c:layout=11400,0,0,21,-63,214,190,98.4;making=rc7t2e;weighed=wnj6d3,qhhciq;#=1rhxcom",
+  "touches": "0=1;0:t3b50=1;1=1;1:my38c=1;2=0;3=1;3:t3b50=1;4=1;4:t3b50=1;5=1;5:t3b50=1;6=1;6:t3b50=1",
+  "strength": "formed=",
+  "answer": "source=d18wn35x2166136261;axis=z;solid=3461812507;strength=3642561600;up=[0,0,1];asked=2840461033;seconds=58",
+  "edges": "13ac869=y 160~189 2~189 near max:189 min:2;1agoyyz=x 0~0 -107~107 middle max0:-11.61 min1:11.61,y -15~-15 0~42.3 near min:0 min:0,z -63~-63 -86~-86 near min:-86 min:-86|windows flat [-0.87,0.5,0] from [-16.8,18,-94] to [-11.61,27,-86] 0t7z-d0tg-115-rfxw-b2ap-@3a11|windows flat [0.87,0.5,0] from [11.61,18,-94] to [16.8,27,-86] 0t7z-6bge-115-su9x-5ocq-@dpkq;c7qqy6=x 101~101 95.6~106 middle max:106 min:95.6,y 8~8 2~189 near min:2 max:189,z -4.35~-4.35 -4.35~-4.35 near min:-4.35 min:-4.35;1up4vds=x 104~104 101.28~107 middle min:101.28 max:107,y 68~68 0~190 near max0:68.85 min1:55.96,z -17.35~-17.35 -20.07~-14.35 near max1:-18.54 max:-14.35|body flat [0,-0.96,0.27] from [-107,50.5,-83.25] to [107,68.85,-17] 0t7z-lpm3-102-@w2wi|body flat [0,0.53,-0.85] from [-107,55.96,-92.77] to [107,173.55,-18.54] 0t7z-vxs8-87-hxx4-0k5j-@lor6;t8ngf7=x -104~-104 -107~-101.28 middle max:-101.28 min:-107,y 68~68 0~190 near max0:68.85 min1:55.96,z -17.35~-17.35 -20.07~-14.35 near max1:-18.54 max:-14.35|body flat [0,-0.96,0.27] from [-107,50.5,-83.25] to [107,68.85,-17] 0t7z-lpm3-102-@w2wi|body flat [0,0.53,-0.85] from [-107,55.96,-92.77] to [107,173.55,-18.54] 0t7z-vxs8-87-hxx4-0k5j-@lor6;14wkz94=x -100.5~-100.5 -106~-95.6 middle max:-95.6 min:-106,y 175~175 2~189 near max:189 min:2,z -4.35~-4.35 -4.35~-4.35 near min:-4.35 min:-4.35;1n4l402=x -107~-107 -107~-107 near min:-107 min:-107,y 68~68 0~190 near min:0 max:190,z -10~-10 -14.35~-5.35 middle min:-14.35 max:-5.35"
+ },
+ "partBox": [
+  [-107,0,-98],
+  [107,190,0.4]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "30 °C",
+ "clamps": [
+  {
+   "name": "Tył w szynie P",
+   "faces": [
+    "body flat [0,0,1] from [95.6,2,-4.35] to [106,189,-4.35] 0t7z-02sz-100-hy2s-krbq-@y687"
+   ],
+   "between": {
+    "y": ["160 mm","189 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Listwa z wtyczkami",
+   "faces": [
+    "body flat [0,0,1] from [-107,0,-86] to [107,42.3,-86] 0t7z-hvkk-88-t0ky-6t9w-@d8oa"
+   ],
+   "through": [0,"-15 mm","-63 mm"],
+   "force": [0,0,"-30 N"],
+   "supports": false
+  },
+  {
+   "name": "Dłoń w rogu",
+   "faces": [
+    "body flat [0,0,1] from [95.6,2,-4.35] to [106,189,-4.35] 0t7z-02sz-100-hy2s-krbq-@y687"
+   ],
+   "spot": ["101 mm","8 mm","-4.35 mm"],
+   "force": [0,0,"-200 N"],
+   "supports": false
+  },
+  {
+   "name": "Szyna prawa",
+   "faces": [
+    "lip_room flat [0.71,0,-0.71] from [101.28,0,-20.07] to [107,190,-14.35] 0t7z-lpm3-141-@z6w2"
+   ],
+   "spot": ["104 mm","68 mm","-17.35 mm"],
+   "force": ["-332.380263 N",0,"332.380263 N"],
+   "supports": true
+  },
+  {
+   "name": "Szyna lewa",
+   "faces": [
+    "lip_room flat [-0.71,0,-0.71] from [-107,0,-20.07] to [-101.28,190,-14.35] 0t7z-lpm3-141-@osfn"
+   ],
+   "spot": ["-104 mm","68 mm","-17.35 mm"],
+   "force": ["30.8496651 N",0,"30.8496651 N"],
+   "supports": true
+  },
+  {
+   "name": "Tył po lewej",
+   "faces": [
+    "body flat [0,0,1] from [-106,2,-4.35] to [-95.6,189,-4.35] 0t7z-bvts-100-hy2s-krbq-@y687"
+   ],
+   "spot": ["-100.5 mm","175 mm","-4.35 mm"],
+   "force": [0,0,"-11.3447156 N"],
+   "supports": true
+  },
+  {
+   "name": "Lewy bok",
+   "faces": [
+    "lip_room flat [-1,0,0] from [-107,0,-14.35] to [-107,190,-5.35] 0t7z-49p8-100-c4m9-f9od-@rkz7"
+   ],
+   "spot": ["-107 mm","68 mm","-10 mm"],
+   "force": ["301.530598 N",0,0],
+   "supports": true
+  }
+ ]
+}

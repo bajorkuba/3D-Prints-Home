@@ -1,0 +1,20 @@
+# 3D Prints: Home
+
+Projekty do druku na Bambu X2D (dysza 0,6 mm, główna głowica). Stan z 28.12.2026.
+
+**Żaden projekt nie jest jeszcze gotowy do druku.** Powody są w tabeli. Nic nie było jeszcze wydrukowane ani sprawdzone w praktyce, a wyniki wytrzymałości to szacunki dla PETG. Przed użyciem niech projekt obejrzy ktoś z odpowiednimi kwalifikacjami.
+
+| Folder | Co to jest | Co blokuje druk |
+|---|---|---|
+| [szafka-enhet](szafka-enhet) | Uchwyt na szczoteczkę Oral-B iO3, płyty gridfinity, ograniczniki, dolne uchwyty drzwi | Pomiary szafki, drzwi i rączki szczoteczki |
+| [dyspenser-tabletek](dyspenser-tabletek) | Dyspenser na 26 tabletek do zmywarki | Pomiar tabletki |
+| [kosz-pod-biurko](kosz-pod-biurko) | Wysuwany kosz 2,6 l na szynach | Zagrożenie pożarem i zbyt słabe szyny |
+| [listwa-digitus](listwa-digitus) | Wysuwana listwa Digitus 10" 4x Schuko | Zagrożenia elektryczne i brak pomiarów listwy |
+
+## Co jest w folderach
+
+- `druk/*.3mf`: pliki do slicera z ustawieniami ścianek i wypełnienia (PETG)
+- `druk/*.stl`: te same płyty bez ustawień
+- `*.step`: model do innych programów CAD
+- `projekt/`: źródła modelu z 3D Builds w Claude, razem z krokami montażu (`build_it.tab.txt`)
+- `podglad.png`: podgląd modelu

@@ -1,0 +1,2434 @@
+{
+ "title": "Try it",
+ "about": "Weź tabletkę i uzupełnij zapas",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "simulated",
+ "place": {
+  "like": "kitchen_floor",
+  "wall": "91 mm"
+ },
+ "floor": {
+  "z": "-1500 mm"
+ },
+ "design": {
+  "fixed": true,
+  "loose": [
+   "tablet",
+   "lid",
+   "lock_screw"
+  ],
+  "flexible": [
+   "drawer_right",
+   "drawer_left"
+  ],
+  "standIns": {
+   "body": [
+    {
+     "prism": [
+      [
+       0,
+       "body.ceiling"
+      ],
+      [
+       "body.col_y",
+       "body.ceiling"
+      ],
+      [
+       "body.col_y + (body.height - body.lid_t - 0.3 mm - body.ceiling) * tan(body.lean)",
+       "body.height - body.lid_t - 0.3 mm - 2 mm"
+      ],
+      [
+       "body.col_y + (body.height - body.lid_t - 0.3 mm - body.ceiling) * tan(body.lean) - 5 mm",
+       "body.height - body.lid_t - 0.3 mm - 2 mm"
+      ]
+     ],
+     "width": "body.width",
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "prism": [
+      [
+       "body.col_y + body.col_d",
+       "body.ceiling + 0.8 mm"
+      ],
+      [
+       "body.col_y + body.col_d + 6 mm",
+       "body.ceiling + 0.8 mm"
+      ],
+      [
+       "body.col_y + body.col_d + (body.height - body.lid_t - 0.3 mm - body.ceiling) * tan(body.lean) + 6 mm",
+       "body.height - body.lid_t - 0.3 mm"
+      ],
+      [
+       "body.col_y + body.col_d + (body.height - body.lid_t - 0.3 mm - body.ceiling) * tan(body.lean)",
+       "body.height - body.lid_t - 0.3 mm"
+      ]
+     ],
+     "width": "body.width",
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "box": [
+      "body.pitch / 2 - body.col_w / 2 - (body.col_w / 2 - body.pitch / 2)",
+      "body.depth - (0 mm)",
+      "body.height - body.lid_t - 0.3 mm - (body.ceiling)"
+     ],
+     "at": [
+      "(body.col_w / 2 - body.pitch / 2 + body.pitch / 2 - body.col_w / 2) / 2",
+      "(0 mm + body.depth) / 2",
+      "(body.ceiling + body.height - body.lid_t - 0.3 mm) / 2"
+     ]
+    },
+    {
+     "box": [
+      "body.width / 2 - (body.pitch / 2 + body.col_w / 2)",
+      "body.depth - (0 mm)",
+      "body.height - body.lid_t - 0.3 mm - (body.ceiling)"
+     ],
+     "at": [
+      "(body.pitch / 2 + body.col_w / 2 + body.width / 2) / 2",
+      "(0 mm + body.depth) / 2",
+      "(body.ceiling + body.height - body.lid_t - 0.3 mm) / 2"
+     ]
+    },
+    {
+     "box": [
+      "-body.pitch / 2 - body.col_w / 2 - (-body.width / 2)",
+      "body.depth - (0 mm)",
+      "body.height - body.lid_t - 0.3 mm - (body.ceiling)"
+     ],
+     "at": [
+      "(-body.width / 2 + -body.pitch / 2 - body.col_w / 2) / 2",
+      "(0 mm + body.depth) / 2",
+      "(body.ceiling + body.height - body.lid_t - 0.3 mm) / 2"
+     ]
+    },
+    {
+     "box": [
+      "body.width / 2 - (-body.width / 2)",
+      "body.depth - (0 mm)",
+      "3 mm - (0 mm)"
+     ],
+     "at": [
+      "(-body.width / 2 + body.width / 2) / 2",
+      "(0 mm + body.depth) / 2",
+      "(0 mm + 3 mm) / 2"
+     ]
+    },
+    {
+     "box": [
+      "body.width",
+      "6 mm",
+      "body.ceiling - body.low + 0.5 mm"
+     ],
+     "at": [
+      0,
+      "body.col_y + body.col_d + 3 mm",
+      "(body.ceiling + body.low + 2.1 mm) / 2"
+     ]
+    }
+   ],
+   "drawer_right": [
+    {
+     "box": [
+      "drawer_right.width / 2 - (-drawer_right.width / 2)",
+      "drawer_right.back - (7.3 mm)",
+      "body.floor_t"
+     ],
+     "at": [
+      "(-drawer_right.width / 2 + drawer_right.width / 2) / 2",
+      "(7.3 mm + drawer_right.back) / 2",
+      "body.floor_t / 2"
+     ]
+    },
+    {
+     "prism": [
+      [
+       0,
+       0
+      ],
+      [
+       "6.5 mm",
+       0
+      ],
+      [
+       "6.5 mm",
+       "drawer_right.top - 0.7 mm"
+      ],
+      [
+       "-drawer_right.ledge",
+       "drawer_right.top - 0.7 mm"
+      ],
+      [
+       "-drawer_right.ledge",
+       "drawer_right.top - 3.2 mm"
+      ]
+     ],
+     "width": "drawer_right.width",
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "prism": [
+      [
+       "body.edge_y",
+       "body.floor_t"
+      ],
+      [
+       "drawer_right.back",
+       "body.floor_t"
+      ],
+      [
+       "drawer_right.back",
+       "drawer_right.block_top"
+      ],
+      [
+       "body.edge_y + 0.5 mm",
+       "drawer_right.block_top"
+      ],
+      [
+       "body.edge_y",
+       "drawer_right.block_top - 0.5 mm"
+      ]
+     ],
+     "width": "drawer_right.width",
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "box": [
+      "drawer_right.width / 2 - (drawer_right.width / 2 - body.rim)",
+      "body.edge_y - (9.4 mm)",
+      "body.floor_t + 5 mm - body.floor_t"
+     ],
+     "at": [
+      "(drawer_right.width / 2 - body.rim + drawer_right.width / 2) / 2",
+      "(9.4 mm + body.edge_y) / 2",
+      "(body.floor_t + body.floor_t + 5 mm) / 2"
+     ]
+    },
+    {
+     "box": [
+      "-drawer_right.width / 2 + body.rim - (-drawer_right.width / 2)",
+      "body.edge_y - (9.4 mm)",
+      "body.floor_t + 5 mm - body.floor_t"
+     ],
+     "at": [
+      "(-drawer_right.width / 2 + -drawer_right.width / 2 + body.rim) / 2",
+      "(9.4 mm + body.edge_y) / 2",
+      "(body.floor_t + body.floor_t + 5 mm) / 2"
+     ]
+    }
+   ],
+   "drawer_left": [
+    {
+     "box": [
+      "drawer_left.width / 2 - (-drawer_left.width / 2)",
+      "drawer_left.back - (7.3 mm)",
+      "body.floor_t"
+     ],
+     "at": [
+      "(-drawer_left.width / 2 + drawer_left.width / 2) / 2",
+      "(7.3 mm + drawer_left.back) / 2",
+      "body.floor_t / 2"
+     ]
+    },
+    {
+     "prism": [
+      [
+       0,
+       0
+      ],
+      [
+       "6.5 mm",
+       0
+      ],
+      [
+       "6.5 mm",
+       "drawer_left.top - 0.7 mm"
+      ],
+      [
+       "-drawer_left.ledge",
+       "drawer_left.top - 0.7 mm"
+      ],
+      [
+       "-drawer_left.ledge",
+       "drawer_left.top - 3.2 mm"
+      ]
+     ],
+     "width": "drawer_left.width",
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "prism": [
+      [
+       "body.edge_y",
+       "body.floor_t"
+      ],
+      [
+       "drawer_left.back",
+       "body.floor_t"
+      ],
+      [
+       "drawer_left.back",
+       "drawer_left.block_top"
+      ],
+      [
+       "body.edge_y + 0.5 mm",
+       "drawer_left.block_top"
+      ],
+      [
+       "body.edge_y",
+       "drawer_left.block_top - 0.5 mm"
+      ]
+     ],
+     "width": "drawer_left.width",
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "box": [
+      "drawer_left.width / 2 - (drawer_left.width / 2 - body.rim)",
+      "body.edge_y - (9.4 mm)",
+      "body.floor_t + 5 mm - body.floor_t"
+     ],
+     "at": [
+      "(drawer_left.width / 2 - body.rim + drawer_left.width / 2) / 2",
+      "(9.4 mm + body.edge_y) / 2",
+      "(body.floor_t + body.floor_t + 5 mm) / 2"
+     ]
+    },
+    {
+     "box": [
+      "-drawer_left.width / 2 + body.rim - (-drawer_left.width / 2)",
+      "body.edge_y - (9.4 mm)",
+      "body.floor_t + 5 mm - body.floor_t"
+     ],
+     "at": [
+      "(-drawer_left.width / 2 + -drawer_left.width / 2 + body.rim) / 2",
+      "(9.4 mm + body.edge_y) / 2",
+      "(body.floor_t + body.floor_t + 5 mm) / 2"
+     ]
+    }
+   ],
+   "screws": [],
+   "lid": [
+    {
+     "box": [
+      "lid.half - (-lid.half)",
+      "lid.long - (1 mm)",
+      "lid.thick - (0 mm)"
+     ],
+     "at": [
+      "(-lid.half + lid.half) / 2",
+      "(1 mm + lid.long) / 2",
+      "(0 mm + lid.thick) / 2"
+     ]
+    },
+    {
+     "box": [
+      "lid.tongue_w / 2 - (-lid.tongue_w / 2)",
+      "2 mm - (-lid.reach)",
+      "lid.thick - (0 mm)"
+     ],
+     "at": [
+      "(-lid.tongue_w / 2 + lid.tongue_w / 2) / 2",
+      "(-lid.reach + 2 mm) / 2",
+      "(0 mm + lid.thick) / 2"
+     ]
+    }
+   ],
+   "lock_nut": [],
+   "lock_screw": [
+    {
+     "cylinder": [
+      "5.7 mm",
+      "1.65 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "0.825 mm"
+     ]
+    }
+   ]
+  }
+ },
+ "materials": {
+  "Sprasowany detergent": {
+   "like": "soft"
+  }
+ },
+ "joints": {
+  "pull_right": {
+   "start": 0,
+   "friction": "2 N"
+  },
+  "pull_left": {
+   "start": 0,
+   "friction": "2 N"
+  }
+ },
+ "props": {
+  "blat": {
+   "material": "Oak",
+   "shapes": [
+    {
+     "box": [
+      "1800 mm",
+      "603 mm",
+      "38 mm"
+     ],
+     "at": [
+      0,
+      "-236.5 mm",
+      "-639 mm"
+     ],
+     "color": "#c79b6b",
+     "finish": "wood",
+     "round": "4 mm"
+    }
+   ]
+  },
+  "szafki": {
+   "material": "Birch plywood",
+   "shapes": [
+    {
+     "box": [
+      "595 mm",
+      "573 mm",
+      "740 mm"
+     ],
+     "at": [
+      "-602.5 mm",
+      "-221.5 mm",
+      "-1030 mm"
+     ],
+     "color": "#5f7468"
+    },
+    {
+     "box": [
+      "595 mm",
+      "20 mm",
+      "100 mm"
+     ],
+     "at": [
+      "-602.5 mm",
+      "-458 mm",
+      "-1450 mm"
+     ],
+     "color": "#3c4a42"
+    },
+    {
+     "box": [
+      "589 mm",
+      "20 mm",
+      "732 mm"
+     ],
+     "at": [
+      "-602.5 mm",
+      "-518 mm",
+      "-1030 mm"
+     ],
+     "color": "#5f7468",
+     "round": "3 mm"
+    },
+    {
+     "box": [
+      "140.0 mm",
+      "8 mm",
+      "12 mm"
+     ],
+     "at": [
+      "-602.5 mm",
+      "-548 mm",
+      "-724 mm"
+     ],
+     "color": "#c9a45c",
+     "finish": "metal",
+     "round": "3 mm"
+    },
+    {
+     "box": [
+      "8.0 mm",
+      "18 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-664.5 mm",
+      "-537 mm",
+      "-724 mm"
+     ],
+     "color": "#c9a45c",
+     "finish": "metal"
+    },
+    {
+     "box": [
+      "8.0 mm",
+      "18 mm",
+      "8 mm"
+     ],
+     "at": [
+      "-540.5 mm",
+      "-537 mm",
+      "-724 mm"
+     ],
+     "color": "#c9a45c",
+     "finish": "metal"
+    },
+    {
+     "box": [
+      "595 mm",
+      "573 mm",
+      "740 mm"
+     ],
+     "at": [
+      "602.5 mm",
+      "-221.5 mm",
+      "-1030 mm"
+     ],
+     "color": "#5f7468"
+    },
+    {
+     "box": [
+      "595 mm",
+      "20 mm",
+      "100 mm"
+     ],
+     "at": [
+      "602.5 mm",
+      "-458 mm",
+      "-1450 mm"
+     ],
+     "color": "#3c4a42"
+    },
+    {
+     "box": [
+      "589 mm",
+      "20 mm",
+      "732 mm"
+     ],
+     "at": [
+      "602.5 mm",
+      "-518 mm",
+      "-1030 mm"
+     ],
+     "color": "#5f7468",
+     "round": "3 mm"
+    },
+    {
+     "box": [
+      "140.0 mm",
+      "8 mm",
+      "12 mm"
+     ],
+     "at": [
+      "602.5 mm",
+      "-548 mm",
+      "-724 mm"
+     ],
+     "color": "#c9a45c",
+     "finish": "metal",
+     "round": "3 mm"
+    },
+    {
+     "box": [
+      "8.0 mm",
+      "18 mm",
+      "8 mm"
+     ],
+     "at": [
+      "540.5 mm",
+      "-537 mm",
+      "-724 mm"
+     ],
+     "color": "#c9a45c",
+     "finish": "metal"
+    },
+    {
+     "box": [
+      "8.0 mm",
+      "18 mm",
+      "8 mm"
+     ],
+     "at": [
+      "664.5 mm",
+      "-537 mm",
+      "-724 mm"
+     ],
+     "color": "#c9a45c",
+     "finish": "metal"
+    }
+   ]
+  },
+  "zmywarka": {
+   "material": "Stainless steel",
+   "shapes": [
+    {
+     "box": [
+      "14 mm",
+      "573 mm",
+      "738 mm"
+     ],
+     "at": [
+      "-293.0 mm",
+      "-221.5 mm",
+      "-1031 mm"
+     ],
+     "color": "#c3c7ca",
+     "finish": "metal"
+    },
+    {
+     "box": [
+      "14 mm",
+      "573 mm",
+      "738 mm"
+     ],
+     "at": [
+      "293.0 mm",
+      "-221.5 mm",
+      "-1031 mm"
+     ],
+     "color": "#c3c7ca",
+     "finish": "metal"
+    },
+    {
+     "box": [
+      "600 mm",
+      "573 mm",
+      "14 mm"
+     ],
+     "at": [
+      0,
+      "-221.5 mm",
+      "-669 mm"
+     ],
+     "color": "#c3c7ca",
+     "finish": "metal"
+    },
+    {
+     "box": [
+      "600 mm",
+      "573 mm",
+      "30 mm"
+     ],
+     "at": [
+      0,
+      "-221.5 mm",
+      "-1385 mm"
+     ],
+     "color": "#c3c7ca",
+     "finish": "metal"
+    },
+    {
+     "box": [
+      "600 mm",
+      "20 mm",
+      "738 mm"
+     ],
+     "at": [
+      0,
+      "55 mm",
+      "-1031 mm"
+     ],
+     "color": "#aeb3b7",
+     "finish": "metal"
+    },
+    {
+     "box": [
+      "600 mm",
+      "20 mm",
+      "100 mm"
+     ],
+     "at": [
+      0,
+      "-458 mm",
+      "-1450 mm"
+     ],
+     "color": "#3c4a42"
+    }
+   ]
+  },
+  "drzwi": {
+   "material": "Stainless steel",
+   "shapes": [
+    {
+     "box": [
+      "592 mm",
+      "620 mm",
+      "39 mm"
+     ],
+     "at": [
+      0,
+      "-818 mm",
+      "-1375.5 mm"
+     ],
+     "color": "#5f7468",
+     "round": "4 mm"
+    },
+    {
+     "box": [
+      "560 mm",
+      "602 mm",
+      "10 mm"
+     ],
+     "at": [
+      0,
+      "-813 mm",
+      "-1355 mm"
+     ],
+     "color": "#c3c7ca",
+     "finish": "metal",
+     "round": "3 mm"
+    }
+   ]
+  },
+  "komora": {
+   "material": "ABS",
+   "shapes": [
+    {
+     "box": [
+      "104 mm",
+      "80 mm",
+      "1.5 mm"
+     ],
+     "at": [
+      "70.0 mm",
+      "-838 mm",
+      "-1349.25 mm"
+     ],
+     "color": "#3b4045"
+    },
+    {
+     "box": [
+      "12 mm",
+      "80 mm",
+      "9 mm"
+     ],
+     "at": [
+      "24.0 mm",
+      "-838 mm",
+      "-1345.5 mm"
+     ],
+     "color": "#3b4045"
+    },
+    {
+     "box": [
+      "12 mm",
+      "80 mm",
+      "9 mm"
+     ],
+     "at": [
+      "116.0 mm",
+      "-838 mm",
+      "-1345.5 mm"
+     ],
+     "color": "#3b4045"
+    },
+    {
+     "box": [
+      "104 mm",
+      "12 mm",
+      "9 mm"
+     ],
+     "at": [
+      "70.0 mm",
+      "-872 mm",
+      "-1345.5 mm"
+     ],
+     "color": "#3b4045"
+    },
+    {
+     "box": [
+      "104 mm",
+      "12 mm",
+      "9 mm"
+     ],
+     "at": [
+      "70.0 mm",
+      "-804 mm",
+      "-1345.5 mm"
+     ],
+     "color": "#3b4045"
+    },
+    {
+     "box": [
+      "60 mm",
+      "80 mm",
+      "9 mm"
+     ],
+     "at": [
+      "170.0 mm",
+      "-838 mm",
+      "-1345.5 mm"
+     ],
+     "color": "#3b4045",
+     "round": "3 mm"
+    },
+    {
+     "cylinder": [
+      "34 mm",
+      "6 mm"
+     ],
+     "at": [
+      "170 mm",
+      "-838 mm",
+      "-1339 mm"
+     ],
+     "color": "#4d8fc4"
+    }
+   ]
+  },
+  "kosze": {
+   "material": "Nylon",
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-262 mm",
+       "-478 mm",
+       "-1240 mm"
+      ],
+      [
+       "-262 mm",
+       "-478 mm",
+       "-1300 mm"
+      ],
+      [
+       "262 mm",
+       "-478 mm",
+       "-1300 mm"
+      ],
+      [
+       "262 mm",
+       "-478 mm",
+       "-1240 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "-262 mm",
+       "-396 mm",
+       "-1240 mm"
+      ],
+      [
+       "-262 mm",
+       "-396 mm",
+       "-1300 mm"
+      ],
+      [
+       "262 mm",
+       "-396 mm",
+       "-1300 mm"
+      ],
+      [
+       "262 mm",
+       "-396 mm",
+       "-1240 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "-262 mm",
+       "-314 mm",
+       "-1240 mm"
+      ],
+      [
+       "-262 mm",
+       "-314 mm",
+       "-1300 mm"
+      ],
+      [
+       "262 mm",
+       "-314 mm",
+       "-1300 mm"
+      ],
+      [
+       "262 mm",
+       "-314 mm",
+       "-1240 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "-262 mm",
+       "-232 mm",
+       "-1240 mm"
+      ],
+      [
+       "-262 mm",
+       "-232 mm",
+       "-1300 mm"
+      ],
+      [
+       "262 mm",
+       "-232 mm",
+       "-1300 mm"
+      ],
+      [
+       "262 mm",
+       "-232 mm",
+       "-1240 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "-262 mm",
+       "-150 mm",
+       "-1240 mm"
+      ],
+      [
+       "-262 mm",
+       "-150 mm",
+       "-1300 mm"
+      ],
+      [
+       "262 mm",
+       "-150 mm",
+       "-1300 mm"
+      ],
+      [
+       "262 mm",
+       "-150 mm",
+       "-1240 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "-262 mm",
+       "-68 mm",
+       "-1240 mm"
+      ],
+      [
+       "-262 mm",
+       "-68 mm",
+       "-1300 mm"
+      ],
+      [
+       "262 mm",
+       "-68 mm",
+       "-1300 mm"
+      ],
+      [
+       "262 mm",
+       "-68 mm",
+       "-1240 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "-262 mm",
+       "14 mm",
+       "-1240 mm"
+      ],
+      [
+       "-262 mm",
+       "14 mm",
+       "-1300 mm"
+      ],
+      [
+       "262 mm",
+       "14 mm",
+       "-1300 mm"
+      ],
+      [
+       "262 mm",
+       "14 mm",
+       "-1240 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "-262 mm",
+       "-478 mm",
+       "-1300 mm"
+      ],
+      [
+       "-262 mm",
+       "15 mm",
+       "-1300 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "-130 mm",
+       "-478 mm",
+       "-1300 mm"
+      ],
+      [
+       "-130 mm",
+       "15 mm",
+       "-1300 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       0,
+       "-478 mm",
+       "-1300 mm"
+      ],
+      [
+       0,
+       "15 mm",
+       "-1300 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "130 mm",
+       "-478 mm",
+       "-1300 mm"
+      ],
+      [
+       "130 mm",
+       "15 mm",
+       "-1300 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "262 mm",
+       "-478 mm",
+       "-1300 mm"
+      ],
+      [
+       "262 mm",
+       "15 mm",
+       "-1300 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "-262 mm",
+       "-478 mm",
+       "-1240 mm"
+      ],
+      [
+       "-262 mm",
+       "15 mm",
+       "-1240 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "262 mm",
+       "-478 mm",
+       "-1240 mm"
+      ],
+      [
+       "262 mm",
+       "15 mm",
+       "-1240 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "-262 mm",
+       "-478 mm",
+       "-1240 mm"
+      ],
+      [
+       "262 mm",
+       "-478 mm",
+       "-1240 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "-262 mm",
+       "15 mm",
+       "-1240 mm"
+      ],
+      [
+       "262 mm",
+       "15 mm",
+       "-1240 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "-262 mm",
+       "-478 mm",
+       "-940 mm"
+      ],
+      [
+       "-262 mm",
+       "-478 mm",
+       "-1000 mm"
+      ],
+      [
+       "262 mm",
+       "-478 mm",
+       "-1000 mm"
+      ],
+      [
+       "262 mm",
+       "-478 mm",
+       "-940 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "-262 mm",
+       "-396 mm",
+       "-940 mm"
+      ],
+      [
+       "-262 mm",
+       "-396 mm",
+       "-1000 mm"
+      ],
+      [
+       "262 mm",
+       "-396 mm",
+       "-1000 mm"
+      ],
+      [
+       "262 mm",
+       "-396 mm",
+       "-940 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "-262 mm",
+       "-314 mm",
+       "-940 mm"
+      ],
+      [
+       "-262 mm",
+       "-314 mm",
+       "-1000 mm"
+      ],
+      [
+       "262 mm",
+       "-314 mm",
+       "-1000 mm"
+      ],
+      [
+       "262 mm",
+       "-314 mm",
+       "-940 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "-262 mm",
+       "-232 mm",
+       "-940 mm"
+      ],
+      [
+       "-262 mm",
+       "-232 mm",
+       "-1000 mm"
+      ],
+      [
+       "262 mm",
+       "-232 mm",
+       "-1000 mm"
+      ],
+      [
+       "262 mm",
+       "-232 mm",
+       "-940 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "-262 mm",
+       "-150 mm",
+       "-940 mm"
+      ],
+      [
+       "-262 mm",
+       "-150 mm",
+       "-1000 mm"
+      ],
+      [
+       "262 mm",
+       "-150 mm",
+       "-1000 mm"
+      ],
+      [
+       "262 mm",
+       "-150 mm",
+       "-940 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "-262 mm",
+       "-68 mm",
+       "-940 mm"
+      ],
+      [
+       "-262 mm",
+       "-68 mm",
+       "-1000 mm"
+      ],
+      [
+       "262 mm",
+       "-68 mm",
+       "-1000 mm"
+      ],
+      [
+       "262 mm",
+       "-68 mm",
+       "-940 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "-262 mm",
+       "14 mm",
+       "-940 mm"
+      ],
+      [
+       "-262 mm",
+       "14 mm",
+       "-1000 mm"
+      ],
+      [
+       "262 mm",
+       "14 mm",
+       "-1000 mm"
+      ],
+      [
+       "262 mm",
+       "14 mm",
+       "-940 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "-262 mm",
+       "-478 mm",
+       "-1000 mm"
+      ],
+      [
+       "-262 mm",
+       "15 mm",
+       "-1000 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "-130 mm",
+       "-478 mm",
+       "-1000 mm"
+      ],
+      [
+       "-130 mm",
+       "15 mm",
+       "-1000 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       0,
+       "-478 mm",
+       "-1000 mm"
+      ],
+      [
+       0,
+       "15 mm",
+       "-1000 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "130 mm",
+       "-478 mm",
+       "-1000 mm"
+      ],
+      [
+       "130 mm",
+       "15 mm",
+       "-1000 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "262 mm",
+       "-478 mm",
+       "-1000 mm"
+      ],
+      [
+       "262 mm",
+       "15 mm",
+       "-1000 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "-262 mm",
+       "-478 mm",
+       "-940 mm"
+      ],
+      [
+       "-262 mm",
+       "15 mm",
+       "-940 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "262 mm",
+       "-478 mm",
+       "-940 mm"
+      ],
+      [
+       "262 mm",
+       "15 mm",
+       "-940 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "-262 mm",
+       "-478 mm",
+       "-940 mm"
+      ],
+      [
+       "262 mm",
+       "-478 mm",
+       "-940 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    },
+    {
+     "tube": [
+      [
+       "-262 mm",
+       "15 mm",
+       "-940 mm"
+      ],
+      [
+       "262 mm",
+       "15 mm",
+       "-940 mm"
+      ]
+     ],
+     "d": "5 mm",
+     "color": "#dfe3e6"
+    }
+   ]
+  },
+  "talerz0": {
+   "model": "plate",
+   "fixed": true,
+   "at": [
+    "-190 mm",
+    "-68 mm",
+    "-1166 mm"
+   ],
+   "turn": [
+    0,
+    "84 deg",
+    0
+   ]
+  },
+  "talerz1": {
+   "model": "plate",
+   "fixed": true,
+   "at": [
+    "-140 mm",
+    "-68 mm",
+    "-1166 mm"
+   ],
+   "turn": [
+    0,
+    "84 deg",
+    0
+   ]
+  },
+  "talerz2": {
+   "model": "plate",
+   "fixed": true,
+   "at": [
+    "-90 mm",
+    "-68 mm",
+    "-1166 mm"
+   ],
+   "turn": [
+    0,
+    "84 deg",
+    0
+   ]
+  },
+  "talerz3": {
+   "model": "plate",
+   "fixed": true,
+   "at": [
+    "-40 mm",
+    "-68 mm",
+    "-1166 mm"
+   ],
+   "turn": [
+    0,
+    "84 deg",
+    0
+   ]
+  },
+  "szklanka0": {
+   "model": "tumbler",
+   "fixed": true,
+   "at": [
+    "-190 mm",
+    "-188 mm",
+    "-875 mm"
+   ],
+   "turn": [
+    "180 deg",
+    0,
+    0
+   ]
+  },
+  "szklanka1": {
+   "model": "tumbler",
+   "fixed": true,
+   "at": [
+    "-90 mm",
+    "-188 mm",
+    "-875 mm"
+   ],
+   "turn": [
+    "180 deg",
+    0,
+    0
+   ]
+  },
+  "szklanka2": {
+   "model": "tumbler",
+   "fixed": true,
+   "at": [
+    "30 mm",
+    "-188 mm",
+    "-875 mm"
+   ],
+   "turn": [
+    "180 deg",
+    0,
+    0
+   ]
+  },
+  "szklanka3": {
+   "model": "tumbler",
+   "fixed": true,
+   "at": [
+    "140 mm",
+    "-188 mm",
+    "-875 mm"
+   ],
+   "turn": [
+    "180 deg",
+    0,
+    0
+   ]
+  },
+  "miska": {
+   "model": "bowl",
+   "at": [
+    "300 mm",
+    "-78 mm",
+    "-619 mm"
+   ]
+  },
+  "jablko": {
+   "model": "apple",
+   "at": [
+    "300 mm",
+    "-78 mm",
+    "-604 mm"
+   ]
+  },
+  "zapas_w_srodku": {
+   "material": "soft",
+   "mass": "tablet.mass",
+   "shapes": [
+    {
+     "box": [
+      "body.tab_l + 0 mm",
+      "body.tab_w + 0 mm",
+      "body.tab_h * 0.5"
+     ],
+     "at": [
+      0,
+      0,
+      "body.tab_h * 0.25"
+     ],
+     "color": "#f6f7f8",
+     "round": "1.5 mm"
+    },
+    {
+     "box": [
+      "body.tab_l + 0 mm",
+      "body.tab_w + 0 mm",
+      "body.tab_h * 0.5 + 0.0 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "body.tab_h * 0.75 + 0.0 mm"
+     ],
+     "color": "#5aa0d8",
+     "round": "1.5 mm"
+    },
+    {
+     "cylinder": [
+      "13 mm",
+      "0.6 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "body.tab_h + 0.0 mm - 0.1 mm"
+     ],
+     "color": "#d8433c",
+     "ghost": true
+    }
+   ],
+   "copies": [
+    {
+     "at": [
+      "body.pitch / 2",
+      "body.col_y + (body.pocket_z + 2 * body.tab_h - body.ceiling) * tan(body.lean) + body.tab_w / 2 + 0.9 mm",
+      "body.pocket_z + 1 * body.tab_h + 0.15 mm"
+     ]
+    },
+    {
+     "at": [
+      "body.pitch / 2",
+      "body.col_y + (body.pocket_z + 3 * body.tab_h - body.ceiling) * tan(body.lean) + body.tab_w / 2 + 0.9 mm",
+      "body.pocket_z + 2 * body.tab_h + 0.20 mm"
+     ]
+    },
+    {
+     "at": [
+      "body.pitch / 2",
+      "body.col_y + (body.pocket_z + 4 * body.tab_h - body.ceiling) * tan(body.lean) + body.tab_w / 2 + 0.9 mm",
+      "body.pocket_z + 3 * body.tab_h + 0.25 mm"
+     ]
+    },
+    {
+     "at": [
+      "body.pitch / 2",
+      "body.col_y + (body.pocket_z + 5 * body.tab_h - body.ceiling) * tan(body.lean) + body.tab_w / 2 + 0.9 mm",
+      "body.pocket_z + 4 * body.tab_h + 0.30 mm"
+     ]
+    },
+    {
+     "at": [
+      "body.pitch / 2",
+      "body.col_y + (body.pocket_z + 6 * body.tab_h - body.ceiling) * tan(body.lean) + body.tab_w / 2 + 0.9 mm",
+      "body.pocket_z + 5 * body.tab_h + 0.35 mm"
+     ]
+    },
+    {
+     "at": [
+      "body.pitch / 2",
+      "body.col_y + (body.pocket_z + 7 * body.tab_h - body.ceiling) * tan(body.lean) + body.tab_w / 2 + 0.9 mm",
+      "body.pocket_z + 6 * body.tab_h + 0.40 mm"
+     ]
+    },
+    {
+     "at": [
+      "body.pitch / 2",
+      "body.col_y + (body.pocket_z + 8 * body.tab_h - body.ceiling) * tan(body.lean) + body.tab_w / 2 + 0.9 mm",
+      "body.pocket_z + 7 * body.tab_h + 0.45 mm"
+     ]
+    },
+    {
+     "at": [
+      "body.pitch / 2",
+      "body.col_y + (body.pocket_z + 9 * body.tab_h - body.ceiling) * tan(body.lean) + body.tab_w / 2 + 0.9 mm",
+      "body.pocket_z + 8 * body.tab_h + 0.50 mm"
+     ]
+    },
+    {
+     "at": [
+      "body.pitch / 2",
+      "body.col_y + (body.pocket_z + 10 * body.tab_h - body.ceiling) * tan(body.lean) + body.tab_w / 2 + 0.9 mm",
+      "body.pocket_z + 9 * body.tab_h + 0.55 mm"
+     ]
+    },
+    {
+     "at": [
+      "body.pitch / 2",
+      "body.col_y + (body.pocket_z + 11 * body.tab_h - body.ceiling) * tan(body.lean) + body.tab_w / 2 + 0.9 mm",
+      "body.pocket_z + 10 * body.tab_h + 0.60 mm"
+     ]
+    },
+    {
+     "at": [
+      "body.pitch / 2",
+      "body.col_y + (body.pocket_z + 12 * body.tab_h - body.ceiling) * tan(body.lean) + body.tab_w / 2 + 0.9 mm",
+      "body.pocket_z + 11 * body.tab_h + 0.65 mm"
+     ]
+    },
+    {
+     "at": [
+      "-body.pitch / 2",
+      "body.edge_y - body.tab_w / 2 - 2.7 mm",
+      "body.pocket_z + 0 * body.tab_h + 0.10 mm"
+     ]
+    },
+    {
+     "at": [
+      "-body.pitch / 2",
+      "body.col_y + (body.pocket_z + 2 * body.tab_h - body.ceiling) * tan(body.lean) + body.tab_w / 2 + 0.9 mm",
+      "body.pocket_z + 1 * body.tab_h + 0.15 mm"
+     ]
+    },
+    {
+     "at": [
+      "-body.pitch / 2",
+      "body.col_y + (body.pocket_z + 3 * body.tab_h - body.ceiling) * tan(body.lean) + body.tab_w / 2 + 0.9 mm",
+      "body.pocket_z + 2 * body.tab_h + 0.20 mm"
+     ]
+    },
+    {
+     "at": [
+      "-body.pitch / 2",
+      "body.col_y + (body.pocket_z + 4 * body.tab_h - body.ceiling) * tan(body.lean) + body.tab_w / 2 + 0.9 mm",
+      "body.pocket_z + 3 * body.tab_h + 0.25 mm"
+     ]
+    },
+    {
+     "at": [
+      "-body.pitch / 2",
+      "body.col_y + (body.pocket_z + 5 * body.tab_h - body.ceiling) * tan(body.lean) + body.tab_w / 2 + 0.9 mm",
+      "body.pocket_z + 4 * body.tab_h + 0.30 mm"
+     ]
+    },
+    {
+     "at": [
+      "-body.pitch / 2",
+      "body.col_y + (body.pocket_z + 6 * body.tab_h - body.ceiling) * tan(body.lean) + body.tab_w / 2 + 0.9 mm",
+      "body.pocket_z + 5 * body.tab_h + 0.35 mm"
+     ]
+    }
+   ]
+  },
+  "owijka": {
+   "material": "soft",
+   "on": "tablet",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "box": [
+      "body.tab_l + 0.3 mm",
+      "body.tab_w + 0.3 mm",
+      "body.tab_h * 0.5"
+     ],
+     "at": [
+      0,
+      0,
+      "body.tab_h * 0.25"
+     ],
+     "color": "#f6f7f8",
+     "round": "1.5 mm",
+     "ghost": true
+    },
+    {
+     "box": [
+      "body.tab_l + 0.3 mm",
+      "body.tab_w + 0.3 mm",
+      "body.tab_h * 0.5 + 0.15 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "body.tab_h * 0.75 + 0.075 mm"
+     ],
+     "color": "#5aa0d8",
+     "round": "1.5 mm",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "13 mm",
+      "0.6 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "body.tab_h + 0.15 mm - 0.1 mm"
+     ],
+     "color": "#d8433c",
+     "ghost": true
+    }
+   ]
+  },
+  "nowa": {
+   "material": "soft",
+   "mass": "tablet.mass",
+   "at": [
+    "150 mm",
+    "-60 mm",
+    "1 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "20 deg"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "body.tab_l + 0 mm",
+      "body.tab_w + 0 mm",
+      "body.tab_h * 0.5"
+     ],
+     "at": [
+      0,
+      0,
+      "body.tab_h * 0.25"
+     ],
+     "color": "#f6f7f8",
+     "round": "1.5 mm"
+    },
+    {
+     "box": [
+      "body.tab_l + 0 mm",
+      "body.tab_w + 0 mm",
+      "body.tab_h * 0.5 + 0.0 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "body.tab_h * 0.75 + 0.0 mm"
+     ],
+     "color": "#5aa0d8",
+     "round": "1.5 mm"
+    },
+    {
+     "cylinder": [
+      "13 mm",
+      "0.6 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "body.tab_h + 0.0 mm - 0.1 mm"
+     ],
+     "color": "#d8433c",
+     "ghost": true
+    }
+   ]
+  },
+  "szafka_gorna": {
+   "material": "Birch plywood",
+   "shapes": [
+    {
+     "box": [
+      "600 mm",
+      "328 mm",
+      "18 mm"
+     ],
+     "at": [
+      0,
+      "-73 mm",
+      "-9 mm"
+     ],
+     "color": "#f1efe8"
+    },
+    {
+     "box": [
+      "600 mm",
+      "328 mm",
+      "18 mm"
+     ],
+     "at": [
+      0,
+      "-73 mm",
+      "691 mm"
+     ],
+     "color": "#f1efe8"
+    },
+    {
+     "box": [
+      "18 mm",
+      "328 mm",
+      "682 mm"
+     ],
+     "at": [
+      "-291 mm",
+      "-73 mm",
+      "341 mm"
+     ],
+     "color": "#f1efe8"
+    },
+    {
+     "box": [
+      "18 mm",
+      "328 mm",
+      "682 mm"
+     ],
+     "at": [
+      "291 mm",
+      "-73 mm",
+      "341 mm"
+     ],
+     "color": "#f1efe8"
+    },
+    {
+     "box": [
+      "564 mm",
+      "6 mm",
+      "682 mm"
+     ],
+     "at": [
+      0,
+      "87.5 mm",
+      "341 mm"
+     ],
+     "color": "#f1efe8"
+    }
+   ]
+  },
+  "drzwi_prawe": {
+   "material": "Birch plywood",
+   "at": [
+    "300 mm",
+    "-240 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "18 deg"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "18 mm",
+      "297 mm",
+      "716 mm"
+     ],
+     "at": [
+      "9 mm",
+      "-149 mm",
+      "341 mm"
+     ],
+     "color": "#5f7468",
+     "round": "2 mm"
+    },
+    {
+     "box": [
+      "14 mm",
+      "60 mm",
+      "26 mm"
+     ],
+     "at": [
+      "-7 mm",
+      "-262 mm",
+      "20 mm"
+     ],
+     "color": "#ffffff",
+     "round": "4 mm",
+     "ghost": true
+    }
+   ]
+  },
+  "drzwi_lewe": {
+   "material": "Birch plywood",
+   "at": [
+    "-300 mm",
+    "-240 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "-18 deg"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "18 mm",
+      "297 mm",
+      "716 mm"
+     ],
+     "at": [
+      "-9 mm",
+      "-149 mm",
+      "341 mm"
+     ],
+     "color": "#5f7468",
+     "round": "2 mm"
+    },
+    {
+     "box": [
+      "14 mm",
+      "60 mm",
+      "26 mm"
+     ],
+     "at": [
+      "7 mm",
+      "-262 mm",
+      "20 mm"
+     ],
+     "color": "#ffffff",
+     "round": "4 mm",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "grips": {
+  "tablet": {
+   "kind": "pinch",
+   "at": [
+    0,
+    0,
+    "body.tab_h * 0.6"
+   ],
+   "from": [
+    0,
+    -0.5,
+    1
+   ],
+   "thumb": [
+    -1,
+    0,
+    0
+   ]
+  },
+  "nowa": {
+   "kind": "pinch",
+   "at": [
+    0,
+    0,
+    "body.tab_h * 0.6"
+   ],
+   "from": [
+    0,
+    -0.5,
+    1
+   ],
+   "thumb": [
+    -1,
+    0,
+    0
+   ]
+  },
+  "zapas_w_srodku": {
+   "kind": "pinch",
+   "at": [
+    0,
+    0,
+    "body.tab_h * 0.6"
+   ],
+   "from": [
+    0,
+    -0.5,
+    1
+   ],
+   "thumb": [
+    -1,
+    0,
+    0
+   ]
+  },
+  "drawer_right": {
+   "kind": "edge",
+   "at": [
+    "0 mm",
+    "-drawer_right.ledge / 2",
+    "drawer_right.top - 2 mm"
+   ],
+   "from": [
+    0,
+    -1,
+    0.25
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  },
+  "drawer_left": {
+   "kind": "edge",
+   "at": [
+    "0 mm",
+    "-drawer_left.ledge / 2",
+    "drawer_left.top - 2 mm"
+   ],
+   "from": [
+    0,
+    -1,
+    0.25
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  },
+  "lid": {
+   "kind": "edge",
+   "at": [
+    0,
+    "-lid.reach / 2",
+    "lid.thick / 2"
+   ],
+   "from": [
+    0,
+    -1,
+    0.35
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  },
+  "lock_screw": {
+   "kind": "pinch",
+   "at": [
+    0,
+    0,
+    "1 mm"
+   ],
+   "from": [
+    0,
+    -0.5,
+    1
+   ],
+   "thumb": [
+    -1,
+    0,
+    0
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "22 deg",
+   "9 deg"
+  ],
+  "at": [
+   "10 mm",
+   0,
+   "130 mm"
+  ],
+  "span": "680 mm"
+ },
+ "scenes": [
+  {
+   "title": "Wstaw zmywanie",
+   "duration": "21 s",
+   "expect": [
+    "tablet on komora",
+    "nowa on zapas_w_srodku",
+    "zapas_w_srodku[0] on drawer_right",
+    "lock_screw on lid",
+    "lid on body"
+   ],
+   "inputs": [
+    "32 mm <= body.tab_l <= 42 mm",
+    "body.tab_w <= 32 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "0.8 s",
+     "drive": "pull_right",
+     "to": "body.stroke",
+     "grip": "drawer_right",
+     "hold": "0.2 s",
+     "button": "Weź tabletkę"
+    },
+    {
+     "t": "2 s",
+     "for": "0.3 s",
+     "carry": "tablet",
+     "to": [
+      "body.pitch / 2",
+      "-body.tab_w / 2 - 2 mm",
+      "body.pocket_z + 0.5 mm"
+     ],
+     "lift": 0
+    },
+    {
+     "t": "2.3 s",
+     "for": "0.4 s",
+     "carry": "tablet",
+     "to": [
+      "body.pitch / 2",
+      "-body.tab_w / 2 - 2 mm",
+      "body.ceiling + 25 mm"
+     ],
+     "lift": 0
+    },
+    {
+     "t": "2.7 s",
+     "for": "0.9 s",
+     "carry": "tablet",
+     "to": [
+      "60 mm",
+      "-640 mm",
+      "60 mm"
+     ],
+     "lift": 0
+    },
+    {
+     "t": "3.6 s",
+     "for": "1.6 s",
+     "carry": "tablet",
+     "to": [
+      "70 mm",
+      "-838 mm",
+      "-1347 mm"
+     ],
+     "lift": 0
+    },
+    {
+     "t": "2.9 s",
+     "for": "1.9 s",
+     "camera": {
+      "from": [
+       "28 deg",
+       "36 deg"
+      ],
+      "at": [
+       "40 mm",
+       "-740 mm",
+       "-1300 mm"
+      ],
+      "span": "1000 mm"
+     }
+    },
+    {
+     "t": "5.8 s",
+     "for": "1.4 s",
+     "camera": {
+      "from": [
+       "22 deg",
+       "14 deg"
+      ],
+      "at": [
+       "10 mm",
+       0,
+       "135 mm"
+      ],
+      "span": "700 mm"
+     }
+    },
+    {
+     "t": "7.2 s",
+     "for": "0.7 s",
+     "drive": "pull_right",
+     "to": 0,
+     "grip": "drawer_right"
+    },
+    {
+     "t": "8.8 s",
+     "for": "1 s",
+     "carry": "lock_screw",
+     "to": [
+      0,
+      "body.lock_y",
+      "body.height + 14 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "-170 deg"
+     ],
+     "lift": 0,
+     "button": "Odkręć i uzupełnij"
+    },
+    {
+     "t": "9.85 s",
+     "for": "0.8 s",
+     "carry": "lock_screw",
+     "to": [
+      "-90 mm",
+      "-120 mm",
+      "12 mm"
+     ],
+     "turn": [
+      "180 deg",
+      0,
+      0
+     ],
+     "lift": "30 mm"
+    },
+    {
+     "t": "11.3 s",
+     "for": "0.6 s",
+     "carry": "lid",
+     "to": [
+      0,
+      "body.top_y - 60 mm",
+      "body.height - body.lid_t"
+     ],
+     "lift": 0
+    },
+    {
+     "t": "11.95 s",
+     "for": "0.9 s",
+     "carry": "lid",
+     "to": [
+      "-170 mm",
+      "-150 mm",
+      "4 mm"
+     ],
+     "lift": "5 mm"
+    },
+    {
+     "t": "13.5 s",
+     "for": "1.2 s",
+     "carry": "nowa",
+     "to": [
+      "body.pitch / 2",
+      "body.col_y + (body.height - body.ceiling) * tan(body.lean) + body.tab_w / 2 + 1 mm",
+      "body.height - 8 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      0
+     ],
+     "lift": "50 mm"
+    },
+    {
+     "t": "15.4 s",
+     "for": "0.9 s",
+     "carry": "lid",
+     "to": [
+      0,
+      "body.top_y - 60 mm",
+      "body.height - body.lid_t + 0.2 mm"
+     ],
+     "lift": "20 mm"
+    },
+    {
+     "t": "16.35 s",
+     "for": "0.7 s",
+     "carry": "lid",
+     "to": [
+      0,
+      "body.top_y",
+      "body.height - body.lid_t"
+     ],
+     "lift": 0
+    },
+    {
+     "t": "17.8 s",
+     "for": "0.9 s",
+     "carry": "lock_screw",
+     "to": [
+      0,
+      "body.lock_y",
+      "body.height + 14 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "-170 deg"
+     ],
+     "lift": "30 mm"
+    },
+    {
+     "t": "18.75 s",
+     "for": "1 s",
+     "carry": "lock_screw",
+     "to": [
+      0,
+      "body.lock_y",
+      "body.height + 0.3 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      0
+     ],
+     "lift": 0
+    }
+   ]
+  }
+ ]
+}

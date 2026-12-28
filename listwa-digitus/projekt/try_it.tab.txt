@@ -1,0 +1,908 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "simulated",
+ "place": {
+  "like": "living_room",
+  "wall": "620 mm"
+ },
+ "floor": {
+  "z": "-725 mm"
+ },
+ "design": {
+  "fixed": true,
+  "standIns": {
+   "strip": [
+    {
+     "box": [
+      "strip.body_l",
+      "strip.size - 17 mm",
+      "strip.size"
+     ],
+     "at": [
+      0,
+      "-(strip.size - 17 mm) / 2",
+      0
+     ]
+    },
+    {
+     "box": [
+      "strip.body_l",
+      "17 mm",
+      "3 mm"
+     ],
+     "at": [
+      0,
+      "-strip.size + 8.5 mm",
+      "1 * (strip.size / 2 - 1.5 mm)"
+     ]
+    },
+    {
+     "box": [
+      "strip.body_l",
+      "17 mm",
+      "3 mm"
+     ],
+     "at": [
+      0,
+      "-strip.size + 8.5 mm",
+      "-1 * (strip.size / 2 - 1.5 mm)"
+     ]
+    },
+    {
+     "box": [
+      "strip.pitch - 39 mm",
+      "17 mm",
+      "strip.size"
+     ],
+     "at": [
+      "-2 * strip.pitch",
+      "-strip.size + 8.5 mm",
+      0
+     ]
+    },
+    {
+     "box": [
+      "strip.pitch - 39 mm",
+      "17 mm",
+      "strip.size"
+     ],
+     "at": [
+      "-1 * strip.pitch",
+      "-strip.size + 8.5 mm",
+      0
+     ]
+    },
+    {
+     "box": [
+      "strip.pitch - 39 mm",
+      "17 mm",
+      "strip.size"
+     ],
+     "at": [
+      "0 * strip.pitch",
+      "-strip.size + 8.5 mm",
+      0
+     ]
+    },
+    {
+     "box": [
+      "strip.pitch - 39 mm",
+      "17 mm",
+      "strip.size"
+     ],
+     "at": [
+      "1 * strip.pitch",
+      "-strip.size + 8.5 mm",
+      0
+     ]
+    },
+    {
+     "box": [
+      "strip.pitch - 39 mm",
+      "17 mm",
+      "strip.size"
+     ],
+     "at": [
+      "2 * strip.pitch",
+      "-strip.size + 8.5 mm",
+      0
+     ]
+    }
+   ]
+  }
+ },
+ "joints": {
+  "pull": {
+   "start": 0
+  }
+ },
+ "props": {
+  "desktop": {
+   "fixed": true,
+   "material": "oak",
+   "at": [
+    0,
+    "300 mm",
+    "11 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "800 mm",
+      "640 mm",
+      "22 mm"
+     ],
+     "round": "3 mm",
+     "color": "#d2a878"
+    }
+   ]
+  },
+  "legs": {
+   "fixed": true,
+   "material": "steel",
+   "shapes": [
+    {
+     "box": [
+      "40 mm",
+      "40 mm",
+      "725 mm"
+     ],
+     "at": [
+      "-370 mm",
+      "10 mm",
+      "-362.5 mm"
+     ],
+     "color": "#e9e6df"
+    },
+    {
+     "box": [
+      "40 mm",
+      "40 mm",
+      "725 mm"
+     ],
+     "at": [
+      "-370 mm",
+      "590 mm",
+      "-362.5 mm"
+     ],
+     "color": "#e9e6df"
+    },
+    {
+     "box": [
+      "40 mm",
+      "40 mm",
+      "725 mm"
+     ],
+     "at": [
+      "370 mm",
+      "10 mm",
+      "-362.5 mm"
+     ],
+     "color": "#e9e6df"
+    },
+    {
+     "box": [
+      "40 mm",
+      "40 mm",
+      "725 mm"
+     ],
+     "at": [
+      "370 mm",
+      "590 mm",
+      "-362.5 mm"
+     ],
+     "color": "#e9e6df"
+    }
+   ]
+  },
+  "lamp": {
+   "material": "steel",
+   "mass": "1.6 kg",
+   "at": [
+    "250 mm",
+    "130 mm",
+    "22 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "130 mm",
+      "16 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "8 mm"
+     ],
+     "color": "#d8643c"
+    },
+    {
+     "tube": [
+      [
+       0,
+       0,
+       "10 mm"
+      ],
+      [
+       0,
+       "10 mm",
+       "90 mm"
+      ],
+      [
+       0,
+       0,
+       "150 mm"
+      ],
+      [
+       "-60 mm",
+       "-20 mm",
+       "190 mm"
+      ]
+     ],
+     "d": "12 mm",
+     "color": "#d9d4c7"
+    },
+    {
+     "lathe": [
+      [
+       "18 mm",
+       "40 mm"
+      ],
+      [
+       "60 mm",
+       "-6 mm"
+      ],
+      [
+       "56 mm",
+       "-6 mm"
+      ],
+      [
+       "14 mm",
+       "36 mm"
+      ]
+     ],
+     "at": [
+      "-75 mm",
+      "-25 mm",
+      "145 mm"
+     ],
+     "color": "#d8643c"
+    }
+   ]
+  },
+  "bulb": {
+   "material": "glass",
+   "on": "lamp",
+   "at": [
+    "-75 mm",
+    "-25 mm",
+    "134 mm"
+   ],
+   "shapes": [
+    {
+     "ball": [
+      "48 mm",
+      "48 mm",
+      "48 mm"
+     ],
+     "color": "#f3ead2"
+    }
+   ]
+  },
+  "laptop": {
+   "model": "laptop",
+   "at": [
+    "-110 mm",
+    "130 mm",
+    "22 mm"
+   ],
+   "mass": "1.4 kg"
+  },
+  "mug": {
+   "model": "mug",
+   "at": [
+    "-330 mm",
+    "60 mm",
+    "22 mm"
+   ]
+  },
+  "charger": {
+   "material": "ABS",
+   "mass": "45 g",
+   "at": [
+    "strip",
+    "-1.5 * strip.pitch",
+    "-strip.size",
+    0
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "37.5 mm",
+      "15 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "at": [
+      0,
+      "7.5 mm",
+      0
+     ],
+     "color": "#f2f0ea"
+    },
+    {
+     "cylinder": [
+      "33 mm",
+      "24 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "at": [
+      0,
+      "-12 mm",
+      0
+     ],
+     "color": "#f2f0ea"
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "17 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "at": [
+      "-9.5 mm",
+      "23.5 mm",
+      0
+     ],
+     "color": "#c9ccd0",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "17 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "at": [
+      "9.5 mm",
+      "23.5 mm",
+      0
+     ],
+     "color": "#c9ccd0",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "11 mm",
+      "12 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "at": [
+      0,
+      "-28 mm",
+      0
+     ],
+     "color": "#f2f0ea"
+    },
+    {
+     "tube": [
+      [
+       0,
+       "-32 mm",
+       0
+      ],
+      [
+       0,
+       "-46 mm",
+       "-14 mm"
+      ],
+      [
+       0,
+       "-48 mm",
+       "-70 mm"
+      ],
+      [
+       "6 mm",
+       "-20 mm",
+       "-170 mm"
+      ],
+      [
+       "12 mm",
+       "60 mm",
+       "-300 mm"
+      ]
+     ],
+     "d": "7 mm",
+     "color": "#f2f0ea",
+     "ghost": true
+    }
+   ]
+  },
+  "laptop_plug": {
+   "material": "ABS",
+   "mass": "45 g",
+   "at": [
+    "strip",
+    "-0.5 * strip.pitch",
+    "-strip.size",
+    0
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "37.5 mm",
+      "15 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "at": [
+      0,
+      "7.5 mm",
+      0
+     ],
+     "color": "#3a3d42"
+    },
+    {
+     "cylinder": [
+      "33 mm",
+      "24 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "at": [
+      0,
+      "-12 mm",
+      0
+     ],
+     "color": "#3a3d42"
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "17 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "at": [
+      "-9.5 mm",
+      "23.5 mm",
+      0
+     ],
+     "color": "#c9ccd0",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "17 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "at": [
+      "9.5 mm",
+      "23.5 mm",
+      0
+     ],
+     "color": "#c9ccd0",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "11 mm",
+      "12 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "at": [
+      0,
+      "-28 mm",
+      0
+     ],
+     "color": "#3a3d42"
+    },
+    {
+     "tube": [
+      [
+       0,
+       "-32 mm",
+       0
+      ],
+      [
+       0,
+       "-46 mm",
+       "-14 mm"
+      ],
+      [
+       0,
+       "-48 mm",
+       "-70 mm"
+      ],
+      [
+       "6 mm",
+       "-20 mm",
+       "-170 mm"
+      ],
+      [
+       "12 mm",
+       "60 mm",
+       "-300 mm"
+      ]
+     ],
+     "d": "7 mm",
+     "color": "#3a3d42",
+     "ghost": true
+    }
+   ]
+  },
+  "lamp_plug": {
+   "material": "ABS",
+   "mass": "45 g",
+   "at": [
+    "150 mm",
+    "-20 mm",
+    "42 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "37.5 mm",
+      "15 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "at": [
+      0,
+      "7.5 mm",
+      0
+     ],
+     "color": "#d8643c"
+    },
+    {
+     "cylinder": [
+      "33 mm",
+      "24 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "at": [
+      0,
+      "-12 mm",
+      0
+     ],
+     "color": "#d8643c"
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "17 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "at": [
+      "-9.5 mm",
+      "23.5 mm",
+      0
+     ],
+     "color": "#c9ccd0",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "4.8 mm",
+      "17 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "at": [
+      "9.5 mm",
+      "23.5 mm",
+      0
+     ],
+     "color": "#c9ccd0",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "11 mm",
+      "12 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "at": [
+      0,
+      "-28 mm",
+      0
+     ],
+     "color": "#d8643c"
+    }
+   ]
+  }
+ },
+ "ropes": [
+  {
+   "path": [
+    [
+     "lamp_plug",
+     0,
+     "-33 mm",
+     0
+    ],
+    [
+     "330 mm",
+     "-84 mm",
+     "26 mm"
+    ],
+    [
+     "lamp",
+     "40 mm",
+     "-52 mm",
+     "8 mm"
+    ]
+   ],
+   "color": "#d8643c",
+   "d": "7 mm",
+   "length": "850 mm"
+  },
+  {
+   "path": [
+    [
+     "strip",
+     "124 mm",
+     "-14 mm",
+     0
+    ],
+    [
+     "bumper_r",
+     "125 mm",
+     "rail_r.length + 10 mm",
+     "-28 mm"
+    ],
+    [
+     "125 mm",
+     "600 mm",
+     "-120 mm"
+    ]
+   ],
+   "color": "#26282b",
+   "d": "8 mm",
+   "length": "760 mm"
+  }
+ ],
+ "grips": {
+  "lamp_plug": {
+   "kind": "pinch",
+   "at": [
+    0,
+    "-14 mm",
+    0
+   ],
+   "from": [
+    0,
+    -1,
+    0.25
+   ],
+   "thumb": [
+    1,
+    0,
+    0
+   ]
+  },
+  "charger": {
+   "kind": "pinch",
+   "at": [
+    0,
+    "-14 mm",
+    0
+   ],
+   "from": [
+    0,
+    -1,
+    0.25
+   ],
+   "thumb": [
+    1,
+    0,
+    0
+   ]
+  },
+  "laptop_plug": {
+   "kind": "pinch",
+   "at": [
+    0,
+    "-14 mm",
+    0
+   ],
+   "from": [
+    0,
+    -1,
+    0.25
+   ],
+   "thumb": [
+    1,
+    0,
+    0
+   ]
+  },
+  "carriage": {
+   "kind": "edge",
+   "at": [
+    "72 mm",
+    "5 mm",
+    "carriage.zmin + 6 mm"
+   ],
+   "from": [
+    0.2,
+    -1,
+    -0.9
+   ],
+   "thumb": [
+    0,
+    -1,
+    0
+   ]
+  }
+ },
+ "electronics": {
+  "sensors": {
+   "p": {
+    "track": "lamp_plug",
+    "from": [
+     "strip",
+     0,
+     "-strip.size",
+     0
+    ]
+   }
+  },
+  "loop": {
+   "lit": "(abs(p.y) < 9 mm) * (abs(p.z) < 6 mm) * (abs(p.x) < 2 * strip.pitch)"
+  },
+  "outputs": [
+   {
+    "change": "bulb",
+    "when": "lit",
+    "glow": 1,
+    "color": "#ffd98a"
+   }
+  ]
+ },
+ "camera": {
+  "from": [
+   "28 deg",
+   "6 deg"
+  ],
+  "at": [
+   "30 mm",
+   "-60 mm",
+   "10 mm"
+  ],
+  "span": "820 mm"
+ },
+ "scenes": [
+  {
+   "title": "Podłącz lampkę",
+   "duration": "9 s",
+   "expect": [
+    "travel of strip under 10 mm",
+    "charger on strip",
+    "laptop_plug on strip",
+    "lamp_plug on strip"
+   ],
+   "inputs": [
+    "42 mm <= strip.pitch <= 50 mm",
+    "43 mm <= strip.size <= 46 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "1.3 s",
+     "drive": "pull",
+     "to": "119 mm",
+     "grip": "carriage",
+     "button": "Wysuń listwę"
+    },
+    {
+     "t": "2.4 s",
+     "for": "0.8 s",
+     "drive": "pull",
+     "to": "119 mm",
+     "hand": false,
+     "button": "Wepnij lampkę"
+    },
+    {
+     "t": "3 s",
+     "for": "1.3 s",
+     "carry": "lamp_plug",
+     "to": [
+      "strip",
+      "0.5 * strip.pitch",
+      "-strip.size - 45 mm",
+      0
+     ],
+     "turn": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "t": "4.3 s",
+     "for": "0.7 s",
+     "carry": "lamp_plug",
+     "to": [
+      "strip",
+      "0.5 * strip.pitch",
+      "-strip.size - 0.5 mm",
+      "-0.5 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      0
+     ],
+     "lift": 0
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.5 s",
+     "drive": "pull",
+     "to": 0,
+     "grip": "carriage",
+     "button": "Schowaj wszystko"
+    }
+   ]
+  }
+ ]
+}

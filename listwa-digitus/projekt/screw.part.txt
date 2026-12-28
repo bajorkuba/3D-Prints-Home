@@ -1,0 +1,14 @@
+partdown 3
+part "Śruba M4 x 16" {
+  bought
+  material "304 stainless"
+  designation "ISO 7380 M4 x 16"
+  sketch shank_plan on xy { shank = circle(d: 4 mm) }
+  shank = extrude(shank_plan, 16 mm, down: true)
+  sketch head_plan on xy { head = circle(d: 7.6 mm) }
+  head = extrude(head_plan, 2.2 mm)
+  dome = fillet(edges(head.end, head.sides), 1.4 mm)
+  sketch key_plan on head.end { key = ngon(6, across: 2.5 mm) }
+  key = cut(key_plan, depth: 1.4 mm)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

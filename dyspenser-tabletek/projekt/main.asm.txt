@@ -1,0 +1,25 @@
+partdown 3
+assembly "Dyspenser tabletek do zmywarki" {
+  use body = part("body.part")
+  use drawer_right = part("drawer.part")
+  use drawer_left = part("drawer.part")
+  use lid = part("lid.part")
+  use tablet = part("tablet.part")
+  use screws = part("screw.part", copies: 2)
+  use lock_nut = part("lock_nut.part")
+  use lock_screw = part("lock_screw.part")
+
+  joint stand = fixed(world, body.zero, same_way: true)
+  // Each drawer brings one tablet out. The screw under it ends its travel.
+  joint pull_right = prismatic(body.right_slide, drawer_right.slide, same_way: true, limit: 0..46.7 mm, at: 46.7 mm)
+  joint pull_left = prismatic(body.left_slide, drawer_left.slide, same_way: true, limit: 0..46.7 mm, at: 0 mm)
+  // The lid slides in from the front. Its screw then holds it, so nothing here moves.
+  joint lid_seat = fixed(body.lid_slide, lid.slide, same_way: true)
+  joint nut_seat = fixed(body.nut_seat, lock_nut.top, same_way: true)
+  joint lock = fixed(lid.lock_seat, lock_screw.under, same_way: true)
+  joint tablet_seat = fixed(drawer_right.seat, tablet.foot)
+  joint stops = fixed(body.screw_seats, screws.under, same_way: true)
+  fit threads = threaded(screws, body)
+  fit lock_thread = threaded(lock_screw, lock_nut)
+  pose closed = [pull_right: 0 mm, pull_left: 0 mm]
+}

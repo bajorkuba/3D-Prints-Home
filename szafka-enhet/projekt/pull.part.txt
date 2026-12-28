@@ -1,0 +1,30 @@
+partdown 3
+part "Dolny uchwyt drzwi" {
+  material "PETG"
+  color "#e6ded0"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PLA"
+
+  // rough: grubości nie są zmierzone. Zmierz drzwi razem z lustrem i samo lustro.
+  param door_t = 16 mm in 12..30 mm "Grubość drzwi razem z lustrem"
+  param mirror_t = 4 mm in 0..8 mm "Grubość lustra"
+  param width = 80 mm in 50..160 mm "Szerokość uchwytu"
+  param drop = 24 mm in 18..40 mm "Wysokość pod krawędzią drzwi"
+  // why: przód uchwytu kończy się 0,5 mm za szkłem, żeby klej i siła nie trafiały na lustro.
+  let deep = door_t - mirror_t - 0.5 mm
+
+  // Przekrój: płaska góra na taśmę, wklęsły tył na palce, grubszy dół.
+  sketch side_plan on yz {
+    outline = polygon([[-deep, 0], [0, 0], [0, -3 mm], [-deep + 5.5 mm, -5 mm], [-deep + 8 mm, -drop], [-deep + 1.2 mm, -drop]], corner: [0, 0, 1.4 mm, 4 mm, 3 mm, 3 mm])
+  }
+  body = extrude(side_plan, width, both: true)
+  // Miękki obrys widziany od przodu.
+  sketch front_plan on xz {
+    outline = polygon([[-width / 2, 1 mm], [width / 2, 1 mm], [width / 2 - 6 mm, -drop - 1 mm], [-width / 2 + 6 mm, -drop - 1 mm]], corner: [0, 0, 12 mm, 12 mm])
+  }
+  ends = cut(front_plan, outside: true)
+  soft_ends = fillet(edges(ends, body, convex), 1.2 mm)
+
+  frame print_bed = place(body.top, at: [0, -deep / 2])
+  frame tape = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

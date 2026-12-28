@@ -1,0 +1,246 @@
+{
+ "title": "Build it",
+ "about": "Wydruk, montaż i naklejenie w szafce",
+ "show": "build",
+ "format": "4.160",
+ "buy": [
+  {
+   "name": "Filament {material}, ciemny",
+   "parts": [
+    "bracket.part",
+    "stop.part"
+   ],
+   "note": "Około {parts.mass as mass} plus zapas, na: {parts}",
+   "inputs": [
+    "material = PETG or PLA"
+   ]
+  },
+  {
+   "name": "Filament {material}, jasny",
+   "parts": [
+    "arm.part",
+    "pin.part",
+    "pull.part"
+   ],
+   "note": "Około {parts.mass as mass} plus zapas, na: {parts}",
+   "inputs": [
+    "material = PETG or PLA"
+   ]
+  },
+  {
+   "name": "Filament {material}, szary",
+   "parts": [
+    "plate.part"
+   ],
+   "note": "Około {parts.mass as mass} plus zapas, na: {parts}",
+   "inputs": [
+    "material = PETG or PLA"
+   ]
+  },
+  {
+   "name": "Taśma dwustronna akrylowa, wodoodporna, 10 mm × ok. 1 mm",
+   "count": 1,
+   "note": "Piankowa, do gładkich powierzchni. Potrzeba ok. 1 m: uchwyt 35 cm, ogranicznik 36 cm, uchwyty drzwi 15 cm."
+  },
+  {
+   "name": "Chusteczki z alkoholem izopropylowym",
+   "count": 4,
+   "note": "Do odtłuszczenia szafki, drzwi i wydruków."
+  }
+ ],
+ "tools": [
+  "Suwmiarka",
+  "Miarka",
+  "Ołówek",
+  "Nożyczki",
+  "Drobny papier ścierny"
+ ],
+ "inputs": [
+  "26 mm <= arm.handle_d <= 34 mm",
+  "55 mm <= bracket.grip_h <= 95 mm"
+ ],
+ "before": [
+  {
+   "title": "Zmierz rączkę szczoteczki",
+   "note": "Zmierz średnicę ok. {bracket.grip_h - 5.6 mm as length} od spodu rączki.\nWpisz ją jako „Średnica rączki” w częściach Ramię i Szczoteczka.\nW modelu jest teraz {arm.handle_d as length}, ale to założenie, bo producent nie podaje średnicy.",
+   "do": {
+    "tool": "calipers",
+    "in": "mat",
+    "scrap": [
+     "{arm.handle_d}",
+     "183 mm",
+     "#dfe6ea"
+    ],
+    "on": "all"
+   }
+  },
+  {
+   "title": "Sprawdź miejsce w szafce",
+   "note": "Zmierz wnętrze: szerokość między ściankami i głębokość od tylnej ścianki do przodu dna.\nW modelu jest {main.inside_w as length} na {main.inside_d as length}, ale to założenie. Wpisz swoje wymiary, a płyty i ogranicznik się dopasują.\nSzczoteczka z końcówką sięga {brush.zmax as length} nad dno. Nad nią zostaw kilka centymetrów na wyjmowanie. Jeśli półka jest niżej, przestaw ją."
+  },
+  {
+   "title": "Zmierz drzwi z lustrem",
+   "note": "Zmierz grubość drzwi razem z lustrem i samo lustro.\nW modelu jest {main.door_t as length} i {main.mirror_t as length}, ale to założenie.\nUchwyt ma się zmieścić na dolnej krawędzi płyty, za szkłem. Pod drzwiami potrzeba {pull_l.zsize as length} wolnego miejsca."
+  }
+ ],
+ "steps": [
+  {
+   "title": "Oczyść i postaw wspornik",
+   "note": "Usuń nitki z otworów i z wnęki na ramiona.",
+   "moves": [
+    {
+     "on": "bracket",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Wsuń ramiona we wnękę",
+   "note": "Wsuń je od przodu, między dwie półki z wycięciem.\nPazury skieruj do środka i do przodu.\nNa końcu dosuń każde do bocznego policzka, aż ząbek trafi w rowek. Jeśli ramię ociera, przeszlifuj jego płaskie boki.",
+   "moves": [
+    {
+     "add": "arm_r",
+     "on": "bracket",
+     "from": "+x",
+     "slide": [
+      0,
+      "-1.2 mm",
+      0
+     ]
+    },
+    {
+     "add": "arm_l",
+     "on": "bracket",
+     "from": "+x",
+     "slide": [
+      0,
+      "1.2 mm",
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Włóż kołki od góry",
+   "note": "Ustaw otwór ramienia w osi otworów wspornika.\nWsuń kołek palcami, aż łeb oprze się o górną półkę.\nJeśli idzie ciężko, przeszlifuj kołek. Nie wbijaj go.",
+   "moves": [
+    {
+     "add": "pin_r",
+     "on": "bracket",
+     "from": "+z",
+     "with": "hand"
+    },
+    {
+     "add": "pin_l",
+     "on": "bracket",
+     "from": "+z",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Wypróbuj chwyt przed klejeniem",
+   "note": "Rozchyl ramiona i wciśnij szczoteczkę do tyłu, na wysokości ramion: mają zatrzasnąć się na rączce.\nPociągnij ją do siebie: ma wyjść jedną ręką.\nZa luźno lub za ciasno? Popraw średnicę i wydrukuj same ramiona.\nWyjmij szczoteczkę.",
+   "do": {
+    "tool": "hand",
+    "on": "arm_r + arm_l"
+   }
+  },
+  {
+   "title": "Ułóż płyty na dnie",
+   "note": "Wyjmij wszystko z szafki i wytrzyj dno.\nNajpierw dwie tylne płyty, potem dwie przednie z szerszym marginesem z przodu.\nLeżą bez kleju: trzymają je ścianki i ogranicznik.",
+   "moves": [
+    {
+     "on": "cabinet",
+     "up": "+z"
+    },
+    {
+     "add": [
+      "plate_bl",
+      "plate_br"
+     ],
+     "on": "cabinet",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "plate_fl",
+      "plate_fr"
+     ],
+     "on": "cabinet",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Przyklej ogranicznik z przodu",
+   "note": "Odtłuść przód dna i spody obu połówek.\nNaklej taśmę na całej długości stopek. Zaokrąglone rogi idą do boków szafki.\nPostaw je przed płytami, 2–3 mm za przednią krawędzią dna, i dociskaj 30 sekund.\nZamknij drzwi: nie mogą dotykać ogranicznika.",
+   "moves": [
+    {
+     "add": [
+      "stop_l",
+      "stop_r"
+     ],
+     "on": "cabinet",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Zaznacz miejsce i odtłuść",
+   "note": "Zaznacz na boku szafki dolną krawędź: {main.holder_up as length} nad dnem, poziomo.\nŚrodek uchwytu wypada {main.holder_from_front as length} od przodu dna.\nPrzetrzyj szafkę i plecy uchwytu alkoholem, potem poczekaj, aż wyschną."
+  },
+  {
+   "title": "Przyklej uchwyt do szafki",
+   "note": "Naklej na plecy cztery pionowe paski taśmy po ok. 8 cm.\nZdejmij folię, przyłóż uchwyt do znaku i dociskaj mocno przez 30 sekund.\nOdczekaj 24 godziny, zanim włożysz szczoteczkę.",
+   "moves": [
+    {
+     "add": "bracket",
+     "on": "cabinet",
+     "from": "+z"
+    }
+   ],
+   "do": {
+    "tool": "hand",
+    "on": "bracket"
+   }
+  },
+  {
+   "title": "Włóż szczoteczkę",
+   "note": "Lekko unieś szczoteczkę: stopka ma przejść nad brzegiem miseczki, który jest ok. 2 mm wyżej.\nPostaw ją i wciśnij rączkę do tyłu, na wysokości ramion, aż oba zaskoczą.\nPrzy wyjmowaniu ciągnij do siebie i lekko w górę.\nWodę z miseczki wycieraj co kilka dni.",
+   "moves": [
+    {
+     "add": "brush",
+     "on": "bracket",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Przyklej uchwyty pod drzwiami",
+   "note": "Odtłuść dolną krawędź drzwi. Przyklejaj tylko do płyty, za szkłem, nigdy do lustra.\nNaklej pasek taśmy ok. 7 cm na płaską górę uchwytu. Płaska ścianka idzie do przodu, wklęsła do szafki.\nDociskaj od dołu 30 sekund. Odczekaj 24 godziny, zanim pociągniesz.\nOtwieraj palcami od tyłu uchwytu.",
+   "moves": [
+    {
+     "add": [
+      "door_l",
+      "door_r"
+     ],
+     "on": "cabinet",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "pull_l",
+      "pull_r"
+     ],
+     "on": "door_l",
+     "from": "-z"
+    }
+   ]
+  }
+ ],
+ "flexible": [
+  "arm_r",
+  "arm_l"
+ ]
+}

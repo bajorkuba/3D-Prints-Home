@@ -1,0 +1,80 @@
+partdown 3
+assembly "Wyposażenie szafki ENHET" {
+  // rough: wymiary wnętrza są założone. Zmierz szafkę i wpisz swoje.
+  param inside_w = 365 mm in 250..450 mm "Szerokość wnętrza szafki"
+  param inside_d = 280 mm in 200..440 mm "Głębokość wnętrza szafki"
+  param holder_from_front = 105 mm in 100..400 mm "Uchwyt: odległość od przodu dna"
+  param holder_up = 12 mm in 8..300 mm "Uchwyt: wysokość nad dnem"
+  // rough: drzwi nie są zmierzone.
+  param door_t = 16 mm in 12..30 mm "Grubość drzwi razem z lustrem"
+  param mirror_t = 4 mm in 0..8 mm "Grubość lustra"
+  param stop_above = 15 mm in 8..40 mm "Ogranicznik: wysokość nad płytą"
+  let panel = 16 mm
+
+  // Dno: pełne pola 42 mm, a reszta trafia w marginesy przy ściankach.
+  let play = 0.5 mm
+  let door_gap = 2.5 mm
+  let stop_foot = 14 mm
+  let cols = floor((inside_w - 2 * play) / 42 mm)
+  let rows = floor((inside_d - 2 * play - door_gap - stop_foot) / 42 mm)
+  let cols_l = ceil(cols / 2)
+  let rows_b = ceil(rows / 2)
+  let pad_side = (inside_w - 2 * play - cols * 42 mm) / 2
+  let pad_front = inside_d - 2 * play - door_gap - stop_foot - rows * 42 mm
+  let grid_x = -cols * 42 mm / 2
+  let grid_y = -play - rows * 42 mm
+
+  use bracket = part("bracket.part")
+  use arm_r = part("arm.part")
+  use arm_l = part("arm.part", mirror: yz)
+  use pin_r = part("pin.part")
+  use pin_l = part("pin.part")
+  use brush = part("brush.part")
+
+  frame side_wall = place(origin: [-inside_w / 2, holder_from_front - inside_d, holder_up], z: [1, 0, 0], x: [0, 0, 1])
+  joint tape = fixed(side_wall, bracket.wall_side)
+  joint open_r = revolute(bracket.pivot_r, arm_r.bore, same_way: true, limit: -12..32 deg, at: 0 deg)
+  joint open_l = revolute(bracket.pivot_l, arm_l.bore, same_way: true, limit: -32..12 deg, at: 0 deg)
+  joint pin_right = fixed(bracket.pin_r, pin_r.under_head, same_way: true)
+  joint pin_left = fixed(bracket.pin_l, pin_l.under_head, same_way: true)
+  joint stand = fixed(bracket.foot, brush.base, same_way: true, offset_a: place(origin: [0, -8.42 mm - brush.handle_d / 2 / cos(40 deg), 0], z: [0, 0, 1], x: [1, 0, 0]))
+
+  use plate_bl = part("plate.part", nx: cols_l, ny: rows_b, pad_l: pad_side, pad_r: 0 mm, pad_f: 0 mm, pad_b: 0 mm)
+  use plate_br = part("plate.part", nx: cols - cols_l, ny: rows_b, pad_l: 0 mm, pad_r: pad_side, pad_f: 0 mm, pad_b: 0 mm)
+  use plate_fl = part("plate.part", nx: cols_l, ny: rows - rows_b, pad_l: pad_side, pad_r: 0 mm, pad_f: pad_front, pad_b: 0 mm)
+  use plate_fr = part("plate.part", nx: cols - cols_l, ny: rows - rows_b, pad_l: 0 mm, pad_r: pad_side, pad_f: pad_front, pad_b: 0 mm)
+  frame at_bl = place(origin: [grid_x, grid_y + (rows - rows_b) * 42 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_br = place(origin: [grid_x + cols_l * 42 mm, grid_y + (rows - rows_b) * 42 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_fl = place(origin: [grid_x, grid_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_fr = place(origin: [grid_x + cols_l * 42 mm, grid_y, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint lay_bl = fixed(at_bl, plate_bl.corner, same_way: true)
+  joint lay_br = fixed(at_br, plate_br.corner, same_way: true)
+  joint lay_fl = fixed(at_fl, plate_fl.corner, same_way: true)
+  joint lay_fr = fixed(at_fr, plate_fr.corner, same_way: true)
+
+  // Ogranicznik stoi 2,5 mm za krawędzią dna, żeby drzwi się domykały.
+  use stop_l = part("stop.part", length: inside_w / 2 - play, above: stop_above, foot: stop_foot)
+  use stop_r = part("stop.part", length: inside_w / 2 - play, above: stop_above, foot: stop_foot, mirror: yz)
+  frame at_stop_l = place(origin: [-inside_w / 2 + play, door_gap - inside_d, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_stop_r = place(origin: [inside_w / 2 - play, door_gap - inside_d, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  joint stick_l = fixed(at_stop_l, stop_l.outer, same_way: true)
+  joint stick_r = fixed(at_stop_r, stop_r.outer, same_way: true)
+
+  // Uchwyty na dolnej krawędzi drzwi, za szkłem.
+  use pull_l = part("pull.part", door_t: door_t, mirror_t: mirror_t)
+  use pull_r = part("pull.part", door_t: door_t, mirror_t: mirror_t)
+  use door_l = part("door.part", width: inside_w / 2 + panel - 1.5 mm, door_t: door_t, mirror_t: mirror_t)
+  use door_r = part("door.part", width: inside_w / 2 + panel - 1.5 mm, door_t: door_t, mirror_t: mirror_t)
+  use cabinet = part("cabinet.part", inside_w: inside_w, inside_d: inside_d, panel: panel)
+  joint box = fixed(world, cabinet.inside, same_way: true)
+  frame at_door_l = place(origin: [-(inside_w / 2 + panel) / 2, -inside_d - 2 mm, -panel], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_door_r = place(origin: [(inside_w / 2 + panel) / 2, -inside_d - 2 mm, -panel], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_pull_l = place(origin: [-55 mm, -inside_d - 2 mm, -panel], z: [0, 0, 1], x: [1, 0, 0])
+  frame at_pull_r = place(origin: [55 mm, -inside_d - 2 mm, -panel], z: [0, 0, 1], x: [1, 0, 0])
+  joint hang_l = fixed(at_door_l, door_l.edge, same_way: true)
+  joint hang_r = fixed(at_door_r, door_r.edge, same_way: true)
+  joint glue_l = fixed(at_pull_l, pull_l.tape, same_way: true)
+  joint glue_r = fixed(at_pull_r, pull_r.tape, same_way: true)
+  pose closed = [open_r: 0 deg, open_l: 0 deg]
+  pose opened = [open_r: 32 deg, open_l: -32 deg]
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Nakrętka M3" {
+  material "304 stainless"
+  color "#aeb2b6"
+  bought
+  designation "Nakrętka M3 (ISO 4032)"
+  sketch plan on xy {
+    outline = ngon(6, across: 5.5 mm) - circle(d: 2.6 mm)
+  }
+  nut = extrude(plan, 2.4 mm, down: true)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
