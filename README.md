@@ -10,7 +10,7 @@ Projekty do druku na Bambu X2D (dysza 0,6 mm, główna głowica). Stan z 1.01.20
 | [dyspenser-tabletek](dyspenser-tabletek) | Dyspenser na 26 tabletek do zmywarki | Pomiar tabletki |
 | [kosz-pod-biurko](kosz-pod-biurko) | Wysuwany kosz 2,6 l na szynach | Zagrożenie pożarem i zbyt słabe szyny |
 | [listwa-digitus](listwa-digitus) | Wysuwana listwa Digitus 10" 4x Schuko | Zagrożenia elektryczne i brak pomiarów listwy |
-| [odciag-oparow](odciag-oparow) | Odciąg oparów lutowniczych na USB-C z filtrem HEPA i węglem | Pomiary wkładu HEPA, włącznika i płytki USB-C |
+| [Wyciag Lutowanie USB C](Wyciag%20Lutowanie%20USB%20C) | Odciąg oparów lutowniczych na USB-C z filtrem HEPA i węglem | Pomiary wkładu HEPA, włącznika i płytki USB-C |
 
 ## Co jest w folderach
 
