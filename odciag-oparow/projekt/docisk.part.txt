@@ -1,0 +1,25 @@
+partdown 2
+part "Docisk wkładu" {
+  material "PETG"
+  color "#b9b3a6"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  param post_h: length = 12 in 10..16 "Szczelina rozprowadzająca powietrze"
+
+  // Tarcza zamyka czoło wkładu, ramiona sięgają do ramki
+  sketch disc_plan on xy {
+    outline = circle(d: 124) + rect(152, 16) + rect(16, 152)
+  }
+  disc = extrude(disc_plan, 2.5)
+
+  // Słupki dociskają wkład i trzymają matę węglową
+  sketch post_plan on disc.top {
+    outline = spin(rect(14, 16, center: [69, 0]), count: 4)
+  }
+  posts = extrude(post_plan, post_h)
+  post_feet = fillet(edges(disc.top, posts.sides, concave), 1.5)
+
+  frame print_bed = place(disc.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

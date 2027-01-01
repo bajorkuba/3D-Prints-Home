@@ -1,0 +1,22 @@
+partdown 2
+part "Wkład HEPA z węglem" {
+  use body = part("korpus.part")
+  material "Filter media" (density: 0.0003 g/mm3)
+  mass 210 g
+  color "#f4f3ee"
+  bought
+  designation "Wkład do Levoit Core Mini (LRF-C161), H13 + węgiel, 148 x 122 mm, ok. 45 zł"
+  // rough: plisy pokazane schematycznie; średnica i długość według opisu zamiennika do Core Mini (148 x 148 x 122 mm); zmierz swój wkład przed drukiem
+  let d = body.cart_d
+  let h = body.cart_h
+  sketch pleat_plan on xy(3) {
+    outline = circle(d: d - 6) - spin(circle(d: 3.4, center: [d / 2 - 3, 0]), count: 72) - circle(d: 92)
+  }
+  pleats = extrude(pleat_plan, h - 6)
+  sketch low_cap on xy { outline = circle(d: d) - circle(d: 92) }
+  back_cap = extrude(low_cap, 4)
+  sketch high_cap on xy(h - 4) { outline = circle(d: d) }
+  front_cap = extrude(high_cap, 4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame front = place(origin: [0, 0, h], z: [0, 0, 1], x: [1, 0, 0])
+}

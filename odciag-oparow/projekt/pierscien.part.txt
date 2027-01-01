@@ -1,0 +1,33 @@
+partdown 2
+part "Pierścień uszczelniający" {
+  use body = part("korpus.part")
+  material "PETG"
+  color "#b9b3a6"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: przy mniejszym wkładzie szyny stoją wyżej, więc pierścień też musi być mniejszy
+  let ring_d = min(147, body.cart_d - 1)
+
+  // Płaski pierścień: z jednej strony wkład, z drugiej wentylator
+  sketch ring_plan on xy {
+    lobes = repeat(circle(d: 12), at: [[-52.5, -52.5], [52.5, -52.5], [52.5, 52.5], [-52.5, 52.5]])
+    ring_a = circle(d: 93.6) - circle(d: 90)
+    ring_b = circle(d: 69.6) - circle(d: 66)
+    ring_c = circle(d: 45.6) - circle(d: 42)
+    spoke_a = rect(3, 116) - circle(d: 43)
+    spoke_b = rect(116, 3) - circle(d: 43)
+    outline = (circle(d: ring_d) - circle(d: 114)) + lobes + ring_a + ring_b + ring_c + spoke_a + spoke_b
+  }
+  ring = extrude(ring_plan, 3)
+
+  // Kołki wchodzą w otwory wentylatora i ustawiają pierścień
+  sketch pin_plan on ring.top {
+    outline = repeat(circle(d: 3.7), at: [[-52.5, -52.5], [52.5, -52.5], [52.5, 52.5], [-52.5, 52.5]])
+  }
+  pins = extrude(pin_plan, 5)
+  pin_tips = chamfer(edges(pins.end), 0.6)
+
+  frame print_bed = place(ring.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 3], z: [0, 0, 1], x: [1, 0, 0])
+}

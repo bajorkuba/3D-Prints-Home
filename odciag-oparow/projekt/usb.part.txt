@@ -1,0 +1,13 @@
+partdown 2
+part "Gniazdo USB-C" {
+  material "FR4" (density: 0.00185 g/mm3)
+  color "#26402f"
+  bought
+  designation "Płytka z gniazdem USB-C i rezystorami 5,1 kΩ (np. PCB-147), 21,6 x 12,7 mm, ok. 5 zł"
+  sketch plan on xy { outline = rect(21.6, 12.7, center: [0, -6.35]) }
+  board = extrude(plan, 1.6)
+  sketch shell_plan on xz(-0.8) { outline = slot(from: [-2.9, 3.2], to: [2.9, 3.2], width: 3.2) - slot(from: [-2.9, 3.2], to: [2.9, 3.2], width: 2.5) }
+  shell = extrude(shell_plan, 7.3)
+  color shell "#c9cbce"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

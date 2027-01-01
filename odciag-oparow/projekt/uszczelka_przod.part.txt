@@ -1,0 +1,10 @@
+partdown 2
+part "Uszczelka przednia" {
+  material "EPDM foam" (density: 0.00012 g/mm3)
+  color "#4a4a4a"
+  bought
+  designation "Taśma piankowa samoprzylepna 9 x 3 mm (po ściśnięciu 2 mm)"
+  sketch plan on xy { outline = circle(d: 122) - circle(d: 104) }
+  pad = extrude(plan, 2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,603 @@
+{
+ "title": "Build it",
+ "about": "Lista zakupów, druk i montaż",
+ "show": "build",
+ "format": "3.154",
+ "inputs": [
+  "144 mm <= korpus.cart_d <= 160 mm",
+  "115 mm <= korpus.cart_h <= 137 mm"
+ ],
+ "buy": [
+  {
+   "name": "{material} – filament 1,75 mm, jasny",
+   "parts": [
+    "korpus.part",
+    "front.part",
+    "szuflada.part",
+    "docisk.part",
+    "pierscien.part"
+   ],
+   "note": "Ok. {grams as mass}, na: {parts}.\nNie PLA: mięknie już przy ok. 55–60 °C, a obok jest ciepła przetwornica.",
+   "inputs": [
+    "material = PETG or ABS"
+   ]
+  },
+  {
+   "name": "{material} – filament 1,75 mm, pomarańczowy",
+   "parts": [
+    "kratka.part"
+   ],
+   "note": "Ok. {grams as mass} na kratkę. Może być dowolny kolor, który już masz.",
+   "inputs": [
+    "material = PETG or ABS"
+   ]
+  },
+  {
+   "name": "Taśma piankowa samoprzylepna 9 x 3 mm, rolka 5 m",
+   "note": "Jedna rolka starcza na wszystkie uszczelki z tej listy, nie kupuj osobnych. Miękka pianka, nie twarda guma.",
+   "count": 1
+  },
+  {
+   "name": "Wkładki gwintowane M3 do wtapiania, długość 5–6 mm, średnica zewnętrzna ok. 4,6 mm",
+   "note": "Otwory w korpusie mają 4 mm. Potrzeba 8, dwie na zapas.",
+   "count": 10
+  },
+  {
+   "name": "Przewód linka 0,5 mm² (AWG20), czerwony i czarny",
+   "note": "Po 1 m każdego koloru.",
+   "count": 2
+  },
+  {
+   "name": "Koszulka termokurczliwa 2,5 i 5 mm",
+   "note": "Po ok. 20 cm, na każde lutowane połączenie."
+  },
+  {
+   "name": "Opaska zaciskowa 2,5 mm",
+   "note": "Trzyma przetwornicę. Mocniejsze niż sam klej.",
+   "count": 2
+  },
+  {
+   "name": "Nóżki gumowe samoprzylepne, ok. 10 mm",
+   "note": "Żeby odciąg nie jeździł po stole.",
+   "count": 4
+  },
+  {
+   "name": "Ładowarka USB-C, wyjście 5 V, min. 2 A, z kablem USB-C",
+   "note": "Odciąg bierze szacunkowo 1,1 A przy 5 V. Tryb PD 12 V nie jest potrzebny.\nPort USB w komputerze (0,5–0,9 A) to za mało."
+  },
+  {
+   "name": "Klej na gorąco"
+  }
+ ],
+ "tools": [
+  "Drukarka 3D z polem min. 170 x 200 mm i wysokością min. 180 mm",
+  "Lutownica i cyna",
+  "Multimetr",
+  "Klucz imbusowy 2,5 mm",
+  "Klucz imbusowy 2 mm",
+  "Śrubokręt krzyżakowy",
+  "Mały płaski śrubokręt do potencjometru",
+  "Nóż i nożyczki",
+  "Szczypce do izolacji",
+  "Suwmiarka lub linijka",
+  "Pistolet do kleju",
+  "Termometr z sondą lub na podczerwień"
+ ],
+ "before": [
+  {
+   "title": "Zmierz kupiony wkład przed drukiem",
+   "note": "Model zakłada średnicę {korpus.cart_d as length} i długość {korpus.cart_h as length}, z opisu zamiennika do Core Mini.\nInni sprzedawcy podają od 122 do 135 mm długości.\nBez zmian w modelu pasuje średnica 144–152 mm i długość 120–124 mm.\nPrzy innym wkładzie wpisz oba wymiary w korpusie, a ramka, szuflada i reszta dopasują się same."
+  },
+  {
+   "title": "Zmierz też płytkę USB-C",
+   "note": "Gniazdo w szufladzie jest na płytkę {szuflada.usb_w as length} x {szuflada.usb_d as length}.\nInna płytka: zmień te dwa wymiary szuflady przed drukiem."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "korpus.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Wydrukuj korpus tyłem do stołu",
+     "note": "Największa część, drukuje się wiele godzin.\nSprawdź, czy pole druku mieści {korpus.width as length} x {korpus.tall as length}.\nPo druku oczyść szyny i otwory na wkładki.",
+     "do": {
+      "tool": "printer_3d"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "front.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Wydrukuj ramkę frontem do stołu",
+     "note": "Sprawdź, czy mata i kratka wchodzą w kieszeń bez ściskania.",
+     "do": {
+      "tool": "printer_3d"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "szuflada.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Wydrukuj szufladę z panelem",
+     "note": "Panel z otworem na włącznik stoi pionowo.\nWłóż na próbę włącznik. Zadziory zetnij nożem, od siebie.",
+     "do": {
+      "tool": "printer_3d"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "kratka.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Wydrukuj kratkę",
+     "note": "Płaską stroną do stołu.",
+     "do": {
+      "tool": "printer_3d"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "docisk.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Wydrukuj docisk",
+     "note": "Tarczą do stołu, słupkami do góry.",
+     "do": {
+      "tool": "printer_3d"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "pierscien.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Wydrukuj pierścień",
+     "note": "Płasko, kołkami do góry.",
+     "do": {
+      "tool": "printer_3d"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Wtop 4 wkładki z przodu korpusu",
+   "note": "Lutownica ok. 220–240 °C, wkładka na grocie.\nWciskaj powoli i pionowo, aż zrówna się z powierzchnią.\nNie dotykaj wkładki, póki nie ostygnie.",
+   "moves": [
+    {
+     "on": "korpus",
+     "up": "-y"
+    }
+   ],
+   "do": {
+    "tool": "soldering_iron",
+    "does": "fasten",
+    "on": "korpus.inserts"
+   }
+  },
+  {
+   "title": "Wtop 4 wkładki od spodu",
+   "note": "Obróć korpus do góry dnem.\nWkładki idą w dwie półki po bokach wnęki.",
+   "moves": [
+    {
+     "on": "korpus",
+     "up": "-z"
+    }
+   ],
+   "do": {
+    "tool": "soldering_iron",
+    "does": "fasten",
+    "on": "korpus.tray_inserts + korpus.tray_inserts_left",
+    "from": "-z"
+   }
+  },
+  {
+   "title": "Oklej wentylator taśmą",
+   "note": "Tył to strona z żebrami i naklejką: tamtędy wylatuje powietrze.\nNaklej taśmę na ramkę z obu stron, omijając otwory na śruby.\nNożem zetnij to, co wystaje do środka otworu.",
+   "moves": [
+    {
+     "add": "uszczelka_fan",
+     "on": "wentylator",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "uszczelka_fan_przod",
+     "on": "wentylator",
+     "from": "-y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Oklej pierścień po gładkiej stronie",
+   "note": "Taśma nie skręca w łuk, więc tnij ją na kawałki po ok. 4 cm.\nKładź je wzdłuż krawędzi, styk na styk, bez szpar.\nKażda szpara przepuszcza dym obok filtra.",
+   "moves": [
+    {
+     "add": "uszczelka_tyl",
+     "on": "pierscien",
+     "from": "-y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Nałóż pierścień na wentylator",
+   "note": "Kołki wchodzą w otwory po stronie ssącej, tej bez żeber.",
+   "moves": [
+    {
+     "add": "pierscien",
+     "on": "wentylator",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Wsuń wentylator do korpusu",
+   "note": "Kabel przełóż przez okienko w dnie komory do wnęki na elektronikę.\nWentylator dosuń do tylnej ściany.",
+   "moves": [
+    {
+     "on": "korpus",
+     "up": "-y"
+    },
+    {
+     "add": "wentylator",
+     "on": "korpus",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Przykręć wentylator od tyłu",
+   "note": "4 wkręty do wentylatorów 5 x 10 mm, zwykle w komplecie.\nDokręć po przekątnej, tylko do lekkiego ściśnięcia taśmy.",
+   "moves": [
+    {
+     "on": "korpus",
+     "up": "+y"
+    }
+   ],
+   "do": {
+    "tool": "screwdriver",
+    "on": "korpus.fan_screws",
+    "from": "+y"
+   }
+  },
+  {
+   "title": "Wciśnij włącznik w panel",
+   "note": "Od przodu, aż zaskoczą zaczepy.\nOtwór ma {szuflada.switch_w as length} x {szuflada.switch_h as length}. Jeśli jest za ciasno, zbierz go pilnikiem.",
+   "moves": [
+    {
+     "add": "wlacznik",
+     "on": "szuflada",
+     "from": "-y",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Przylutuj przewody do przetwornicy i USB-C",
+   "note": "Najpierw lutuj, potem mocuj płytki w szufladzie.\nUSB-C: VBUS to plus, GND to minus.\nDo IN+ przylutuj przewód od włącznika, do IN− minus z USB-C.\nDo OUT+ i OUT− daj ok. 15 cm czerwonego i czarnego.",
+   "moves": [
+    {
+     "add": "usb",
+     "on": "szuflada",
+     "from": "+z"
+    },
+    {
+     "add": "przetwornica",
+     "on": "szuflada",
+     "from": "+z"
+    }
+   ],
+   "wires": [
+    {
+     "color": [
+      "black"
+     ],
+     "d": 1.6,
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "usb",
+      -6,
+      -11.5,
+      1.6
+     ],
+     "to": [
+      "przetwornica",
+      -16.5,
+      -7,
+      1.6
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Podłącz bezpiecznik i włącznik na plusie",
+   "note": "Czerwony z VBUS idzie na bezpiecznik, z bezpiecznika na jedną nóżkę włącznika.\nCzerwony z drugiej nóżki idzie na IN+.\nZałóż koszulki na bezpiecznik i obie nóżki.",
+   "wires": [
+    {
+     "color": [
+      "red"
+     ],
+     "d": 1.6,
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "usb",
+      6,
+      -11.5,
+      1.6
+     ],
+     "to": [
+      "bezpiecznik",
+      0,
+      4,
+      1.5
+     ]
+    },
+    {
+     "color": [
+      "red"
+     ],
+     "d": 1.6,
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "bezpiecznik",
+      0,
+      -4,
+      1.5
+     ],
+     "to": [
+      "wlacznik",
+      -5,
+      0,
+      -18
+     ]
+    },
+    {
+     "color": [
+      "red"
+     ],
+     "d": 1.6,
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      "wlacznik",
+      5,
+      0,
+      -18
+     ],
+     "to": [
+      "przetwornica",
+      -16.5,
+      7,
+      1.6
+     ]
+    }
+   ],
+   "moves": [
+    {
+     "add": "bezpiecznik",
+     "on": "szuflada",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Umocuj obie płytki",
+   "note": "Przetwornica leży na dwóch podpórkach, 5 mm nad szczelinami w dnie. Nie zaklejaj ich.\nŚciśnij ją opaską przez dwa otwory obok podpórek.\nPłytkę USB-C wsuń do końca, gniazdem do tyłu, i zalej boki klejem.\nKlej nie może wpłynąć do gniazda.",
+   "do": {
+    "tool": "glue_gun",
+    "on": "joints(usb, szuflada)"
+   }
+  },
+  {
+   "title": "Ustaw 12 V, zanim podłączysz wentylator",
+   "note": "Podłącz ładowarkę, włącz włącznik i zmierz napięcie na OUT.\nKręć potencjometrem w lewo, nawet 10–20 obrotów, aż będzie 12,0 V.\nZa wysokie napięcie zniszczy wentylator.\nOdłącz ładowarkę."
+  },
+  {
+   "title": "Połącz przewody wentylatora",
+   "note": "Utnij wtyczkę. Patrząc na jej 4 styki: 1 to minus, 2 to +12 V.\nKolory bywają różne (często wszystkie czarne), więc idź za stykiem, nie za kolorem.\nStyk 2 do OUT+, styk 1 do OUT−. Styki 3 i 4 zaizoluj osobno.\nBez sygnału PWM wentylator kręci się na pełnych obrotach.",
+   "moves": [
+    {
+     "on": "korpus",
+     "up": "-z"
+    }
+   ],
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black"
+     ],
+     "d": 1.4,
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      "wentylator",
+      46,
+      -59,
+      12
+     ],
+     "to": [
+      [
+       "przetwornica",
+       16.5,
+       7,
+       1.6
+      ],
+      [
+       "przetwornica",
+       16.5,
+       -7,
+       1.6
+      ]
+     ],
+     "via": [
+      [
+       49,
+       176,
+       36
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sprawdź, jak grzeje się przetwornica",
+   "note": "Zostaw szufladę otwartą, włącz na 30 minut i zmierz układ termometrem, nie palcem.\nPowyżej ok. 80 °C zmniejsz napięcie do 11 V i sprawdź jeszcze raz.\nOdłącz ładowarkę przed zamknięciem."
+  },
+  {
+   "title": "Zamknij spód szufladą",
+   "note": "Ułóż przewody z dala od przetwornicy.\nOkienka na kabel nie zaklejaj: tędy idzie powietrze chłodzące.\nGniazdo USB-C ma trafić w otwór z tyłu.\nWkręć 4 śruby stożkowe kluczem 2 mm.",
+   "moves": [
+    {
+     "add": "szuflada",
+     "on": "korpus",
+     "from": "-z"
+    },
+    {
+     "add": "sruba_spod",
+     "on": "szuflada",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Naklej nóżki",
+   "note": "Po jednej w każdym rogu dna, obok śrub, nie na nich.\nUnoszą odciąg, żeby szczeliny w dnie mogły oddychać."
+  },
+  {
+   "title": "Wsuń wkład HEPA",
+   "note": "Zdejmij folię z wkładu.\nOtwartym końcem do wentylatora, po dwóch szynach, aż oprze się o uszczelkę.",
+   "moves": [
+    {
+     "on": "korpus",
+     "up": "-y"
+    },
+    {
+     "add": "wklad",
+     "on": "korpus",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Oklej docisk i połóż na wkładzie",
+   "note": "Taśma w kawałkach po ok. 4 cm, na płaskiej stronie tarczy, blisko brzegu.\nPotem połóż docisk uszczelką do wkładu, słupkami do siebie.",
+   "moves": [
+    {
+     "add": "uszczelka_przod",
+     "on": "docisk",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "docisk",
+     "on": "wklad",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Złóż front",
+   "note": "Połóż ramkę licem w dół.\nWłóż kratkę wypukłą stroną do przodu, na nią matę węglową.",
+   "moves": [
+    {
+     "on": "front",
+     "up": "+y"
+    },
+    {
+     "add": "kratka",
+     "on": "front",
+     "from": "+y"
+    },
+    {
+     "add": "mata",
+     "on": "front",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Przykręć front",
+   "note": "4 śruby kluczem 2,5 mm, po trochu po przekątnej.\nFront ma ścisnąć uszczelki i przylec bez szpary.",
+   "moves": [
+    {
+     "add": "front",
+     "on": "korpus",
+     "from": "-y"
+    },
+    {
+     "add": "sruba_front",
+     "on": "front",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Sprawdź ciąg i ustaw na stole",
+   "note": "Włącz. Chusteczka ma przywierać do kratki, a z tyłu ma wiać.\nStaw 5–10 cm od lutowania, tyłem nie przy samej ścianie.\nOdciąg oczyszcza część powietrza, więc i tak wietrz pokój.\nTylko do lutowania: nie wciągaj iskier ze szlifowania ani oparów rozpuszczalników.\nMatę zmień, gdy czuć topnik, a wkład, gdy ciąg wyraźnie osłabnie.",
+   "moves": [
+    {
+     "on": "korpus",
+     "up": "+z"
+    }
+   ]
+  }
+ ]
+}

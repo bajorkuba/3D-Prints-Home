@@ -1,6 +1,6 @@
 # 3D Prints: Home
 
-Projekty do druku na Bambu X2D (dysza 0,6 mm, główna głowica). Stan z 28.12.2026.
+Projekty do druku na Bambu X2D (dysza 0,6 mm, główna głowica). Stan z 1.01.2027.
 
 **Żaden projekt nie jest jeszcze gotowy do druku.** Powody są w tabeli. Nic nie było jeszcze wydrukowane ani sprawdzone w praktyce, a wyniki wytrzymałości to szacunki dla PETG. Przed użyciem niech projekt obejrzy ktoś z odpowiednimi kwalifikacjami.
 
@@ -10,6 +10,7 @@ Projekty do druku na Bambu X2D (dysza 0,6 mm, główna głowica). Stan z 28.12.2
 | [dyspenser-tabletek](dyspenser-tabletek) | Dyspenser na 26 tabletek do zmywarki | Pomiar tabletki |
 | [kosz-pod-biurko](kosz-pod-biurko) | Wysuwany kosz 2,6 l na szynach | Zagrożenie pożarem i zbyt słabe szyny |
 | [listwa-digitus](listwa-digitus) | Wysuwana listwa Digitus 10" 4x Schuko | Zagrożenia elektryczne i brak pomiarów listwy |
+| [odciag-oparow](odciag-oparow) | Odciąg oparów lutowniczych na USB-C z filtrem HEPA i węglem | Pomiary wkładu HEPA, włącznika i płytki USB-C |
 
 ## Co jest w folderach
 

@@ -1,0 +1,11 @@
+partdown 2
+part "Bezpiecznik polimerowy" {
+  material "Polymer PTC" (density: 0.002 g/mm3)
+  color "#d8b23a"
+  bought
+  designation "Bezpiecznik polimerowy 1,35 A (MF-R135), w przewodzie +5 V, ok. 2–3 zł"
+  // rough: kształt pokazuje tylko wielkość; leży w koszulce termokurczliwej na przewodzie
+  sketch plan on xy { outline = circle(d: 9) }
+  disc = extrude(plan, 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

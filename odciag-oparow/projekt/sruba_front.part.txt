@@ -1,0 +1,14 @@
+partdown 2
+part "Śruba M3x16" {
+  material "8.8 steel" (density: 0.00785 g/mm3)
+  color "#8a8d91"
+  bought
+  designation "ISO 4762 M3 x 16"
+  sketch shank_plan on xy { outline = circle(d: 3) }
+  shank = extrude(shank_plan, 16, down: true)
+  sketch head_plan on xy { outline = circle(d: 5.5) }
+  head = extrude(head_plan, 3)
+  sketch hex_plan on head.top { outline = ngon(6, across: 2.5) }
+  hex = cut(hex_plan, depth: 1.5)
+  frame seat = place(origin: [0, 0, 11.5], z: [0, 0, 1])
+}

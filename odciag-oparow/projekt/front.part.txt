@@ -1,0 +1,57 @@
+partdown 2
+part "Ramka frontu" {
+  use body = part("korpus.part")
+  material "PETG"
+  color "#ebe6dc"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param funnel_d: length = 139 in 132..139 "Średnica lejka z przodu"
+  param foam: length = 130 in 120..132 "Bok maty węglowej"
+  let axis_z = body.axis_z
+  let hw = body.half_w
+  let s = body.screw
+  let wall = 2
+
+  // Obrys jak korpus, ucięty nad panelem z włącznikiem
+  sketch plan on xz(-21) {
+    shell = polygon([[8 - hw, 0], [hw - 8, 0], [hw, 8], [hw, body.tall], [-hw, body.tall], [-hw, 8]], corner: [3, 3, 8, 24, 24, 8])
+    keep_top = rect(400, 400, center: [0, 232.4])
+    outline = shell & keep_top
+  }
+  frame_body = extrude(plan, 21)
+
+  // Miękka krawędź przodu, 45 stopni drukuje się bez podpór
+  front_edge = chamfer(edges(frame_body.front, frame_body.sides), 2)
+
+  // why: ostatnie 1,5 mm lejka jest proste, inaczej krawędź byłaby ostra jak nóż
+  // Lejek ssący, który zbiera dym z szerszego pola
+  sketch funnel_plan on yz {
+    half = polygon([[-1, axis_z], [-1, axis_z + funnel_d / 2 + 1], [funnel_d / 2 - 63, axis_z + 63], [10, axis_z + 63], [10, axis_z]])
+  }
+  funnel = cut(funnel_plan, axis: x, at: axis_z)
+
+  // Kieszeń na kratkę (3 mm) i matę węglową (10 mm)
+  sketch pocket_plan on frame_body.back {
+    pocket = rect(foam + 1, foam + 1, center: [0, axis_z], corner: 1.5)
+  }
+  pocket_cut = cut(pocket_plan, depth: 13)
+
+  // Pusta przestrzeń w ramce oszczędza filament; żebra przyjmują nacisk docisku
+  sketch hollow_plan on frame_body.back {
+    room = polygon([[wall - hw, 34.4], [hw - wall, 34.4], [hw - wall, body.tall - wall], [wall - hw, body.tall - wall]], corner: [1, 1, 22, 22])
+    pocket_wall = rect(foam + 8.6, foam + 8.6, center: [0, axis_z], corner: 2)
+    cross = rect(400, 14, center: [0, axis_z]) + rect(14, 400, center: [0, axis_z])
+    bosses = slot(from: [s, axis_z + s], to: [s + 3, axis_z + s + 3], width: 11) + slot(from: [-s, axis_z + s], to: [-s - 3, axis_z + s + 3], width: 11) + slot(from: [s, axis_z - s], to: [s + 7, axis_z - s - 7], width: 11) + slot(from: [-s, axis_z - s], to: [-s - 7, axis_z - s - 7], width: 11)
+    outline = room - pocket_wall - cross - bosses
+  }
+  hollow = cut(hollow_plan, depth: 18.6)
+
+  // Śruby M3x16 z łbem schowanym w ramce
+  screws = hole(frame_body.front, at: [[-s, axis_z - s], [s, axis_z - s], [s, axis_z + s], [-s, axis_z + s]], d: 3.4, counterbore_d: 6.2, counterbore_depth: 11.5)
+
+  frame print_bed = place(frame_body.front, at: [0, 0])
+  frame screw_seats = axis(screws, at: frame_body.front)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  check min_wall >= 1.5
+}

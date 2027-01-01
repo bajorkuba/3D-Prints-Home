@@ -1,0 +1,91 @@
+partdown 2
+part "Szuflada z włącznikiem" {
+  use body = part("korpus.part")
+  material "PETG"
+  color "#ebe6dc"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  param switch_w: length = 19.4 in 18.5..21 "Szerokość otworu włącznika"
+  param switch_h: length = 13.2 in 12..15 "Wysokość otworu włącznika"
+  param usb_w: length = 21.6 in 12..26 "Szerokość płytki USB-C"
+  param usb_d: length = 12.7 in 10..26 "Długość płytki USB-C"
+  let hw = body.half_w
+  let half = body.tray_half - 0.3
+  // why: długość idzie za długością wkładu, tak samo jak korpus
+  let end_y = body.inner_y - 0.3
+
+  // Panel z włącznikiem: dolna część przodu
+  sketch chin_plan on xz(-20.7) {
+    shell = polygon([[8 - hw, 0], [hw - 8, 0], [hw, 8], [hw, 200], [-hw, 200], [-hw, 8]], corner: [3, 3, 8, 24, 24, 8])
+    low = rect(400, 40, center: [0, 11.6])
+    outline = shell & low
+  }
+  chin = extrude(chin_plan, 20.7)
+  chin_edge = chamfer(edges(chin.front, chin.side(shell.edge[0]) + chin.side(shell.edge[1]) + chin.side(shell.edge[2]) + chin.side(shell.edge[4]) + chin.side(shell.edge[5])), 2)
+  // why: górna krawędź jest cieńsza, więc ma mniejszą fazę
+  top_edge = chamfer(edges(chin.front, chin.side(low.top)), 0.8)
+
+  // Wnętrze panelu, otwarte do góry i do tyłu
+  sketch hollow_plan on xz(-2.6) {
+    outline = polygon([[10 - hw, 2.4], [hw - 10, 2.4], [hw - 2.2, 10.2], [hw - 2.2, 40], [2.2 - hw, 40], [2.2 - hw, 10.2]])
+  }
+  hollow = cut(hollow_plan, depth: 30)
+
+  // Cieńsza ścianka wokół włącznika, żeby zatrzaski sięgnęły za panel
+  sketch thin_plan on xz(-1.8) { outline = rect(27, 21, center: [0, 16], corner: 2) }
+  thin_spot = cut(thin_plan, depth: 3)
+
+  // Dno szuflady zamyka korpus od spodu
+  sketch floor_plan on xy {
+    outline = rect(2 * half, end_y - 15, center: [0, (end_y + 15) / 2])
+  }
+  floor = extrude(floor_plan, 2.4)
+
+  // Otwór włącznika KCD1 (katalogowo 19,2 x 13 mm)
+  sketch switch_plan on xz { outline = rect(switch_w, switch_h, center: [0, 16]) }
+  switch_hole = cut(switch_plan, depth: 6, both: true)
+
+  // Prowadnice płytki USB-C i opór, w który uderza przy wkładaniu wtyczki
+  let usb_y = end_y - 0.7
+  sketch usb_plan on floor.top {
+    cradle = rect(usb_w + 4.4, usb_d + 2.2, center: [-42, usb_y - (usb_d + 2.2) / 2])
+    under = rect(usb_w - 4, usb_d + 2.2, center: [-42, usb_y - (usb_d + 2.2) / 2])
+    outline = cradle - under
+  }
+  usb_cradle = extrude(usb_plan, 6.1)
+  sketch usb_seat_plan on xy(8.5) {
+    outline = rect(usb_w + 0.4, usb_d + 0.2, center: [-42, usb_y + 0.1 - (usb_d + 0.2) / 2])
+  }
+  usb_seat = cut(usb_seat_plan, depth: 2.5)
+
+  // Podpórki unoszą przetwornicę 5 mm nad dno i trzymają ją tylko za środek długich boków
+  // why: układ może mieć ponad 80 stopni, więc plastik nie dotyka gorącego środka ani lutów w rogach
+  sketch boost_plan on floor.top {
+    outline = rect(16, 4, center: [15, 119.3]) + rect(16, 4, center: [15, 100.7])
+  }
+  boost_posts = extrude(boost_plan, 7)
+  sketch boost_seat_plan on xy(9.4) { outline = rect(36.6, 17.6, center: [15, 110]) }
+  boost_seat_cut = cut(boost_seat_plan, depth: 2)
+
+  // Szczeliny pod przetwornicą wpuszczają chłodne powietrze od spodu
+  sketch vent_plan on floor.top {
+    outline = repeat(slot(from: [0, 105], to: [0, 115], width: 2.5), at: row(from: [-7.5, 0], to: [37.5, 0], count: 10))
+  }
+  vents = cut(vent_plan)
+  sketch tie_plan on floor.top {
+    outline = rect(4, 2, center: [15, 96.5]) + rect(4, 2, center: [15, 123.5])
+  }
+  tie_slots = cut(tie_plan)
+
+  // Śruby M3 stożkowe w półki korpusu
+  screws = hole(floor.bottom, at: [[half - 4.7, 40, 0], [4.7 - half, 40, 0], [half - 4.7, body.inner_y - 22, 0], [4.7 - half, body.inner_y - 22, 0]], d: 3.4, countersink_d: 6.2)
+
+  frame print_bed = place(floor.bottom, at: [0, 0])
+  frame screw_seats = axis(screws, at: floor.bottom)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame switch_seat = place(origin: [0, 0, 16], z: [0, -1, 0], x: [1, 0, 0])
+  frame boost_seat = place(origin: [15, 110, 7.4], z: [0, 0, 1])
+  frame fuse_seat = place(origin: [-25, 60, 2.4], z: [0, 0, 1])
+  frame usb_seat_top = place(origin: [-42, usb_y, 6], z: [0, 0, 1])
+}

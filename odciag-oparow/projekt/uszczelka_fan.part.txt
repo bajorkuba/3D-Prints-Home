@@ -1,0 +1,11 @@
+partdown 2
+part "Uszczelka wentylatora" {
+  param thick: length = 1 "Grubość po ściśnięciu"
+  material "EPDM foam" (density: 0.00012 g/mm3)
+  color "#4a4a4a"
+  bought
+  designation "Taśma piankowa samoprzylepna 9 x 3 mm, na ramkę wentylatora, ściśnięta do {thick} mm"
+  sketch plan on xy { outline = (rect(119, 119, corner: 6) - circle(d: 116)) - repeat(circle(d: 6), at: [[-52.5, -52.5], [52.5, -52.5], [52.5, 52.5], [-52.5, 52.5]]) }
+  pad = extrude(plan, thick)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

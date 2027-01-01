@@ -1,0 +1,17 @@
+partdown 2
+part "Włącznik" {
+  material "PA66" (density: 0.0012 g/mm3)
+  color "#26282a"
+  bought
+  designation "Przełącznik kołyskowy KCD1-101 / MRS-101, ON-OFF, 2 piny, 6 A 250 V, otwór 19,2 x 13 mm, ok. 1–3 zł"
+  // rough: korpus uproszczony, bez zatrzasków
+  sketch bezel_plan on xy { outline = rect(21, 15, corner: 1) }
+  bezel = extrude(bezel_plan, 1.8)
+  sketch barrel_plan on bezel.bottom { outline = rect(18.8, 12.8) }
+  barrel = extrude(barrel_plan, 11)
+  sketch lug_plan on barrel.end { outline = rect(0.8, 4.8, center: [-5, 0]) + rect(0.8, 4.8, center: [5, 0]) }
+  lugs = extrude(lug_plan, 8)
+  sketch rocker_plan on xz { side_view = path([-8, 0], line([8, 0]), line([8, 4.6]), arc([-8, 2.4], through: [0, 2.4])) }
+  rocker = extrude(rocker_plan, 11, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

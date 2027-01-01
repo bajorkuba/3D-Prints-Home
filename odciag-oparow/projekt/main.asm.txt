@@ -1,0 +1,49 @@
+partdown 2
+assembly "Odciąg oparów lutowniczych USB-C" {
+  use korpus = part("korpus.part")
+  use front = part("front.part")
+  use kratka = part("kratka.part")
+  use mata = part("mata.part")
+  use docisk = part("docisk.part")
+  use uszczelka_przod = part("uszczelka_przod.part")
+  use wklad = part("wklad.part")
+  use uszczelka_tyl = part("uszczelka_tyl.part")
+  use pierscien = part("pierscien.part")
+  use uszczelka_fan = part("uszczelka_fan.part", thick: 1.5)
+  use uszczelka_fan_przod = part("uszczelka_fan.part")
+  use wentylator = part("wentylator.part")
+  use szuflada = part("szuflada.part")
+  use wlacznik = part("wlacznik.part")
+  use przetwornica = part("przetwornica.part")
+  use usb = part("usb.part")
+  use bezpiecznik = part("bezpiecznik.part")
+  use sruba_front = part("sruba_front.part", copies: 4)
+  use sruba_spod = part("sruba_spod.part", copies: 4)
+
+  joint front_na_korpusie = fixed(korpus.base, front.base, same_way: true)
+  joint szuflada_w_korpusie = fixed(korpus.base, szuflada.base, same_way: true)
+
+  joint kratka_w_ramce = fixed(korpus.grille_seat, kratka.seat, same_way: true)
+  joint mata_za_kratka = fixed(korpus.foam_seat, mata.seat, same_way: true)
+
+  joint wklad_na_szynach = fixed(korpus.cart_seat, wklad.seat, same_way: true)
+  joint uszczelka_na_wkladzie = fixed(wklad.front, uszczelka_przod.seat, same_way: true)
+  joint docisk_wkladu = fixed(korpus.press_seat, docisk.seat, same_way: true)
+
+  joint fan_na_tyle = fixed(korpus.fan_seat, wentylator.seat, same_way: true)
+  // why: pierścień leży kołkami do wentylatora, więc jego oś patrzy do tyłu
+  joint pierscien_na_fanie = fixed(wentylator.front, pierscien.seat)
+  joint uszczelka_za_wkladem = fixed(korpus.seal_seat, uszczelka_tyl.seat, same_way: true)
+  joint uszczelka_fan_tyl = fixed(korpus.fan_back_seal, uszczelka_fan.seat, same_way: true)
+  joint uszczelka_fan_przednia = fixed(korpus.fan_front_seal, uszczelka_fan_przod.seat, same_way: true)
+
+  joint wlacznik_w_panelu = fixed(szuflada.switch_seat, wlacznik.seat, same_way: true)
+  joint przetwornica_na_dnie = fixed(szuflada.boost_seat, przetwornica.seat, same_way: true)
+  joint bezpiecznik_na_dnie = fixed(szuflada.fuse_seat, bezpiecznik.seat, same_way: true)
+  joint usb_w_szufladzie = fixed(szuflada.usb_seat_top, usb.seat, same_way: true)
+
+  joint sruby_frontu = fixed(front.screw_seats, sruba_front.seat, same_way: true)
+  joint sruby_szuflady = fixed(szuflada.screw_seats, sruba_spod.seat)
+
+  check no_collisions()
+}

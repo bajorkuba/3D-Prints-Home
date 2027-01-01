@@ -1,0 +1,112 @@
+partdown 2
+part "Korpus" {
+  material "PETG"
+  color "#ebe6dc"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: wkłady różnych sprzedawców różnią się o kilka mm, więc szerokość i długość całości idą za tymi dwoma wymiarami
+  param cart_d: length = 148 in 144..160 "Średnica wkładu"
+  param cart_h: length = 122 in 115..137 "Długość wkładu"
+  param wall: length = 2 in 1.6..3 "Ścianka"
+  param rear: length = 2.4 in 2.4..4 "Ścianka tylna"
+  let front_y = 21
+  let half_in = max(79, cart_d / 2 + 5)
+  let half_w = half_in + 2
+  let width = 2 * half_w
+  let axis_z = 34 + half_in
+  let tall = axis_z + half_w
+  let inner_y = cart_h + 70
+  let back_y = inner_y + rear
+  let depth = back_y - front_y
+  let screw = half_in - 10
+  let tray_half = half_w - 15
+
+  // Bryła o miękkich narożnikach; drukuje się stojąc na tylnej ścianie
+  sketch outer_plan on xz(-back_y) {
+    outline = polygon([[8 - half_w, 0], [half_w - 8, 0], [half_w, 8], [half_w, tall], [-half_w, tall], [-half_w, 8]], corner: [3, 3, 8, 24, 24, 8])
+  }
+  body = extrude(outer_plan, depth)
+
+  // Miękka krawędź przy stole drukarki
+  back_edge = chamfer(edges(body.back, body.sides), 0.8)
+
+  // Komora na wkład; narożniki przepuszczają powietrze wokół walca
+  sketch chamber_plan on body.front {
+    room = rect(2 * (half_w - wall), axis_z - 34 + half_w - wall, center: [0, (34 + tall - wall) / 2], corner: [6, 6, 22, 22])
+    // why: podłużne występy pod śruby frontu pewnie łączą się ze ścianą
+    bosses = slot(from: [screw, axis_z + screw], to: [screw + 3, axis_z + screw + 3], width: 11) + slot(from: [-screw, axis_z + screw], to: [-screw - 3, axis_z + screw + 3], width: 11) + slot(from: [screw, axis_z - screw], to: [screw + 7, axis_z - screw - 7], width: 11) + slot(from: [-screw, axis_z - screw], to: [-screw - 7, axis_z - screw - 7], width: 11)
+    // Żebra usztywniają cienkie ściany boczne i dach
+    ribs = rect(2 * half_w, 2, center: [0, axis_z + 38]) + rect(2 * half_w, 2, center: [0, axis_z - 38]) - rect(2 * half_in - 10, 90, center: [0, axis_z])
+    roof_ribs = rect(2, 10, center: [-38, tall - wall]) + rect(2, 10, center: [38, tall - wall])
+    outline = room - bosses - ribs - roof_ribs
+  }
+  chamber = cut(chamber_plan, depth: depth - rear)
+
+  // Wnęka na elektronikę, od spodu zamyka ją szuflada
+  // why: półki po bokach trzymają wkładki śrub, a szuflada wchodzi pod nie
+  sketch bay_plan on body.front {
+    hull = polygon([[10 - half_w, 2], [half_w - 10, 2], [half_w - wall, 10], [half_w - wall, 32], [wall - half_w, 32], [wall - half_w, 10]])
+    upper = hull & rect(400, 27, center: [0, 18.5])
+    shelves = rect(10, 20, center: [tray_half - 5, 2]) + rect(10, 20, center: [5 - tray_half, 2])
+    middle = rect(2 * tray_half - 20, 29.6, center: [0, 17.2])
+    slide = rect(2 * tray_half, 6, center: [0, -0.6])
+    outline = (upper - shelves) + middle + slide
+  }
+  bay = cut(bay_plan, depth: depth - rear)
+
+  // Dwie szyny, na których leży wkład
+  let rail_h = sqrt(cart_d * cart_d / 4 + 0.3 * cart_d - 1505)
+  sketch rail_plan on xz(1 - back_y) {
+    left_rail = rect(2.4, axis_z - rail_h - 33, center: [-40, (axis_z - rail_h + 33) / 2])
+    right_rail = rect(2.4, axis_z - rail_h - 33, center: [40, (axis_z - rail_h + 33) / 2])
+  }
+  rails = extrude(rail_plan, depth - 14)
+
+  // Wylot powietrza z osłoną na palce: szczeliny do 8 mm
+  sketch outlet_plan on xz(-back_y) {
+    opening = circle(d: 114, center: [0, axis_z])
+    ring_a = circle(d: 98.2, center: [0, axis_z]) - circle(d: 94.6, center: [0, axis_z])
+    ring_b = circle(d: 78.8, center: [0, axis_z]) - circle(d: 75.2, center: [0, axis_z])
+    ring_c = circle(d: 59.4, center: [0, axis_z]) - circle(d: 55.8, center: [0, axis_z])
+    hub = circle(d: 40, center: [0, axis_z])
+    spoke_a = rect(3, 120, center: [0, axis_z])
+    spoke_b = rect(120, 3, center: [0, axis_z])
+    outline = opening - ring_a - ring_b - ring_c - hub - spoke_a - spoke_b
+  }
+  outlet = cut(outlet_plan, depth: 6, both: true)
+
+  // Wkręty wentylatora od tyłu, rozstaw 105 mm
+  fan_screws = hole(body.back, at: [[-52.5, axis_z - 52.5], [52.5, axis_z - 52.5], [52.5, axis_z + 52.5], [-52.5, axis_z + 52.5]], d: 5, depth: rear)
+
+  // Gniazdo USB-C z tyłu, z miejscem na obudowę wtyczki
+  sketch usb_plan on xz(-back_y) {
+    outline = slot(from: [-44.5, 9.2], to: [-39.5, 9.2], width: 8.5)
+  }
+  usb_port = cut(usb_plan, depth: 6, both: true)
+
+  // Przelot kabla wentylatora
+  // why: zostaje otwarty, bo podciśnienie ciągnie nim powietrze chłodzące przetwornicę
+  sketch cable_plan on xy(36) { outline = rect(14, 9, center: [49, back_y - 18], corner: 2) }
+  cable_pass = cut(cable_plan, depth: 6)
+
+  // Wkładki gwintowane M3 pod śruby frontu
+  inserts = hole(body.front, at: [[-screw, axis_z - screw], [screw, axis_z - screw], [screw, axis_z + screw], [-screw, axis_z + screw]], d: 4, depth: 8)
+
+  // Wkładki M3 od spodu, w półkach nad szufladą
+  tray_inserts = hole(bay.walls.near([tray_half - 5, 60, 2.4]), at: [[tray_half - 5, 40, 2.4], [tray_half - 5, inner_y - 22, 2.4]], d: 4, depth: 7)
+  tray_inserts_left = hole(bay.walls.near([5 - tray_half, 60, 2.4]), at: [[5 - tray_half, 40, 2.4], [5 - tray_half, inner_y - 22, 2.4]], d: 4, depth: 7)
+
+  frame print_bed = place(body.back, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Miejsca wszystkiego, co stoi za wkładem i przed nim
+  frame grille_seat = place(origin: [0, 11, axis_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame foam_seat = place(origin: [0, 21, axis_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame press_seat = place(origin: [0, 35.5, axis_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame cart_seat = place(origin: [0, 37.5 + cart_h, axis_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame seal_seat = place(origin: [0, 39.5 + cart_h, axis_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame fan_front_seal = place(origin: [0, 43.5 + cart_h, axis_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame fan_seat = place(origin: [0, inner_y - 1.5, axis_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame fan_back_seal = place(origin: [0, inner_y, axis_z], z: [0, -1, 0], x: [1, 0, 0])
+  check min_wall >= 1.5
+}

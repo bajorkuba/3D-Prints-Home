@@ -1,0 +1,35 @@
+partdown 2
+part "Kratka" {
+  material "PETG"
+  color "#e2703a"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  param blades: count = 18 in 12..24 "Liczba łopatek"
+  param blade_t: length = 1.8 in 1.2..3 "Grubość łopatki"
+  let axis_z = 118
+
+  // Kwadratowy kołnierz wchodzi w kieszeń ramki
+  sketch flange_plan on xy {
+    outline = rect(130.4, 130.4, corner: 2.7) - circle(d: 122)
+  }
+  flange = extrude(flange_plan, 3)
+
+  // Zakręcone łopatki i piasta, płaskie od strony stołu
+  sketch blade_plan on xy {
+    blade = stroke([12, 0], arc([48.1, 38.8], radius: 60, way: ccw), width: blade_t)
+    hub = circle(d: 34)
+    ring_mid = circle(d: 82) - circle(d: 78.4)
+    outline = spin(blade, count: blades) + hub + ring_mid
+  }
+  vanes = extrude(blade_plan, 8)
+
+  // Wypukły profil: wysoka piasta, niskie końce łopatek
+  sketch dome_plan on xz {
+    above = path([0, 8], arc([60.5, 3], radius: 400, way: cw), line([95, 3]), line([95, 20]), line([0, 20]))
+  }
+  dome = cut(dome_plan, axis: y)
+
+  frame print_bed = place(flange.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
