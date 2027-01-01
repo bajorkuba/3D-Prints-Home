@@ -1,0 +1,16 @@
+partdown 3
+part "Stopa ramienia monitora (Twoja)" {
+  material "1018 steel"
+  color "#3c3d40"
+  bought
+  designation ""
+  // rough: seen only in a photo, not measured
+  param foot_w = 100 mm in 60..300 mm "Szerokość stopy"
+  param foot_d = 110 mm in 60..250 mm "Głębokość stopy"
+  sketch plan on xy { outline = rect(foot_w, foot_d, center: [0, foot_d / 2], corner: 18 mm) }
+  plate = extrude(plan, 20 mm)
+  soft = fillet(edges(plate.top, plate.sides), 4 mm)
+  sketch post_plan on plate.top { post = circle(d: 42 mm, center: [0, foot_d - 32 mm]) }
+  post = extrude(post_plan, 170 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

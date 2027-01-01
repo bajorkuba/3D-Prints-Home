@@ -1,0 +1,19 @@
+partdown 3
+part "Ugreen Revodok Max 213 (Twój)" {
+  material "6061-T6"
+  color "#6b7076"
+  mass 500 g
+  bought
+  designation ""
+  // rough: outside size from the maker; the ports are only indicated
+  sketch plan on xz(-96.2 mm) { outline = rect(148.5 mm, 52 mm, center: [0, 26 mm], corner: 5 mm) }
+  body = extrude(plan, 96.2 mm)
+  sketch port_plan on body.front {
+    usb_c = slot(from: [-48 mm, 20 mm], to: [-42 mm, 20 mm], width: 3 mm) + slot(from: [-30 mm, 20 mm], to: [-24 mm, 20 mm], width: 3 mm)
+    usb_a = rect(13 mm, 5.5 mm, center: [-4 mm, 20 mm]) + rect(13 mm, 5.5 mm, center: [18 mm, 20 mm])
+    card = rect(25 mm, 2.6 mm, center: [46 mm, 20 mm])
+    button = circle(d: 8 mm, center: [-58 mm, 36 mm]) - circle(d: 6.6 mm, center: [-58 mm, 36 mm])
+  }
+  ports = cut(port_plan, depth: 1.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

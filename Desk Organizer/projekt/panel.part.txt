@@ -1,0 +1,19 @@
+partdown 3
+part "Panel Guition 4848S040 (Twój)" {
+  material "ABS"
+  color "#33383d"
+  mass 130 g
+  bought
+  designation ""
+  // rough: 86 x 86 from listings, shape from a photo; depth is a guess
+  param glass = 86 mm in 60..90 mm "Bok panelu"
+  param body_d = 14 mm in 6..18 mm "Głębokość panelu z ramką"
+  sketch plan on xy(-body_d) { outline = rect(glass, glass, corner: 4 mm) }
+  body = extrude(plan, body_d)
+  sketch back_plan on body.bottom { recess = rect(glass - 4 mm, glass - 4 mm, corner: 3 mm) }
+  recess = cut(back_plan, depth: 4 mm)
+  sketch screen_plan on body.top { screen = rect(71.9 mm, 70.2 mm) }
+  screen = cut(screen_plan, depth: 0.2 mm)
+  color screen.floor "#7fb0a8"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

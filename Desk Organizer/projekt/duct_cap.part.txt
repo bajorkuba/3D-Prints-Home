@@ -1,0 +1,41 @@
+partdown 3
+part "Nakładka na rynnę kablową" {
+  material "PETG"
+  color "#e9e3d6"
+  made by print(walls: 3, infill: 25, layer: 0.3 mm)
+  or made by print(process: "SLS"), material "PA12"
+  // rough: the duct has not been measured yet, so these are guesses
+  param duct_y = 205 mm in 140..400 mm "Od frontu do rynny"
+  param duct_w = 40 mm in 20..120 mm "Szerokość rynny"
+  param lip = 14 mm in 6..30 mm "Zaczep za rynną w dół"
+  param width = 108.6 mm in 60..140 mm "Szerokość nakładki"
+  param slack = 2 mm in 1..6 mm "Luz wokół rynny"
+  let arm_t = 4 mm
+  let roof_z = 1 mm
+  let top = 4 mm
+  let y0 = duct_y - slack
+  let y1 = duct_y + duct_w + slack
+  // why: it only rests over the lid; the lip is short because a lead hangs down behind the duct at the right
+  sketch cap_plan on xy(roof_z) { sheet = rect(width, y1 - y0 + 6 mm, center: [0, (y0 + y1) / 2], corner: 3 mm) }
+  cap = extrude(cap_plan, top - roof_z)
+  sketch lip_plan on xy(top - 1 mm) { back_lip = rect(58 mm, 3 mm, center: [-16 mm, y1 + 1.5 mm]) }
+  back_lip = extrude(lip_plan, lip + 2 mm, down: true)
+  // Two thin arms bridge the open desk; cables pass under, over and between them
+  // why: 3.1 mm in from the edge, so that the nuts of the studs fit between an arm and the wall of the module
+  let inset = 3.1 mm
+  let arm_outline = formula(is: polygon([[78 mm, top], [y0 + 20 mm, top], [y0 + 20 mm, roof_z], [y0, roof_z], [y0, top - 11 mm], [134 mm, top - 15 mm], [78 mm, top - 15 mm]], corner: [2 mm, 0, 0, 0, 3 mm, 3 mm, 1 mm]))
+  sketch arm_plan on yz(width / 2 - inset - arm_t) { arm = arm_outline() }
+  arm_right = extrude(arm_plan, arm_t)
+  sketch arm_plan_2 on yz(-width / 2 + inset) { arm = arm_outline() }
+  arm_left = extrude(arm_plan_2, arm_t)
+  // why: the notches are open below, so the cap is put on from behind once the organizer is under the shelf
+  // The row of them lets the cap sit 6 mm nearer or farther
+  sketch notch_plan on yz {
+    notch = slot(from: [84 mm, -30 mm], to: [84 mm, -6 mm], width: 3.6 mm)
+    mouth = polygon([[81.2 mm, top - 15.1 mm], [86.8 mm, top - 15.1 mm], [84 mm, top - 12.3 mm]])
+    notches = repeat(notch + mouth, at: row(from: [0, 0], to: [36 mm, 0], count: 7))
+  }
+  notches = cut(notch_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(cap.top, at: [0, duct_y])
+}

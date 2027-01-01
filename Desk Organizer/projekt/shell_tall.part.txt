@@ -1,0 +1,70 @@
+partdown 3
+part "Obudowa szuflady wysokiej" {
+  material "PETG"
+  color "#e9e3d6"
+  made by print(walls: 2, infill: 15, layer: 0.3 mm)
+  or made by print(process: "SLS"), material "PA12"
+  param width = 172.25 mm in 90..250 mm "Szerokość modułu"
+  param height = 100.5 mm in 60..130 mm "Wysokość modułu"
+  param depth = 197 mm in 100..240 mm "Głębokość modułu"
+  param wall = 2.4 mm in 2..4 mm "Grubość ścianki"
+  let mid = width / 2
+  let cell_h = height - 2 * wall
+  // why: the 12.5 wide channel on the right hides the cam and the pin arm
+  let box_r = width - wall - 12.5 mm
+
+  // A box open to the front, printed standing on its back wall
+  sketch ring_plan on xz(-depth) {
+    outer = rect(width, height, center: [mid, height / 2], corner: 3 mm)
+    low = rect(width - 2 * wall, cell_h, center: [mid, height / 2], corner: 1 mm)
+    strip = rect(3 mm, 1.5 mm, center: [0, 0.25 mm])
+    strips = repeat(strip, at: [[20 mm, wall], [box_r - 15 mm, wall]])
+    ring = (outer - low) + strips
+  }
+  box = extrude(ring_plan, depth)
+  // The flutes of the drawers run on over the front edges, and a fine one lies on each seam
+  let step = width / 26
+  let flute_w = formula(k, is: 5.4 mm * abs(sin(180 deg * (k - 23.25) / 26)) * (0.72 + 0.28 * abs(sin(180 deg * (k - 23.25) / 26))))
+  let flute = formula(k, is: circle(r: 0.519 * flute_w(k), center: [step * k, -0.139 * flute_w(k)]))
+  sketch flute_plan on xy {
+    seams = circle(r: 0.519 * 1.8 mm, center: [0, -0.139 * 1.8 mm]) + circle(r: 0.519 * 1.8 mm, center: [width, -0.139 * 1.8 mm])
+    flutes = flute(1) + flute(2) + flute(3) + flute(4) + flute(5) + flute(6) + flute(7) + flute(8) + flute(9) + flute(10) + flute(11) + flute(12) + flute(13) + flute(14) + flute(15) + flute(16) + flute(17) + flute(18) + flute(19) + flute(20)
+  }
+  flutes = cut(flute_plan)
+  sketch back_plan on xz(-depth) { wall_face = rect(width - wall, height - wall, center: [mid, height / 2]) }
+  back_wall = extrude(back_plan, wall)
+
+  // Low guides keep the drawer straight
+  sketch guide_plan on xy(wall - 0.5 mm) {
+    left_step = rect(2.7 mm, depth - 12 mm, center: [wall + 0.85 mm, (depth + 10 mm) / 2])
+    right_fin = rect(2 mm, depth - 12 mm, center: [box_r + 1.4 mm, (depth + 10 mm) / 2])
+  }
+  guides = extrude(guide_plan, 4.5 mm)
+  // The springy barb of the drawer catches on this post, so the drawer should not fall out
+  sketch stop_plan on xy(wall - 0.5 mm) { post = rect(2.5 mm, 6 mm, center: [wall + 0.75 mm, 15 mm]) }
+  stop_post = extrude(stop_plan, cell_h + 1 mm)
+  // The pin arm of the latch goes in through this slot from behind
+  sketch arm_slot_plan on xz(-depth) { slot_face = rect(7.8 mm, 12.4 mm, center: [width - wall - 5.9 mm, wall + 16 mm]) }
+  arm_slot = cut(arm_slot_plan, depth: 2 * wall + 2 mm, both: true)
+
+  // Openings in the roof save filament, and their pointed ends need no supports
+  let slots = floor((width - 30 mm) / 20 mm)
+  let spread_x = (slots - 1) / 2 * 20 mm
+  sketch roof_plan on xy(height) {
+    diamond = polygon([[mid, 24 mm], [mid + 6 mm, 30 mm], [mid + 6 mm, depth - 26 mm], [mid, depth - 20 mm], [mid - 6 mm, depth - 26 mm], [mid - 6 mm, 30 mm]])
+    openings = repeat(diamond, at: row(from: [-spread_x, 0], to: [spread_x, 0], count: slots))
+  }
+  roof_slots = cut(roof_plan, depth: wall + 0.5 mm)
+
+  // M3 screws join the modules; their heads sink into the left wall from inside
+  let screw_z = height - 8 mm
+  sketch left_screws on yz(wall) { marks = repeat(circle(d: 3.4 mm, center: [0, screw_z]), at: [[28 mm, 0], [54 mm, 0]]) }
+  left_holes = cut(left_screws, depth: wall + 1 mm)
+  left_sink = chamfer(edges(near: [wall, 29.7 mm, screw_z]) + edges(near: [wall, 55.7 mm, screw_z]), 1.5 mm)
+  sketch right_screws on yz(width) { marks = repeat(circle(d: 3.4 mm, center: [0, screw_z]), at: [[28 mm, 0], [54 mm, 0]]) }
+  right_holes = cut(right_screws, depth: wall + 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(back_wall.back.near([mid, depth, 4 mm]), at: [0, 0])
+  frame slide = place(origin: [0, 0, wall + 1 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame arm_seat = place(origin: [width - wall - 2.4 mm, depth, wall + 16 mm], z: [-1, 0, 0], x: [0, -1, 0])
+}

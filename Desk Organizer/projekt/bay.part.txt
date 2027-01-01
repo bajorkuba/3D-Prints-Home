@@ -1,0 +1,123 @@
+partdown 3
+part "Wnęka na urządzenie" {
+  material "PETG"
+  color "#e9e3d6"
+  made by print(walls: 4, infill: 25, layer: 0.2 mm)
+  or made by print(process: "SLS"), material "PA12"
+  param width = 158 mm in 90..250 mm "Szerokość modułu"
+  param height = 100.5 mm in 60..130 mm "Wysokość modułu"
+  param depth = 130 mm in 100..240 mm "Głębokość modułu"
+  param device_w = 148.5 mm in 60..230 mm "Szerokość urządzenia"
+  param device_d = 96.2 mm in 50..200 mm "Głębokość urządzenia"
+  param device_h = 52 mm in 15..80 mm "Wysokość urządzenia"
+  param gap = 0.8 mm in 0.3..2 mm "Luz wokół urządzenia"
+  param wall = 2.4 mm in 1.6..4 mm "Grubość ścianki"
+  // why: the user wants no play front to back, so the face rests on these rims and two screws press from behind
+  param rim = 2.5 mm in 1..5 mm "Rant zachodzi na urządzenie"
+  param rim_t = 1.2 mm in 0.8..2 mm "Grubość rantu"
+  // rough: placed between the edge and the nearest plug as seen in a photo
+  param screw_in = 5.5 mm in 4..16 mm "Śruba dociskowa od boku urządzenia"
+  // why: the flutes take 2 mm, so the front is thicker than they are deep
+  let plate = 5 mm
+  let mid = width / 2
+  let g = device_w / 2 + gap
+  let d = device_d
+  let win_top = wall + device_h + gap
+  // why: a whole number of flutes fits each module, so one always falls on the seam and the wave runs on
+  let step = width / 24
+  let flute_w = formula(k, is: 2.4 mm + 3 mm * sin(180 deg * k / 24))
+  let flute = formula(k, is: circle(r: 0.519 * flute_w(k), center: [step * k, -0.139 * flute_w(k)]))
+  let slit_low = win_top + 3 mm
+  let slit_high = height - wall - 2.1 mm
+  let slit = formula(k, is: rect(flute_w(k) - 1 mm, slit_high - slit_low, center: [step * k, (slit_low + slit_high) / 2], corner: 0.8 mm))
+
+  // An open tube, so warm air and cables leave at the back
+  sketch tube_plan on xz(-depth) {
+    outer = rect(width, height, center: [mid, height / 2], corner: 3 mm)
+    inner = rect(width - 2 * wall, height - 2 * wall, center: [mid, height / 2], corner: 1.5 mm)
+    ring = outer - inner
+  }
+  tube = extrude(tube_plan, depth)
+
+  // The front hides all but the face of the device
+  sketch front_plan on xz(-plate) {
+    full = rect(width - wall, height - wall, center: [mid, height / 2])
+    window = rect(2 * g, device_h + gap, center: [mid, wall + (device_h + gap) / 2], corner: [0, 0, 3 mm, 3 mm])
+    face = full - window
+  }
+  front_plate = extrude(front_plan, plate)
+
+  // Flutes that swell and fade above the device; beside it the frame stays whole, since it carries the rims that lock the device
+  sketch flute_plan on xy(height) { flutes = flute(1) + flute(2) + flute(3) + flute(4) + flute(5) + flute(6) + flute(7) + flute(8) + flute(9) + flute(10) + flute(11) + flute(12) + flute(13) + flute(14) + flute(15) + flute(16) + flute(17) + flute(18) + flute(19) + flute(20) + flute(21) + flute(22) + flute(23) }
+  flutes = cut(flute_plan, depth: height - win_top)
+  // Half a fine flute on each side edge, so the seam to the next module lies in a groove
+  sketch seam_plan on xy { seams = circle(r: 0.519 * 1.8 mm, center: [0, -0.139 * 1.8 mm]) + circle(r: 0.519 * 1.8 mm, center: [width, -0.139 * 1.8 mm]) }
+  seam_flutes = cut(seam_plan)
+  // why: the heat leaves through slits in the flutes, in all at least as open as the pattern before this one
+  sketch slit_plan on xz { slits = slit(1) + slit(2) + slit(3) + slit(4) + slit(5) + slit(6) + slit(7) + slit(8) + slit(9) + slit(10) + slit(11) + slit(12) + slit(13) + slit(14) + slit(15) + slit(16) + slit(17) + slit(18) + slit(19) + slit(20) + slit(21) + slit(22) + slit(23) }
+  slits = cut(slit_plan, depth: plate)
+
+  // Guides keep the device straight, and as high as the device they also brace the rims
+  let guide = formula(s, is: polygon([[mid + s * (g + 2 mm), 1 mm], [mid + s * g, 1 mm], [mid + s * g, d], [mid + s * (g + 2 mm), d]]))
+  sketch guide_plan on xy(wall - 0.5 mm) {
+    both_guides = (guide(1) + guide(-1)) & rect(width - 1 mm, 2 * depth, center: [mid, 0])
+  }
+  guides = extrude(guide_plan, device_h + gap)
+
+  // Thin rims around the face of the device stop it when a plug is pulled out
+  sketch rim_plan on xz(-rim_t) {
+    rim_out = rect(2 * g + 2 mm, device_h + gap + 1 mm, center: [mid, wall - 1 mm + (device_h + gap + 1 mm) / 2])
+    rim_in = rect(device_w - 2 * rim, device_h + gap, center: [mid, wall + 2 mm + (device_h + gap) / 2])
+    rim_shape = rim_out - rim_in
+  }
+  rims = extrude(rim_plan, rim_t)
+  // why: a bevel where the rim meets the frame, since layers there are the first to pull apart
+  sketch heel_plan on xy(wall + 2 mm) {
+    right_heel = polygon([[mid + g + 0.5 mm, rim_t - 0.2 mm], [mid + g - 0.7 mm, rim_t - 0.2 mm], [mid + g - 0.7 mm, rim_t], [mid + g, rim_t + 0.7 mm], [mid + g + 0.5 mm, rim_t + 0.7 mm]])
+    left_heel = polygon([[mid - g - 0.5 mm, rim_t - 0.2 mm], [mid - g + 0.7 mm, rim_t - 0.2 mm], [mid - g + 0.7 mm, rim_t], [mid - g, rim_t + 0.7 mm], [mid - g - 0.5 mm, rim_t + 0.7 mm]])
+  }
+  heels = extrude(heel_plan, device_h + gap - 2 mm)
+
+  // why: the posts end low, so the device goes in over them and drops to the floor; their front slopes so it prints without supports
+  let side = mid - wall
+  let post_in = side - device_w / 2 + screw_in + 4.5 mm
+  let post_y = rim_t + d + 4 mm
+  let post_end = post_y + post_in + 8 mm
+  let screw_up = wall + device_h * 0.42
+  let post = formula(s, is: polygon([[mid + s * (side + 0.5 mm), post_y], [mid + s * side, post_y], [mid + s * (side - post_in), post_y + post_in], [mid + s * (side - post_in), post_end], [mid + s * (side + 0.5 mm), post_end]]))
+  sketch post_plan on xy(wall - 0.5 mm) { posts = post(1) + post(-1) }
+  posts = extrude(post_plan, screw_up - wall + 7.5 mm)
+  // An M3 screw cuts its own thread here and presses the device against the rims
+  let press_x = device_w / 2 - screw_in
+  sketch press_plan on xz(-post_y) { bores = circle(d: 2.7 mm, center: [mid + press_x, screw_up]) + circle(d: 2.7 mm, center: [mid - press_x, screw_up]) }
+  press_bores = cut(press_plan, depth: 40 mm)
+
+  // Openings in the roof save filament, and their pointed ends need no supports
+  let slots = floor((width - 30 mm) / 20 mm)
+  let spread_x = (slots - 1) / 2 * 20 mm
+  sketch roof_plan on xy(height) {
+    diamond = polygon([[mid, 12 mm], [mid + 6 mm, 18 mm], [mid + 6 mm, depth - 18 mm], [mid, depth - 12 mm], [mid - 6 mm, depth - 18 mm], [mid - 6 mm, 18 mm]])
+    openings = repeat(diamond, at: row(from: [-spread_x, 0], to: [spread_x, 0], count: slots))
+  }
+  roof_slots = cut(roof_plan, depth: wall + 0.5 mm)
+
+  // M3 screws join the modules; their heads sink into the left wall from inside
+  let screw_z = height - 8 mm
+  sketch left_screws on yz(wall) { marks = repeat(circle(d: 3.4 mm, center: [0, screw_z]), at: [[28 mm, 0], [54 mm, 0]]) }
+  left_holes = cut(left_screws, depth: wall + 1 mm)
+  left_sink = chamfer(edges(near: [wall, 29.7 mm, screw_z]) + edges(near: [wall, 55.7 mm, screw_z]), 1.5 mm)
+  sketch right_screws on yz(width) { marks = repeat(circle(d: 3.4 mm, center: [0, screw_z]), at: [[28 mm, 0], [54 mm, 0], [114 mm, 0]]) }
+  right_holes = cut(right_screws, depth: wall + 1 mm)
+  // why: a third screw goes straight into the solid post, so the module can't twist when a plug is pulled at its far end
+  sketch tie_plan on yz(width) { tie = circle(d: 2.7 mm, center: [118 mm, 12 mm]) }
+  sketch tie_plan_2 on yz(width) { tie = circle(d: 2.7 mm, center: [10 mm, 12 mm]) }
+  tie_bore = cut(tie_plan, depth: 13 mm)
+  tie_bore_2 = cut(tie_plan_2, depth: width - mid - g)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame device = place(origin: [mid, rim_t, wall], z: [0, 0, 1])
+  // The heads of the two pressing screws, as tightened on a device of this depth
+  let head_y = rim_t + d + 2 mm + 30 mm
+  frame press_right = place(origin: [mid + press_x, head_y, screw_up], z: [0, -1, 0], x: [1, 0, 0])
+  frame press_left = place(origin: [mid - press_x, head_y, screw_up], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(tube.end, at: [width / 2, 1 mm])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Rynna kablowa (Twoja)" {
+  material "ABS"
+  color "#3c3d40"
+  bought
+  designation ""
+  // rough: scaled from photos, not measured
+  param length = 350 mm in 60..1200 mm "Długość rynny"
+  param duct_w = 40 mm in 20..120 mm "Szerokość rynny"
+  param duct_h = 30 mm in 15..80 mm "Wysokość rynny"
+  sketch plan on yz {
+    walls = rect(duct_w - 2 mm, duct_h, center: [duct_w / 2 + 1 mm, duct_h / 2]) - rect(duct_w - 6 mm, duct_h - 4 mm, center: [duct_w / 2 + 1 mm, duct_h / 2])
+    lid = rect(duct_w, 9 mm, center: [duct_w / 2, duct_h - 4.5 mm]) - rect(duct_w - 6 mm, duct_h - 4 mm, center: [duct_w / 2 + 1 mm, duct_h / 2])
+    outline = walls + lid
+  }
+  body = extrude(plan, length)
+  // The holes along the front stay free
+  let holes = floor((length - 20 mm) / 22 mm)
+  sketch hole_plan on xz(-5 mm) { ring_row = repeat(circle(d: 11 mm, center: [10 mm, duct_h / 2 - 3 mm]), at: row(from: [0, 0], to: [(holes - 1) * 22 mm, 0], count: holes)) }
+  cable_holes = cut(hole_plan, depth: 10 mm, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

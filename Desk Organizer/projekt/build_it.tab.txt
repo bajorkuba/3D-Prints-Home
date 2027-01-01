@@ -1,0 +1,649 @@
+{
+ "title": "Build it",
+ "about": "Druk z PETG, skręcenie i montaż pod półką",
+ "show": "build",
+ "format": "4.163",
+ "inputs": [
+  "720 mm <= main.opening_w <= 780 mm",
+  "100 mm <= main.opening_h <= 108 mm",
+  "200 mm <= main.board_d <= 215 mm",
+  "195 mm <= main.duct_y <= 225 mm",
+  "30 mm <= main.duct_w <= 60 mm",
+  "24 mm <= main.duct_h <= 40 mm",
+  "415 mm <= main.foot_left <= 440 mm",
+  "0 mm <= main.foot_reach <= 60 mm",
+  "10 mm <= main.panel_d <= 18 mm",
+  "main.preview = 0",
+  "94 mm < dock_bay.device_d < 99 mm",
+  "74 mm < charger_bay.device_d < 78 mm"
+ ],
+ "buy": [
+  {
+   "name": "Filament {material}, kremowy",
+   "parts": [
+    "bay.part",
+    "cable_bay.part",
+    "cable_cover.part",
+    "panel_bay.part",
+    "shell_tall.part",
+    "shell_split.part",
+    "carrier.part",
+    "duct_cap.part",
+    "duct_cap_2.part"
+   ],
+   "note": "Około {parts.mass as mass} plus zapas na próby",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Filament {material}, szałwiowy",
+   "parts": [
+    "drawer.part"
+   ],
+   "note": "Około {parts.mass as mass}, na trzy szuflady",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Filament {material}, pomarańczowy",
+   "parts": [
+    "spring.part",
+    "cam.part",
+    "pin_arm.part",
+    "panel_key.part",
+    "press_pad.part"
+   ],
+   "note": "Około {parts.mass as mass} na zatrzaski, listwy panelu i nakładki śrub. Części nie widać z przodu, więc kolor dowolny.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Samoprzylepne podkładki antypoślizgowe",
+   "count": 5,
+   "note": "Najwyżej 1 mm grubości, bo nad organizerem zostają tylko 2 mm"
+  }
+ ],
+ "tools": [
+  "Kątowy klucz imbusowy 2 mm",
+  "Klucz płaski 5,5 mm",
+  "Suwmiarka",
+  "Miarka"
+ ],
+ "before": [
+  {
+   "title": "Zmierz sprzęty przed drukiem",
+   "note": "Te wymiary są ze zdjęć albo założone. Jeśli Twoje są inne, zmień je w projekcie.\nFront półki do rynny: {main.duct_y as length}\nObie rynny: {main.duct_w as length} szerokie, {main.duct_h as length} wysokie\nPanel dotykowy: {panel.glass as length} bok, {main.panel_d as length} gruby",
+   "do": {
+    "tool": "calipers",
+    "scrap": [
+     "86 mm",
+     "86 mm",
+     "14 mm"
+    ],
+    "on": "right"
+   }
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "cam.part",
+    "pin_arm.part",
+    "spring.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Wydrukuj najpierw jeden zatrzask",
+     "note": "Wszystkie pomarańczowe części drukuj dyszą 0,4 mm, są drobne i sprężyste.\nPołóż części tak, jak w pliku, bez podpór. Ramiona sprężyny mają być wygięte w łuk.\nUsuń nitki z toru krzywki.\nDrukuj po jednej sztuce. Resztę zrób po udanej próbie z szufladą.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "shell_split.part",
+    "drawer.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Wydrukuj obudowę i niską szufladę",
+     "note": "Duże części możesz drukować dyszą 0,6 mm. Ustaw ją też w programie do druku.\nWysokość warstwy jest w pliku: 0,2 mm dla szuflad, bo ich fronty widać, 0,3 mm dla obudów.\nObudowa stoi na tylnej ściance, szuflada na dnie, obie bez podpór.\nZałóż na nie próbny zatrzask i naciśnij front kilka razy.\nGdy działa, drukuj pozostałe części.",
+     "do": "printer_3d"
+    }
+   ]
+  }
+ ],
+ "flexible": [
+  "tall_drawer_pin",
+  "upper_drawer_pin",
+  "lower_drawer_pin",
+  "tall_drawer",
+  "upper_drawer",
+  "lower_drawer",
+  "tall_drawer_spring",
+  "upper_drawer_spring",
+  "lower_drawer_spring",
+  "carrier",
+  "cable_cover",
+  "panel_keys",
+  "dock"
+ ],
+ "steps": [
+  {
+   "title": "Zablokuj panel w ramce listwami",
+   "note": "Odłącz panel od zasilania.\nWłóż go od tyłu, szkłem do cienkiej krawędzi ramki.\nWsuń obie listwy przez szczeliny w rogach, wygięciem do panelu. Mają lekko dociskać jego obrzeże, nie płytkę.\nPo zawieszeniu w module nie mają gdzie wypaść.",
+   "moves": [
+    {
+     "add": "panel",
+     "on": "carrier",
+     "from": "+y"
+    },
+    {
+     "add": "panel_keys",
+     "on": "carrier",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Zawieś ramkę w module panelu",
+   "note": "Wsuń ramkę od frontu, zawiasem do góry.\nWkręć po jednej śrubie M3×8 z obu stron. Gwint wytną same w ramce.\nDokręć lekko, ramka ma się swobodnie uchylać.",
+   "moves": [
+    {
+     "add": "carrier",
+     "on": "panel_bay",
+     "from": "-y"
+    },
+    {
+     "add": "screws_8[8]",
+     "on": "panel_bay",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "screws_8[9]",
+     "on": "panel_bay",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Załóż śruby pod lewą nakładkę",
+   "note": "Zrób to teraz, bo później sąsiednie moduły zakryją łby.\nŚruby M3×10 włóż z zewnątrz, a nakrętki dokręć od środka.\nKońce śrub mają zostać wolne, na nich oprą się ramiona nakładki.",
+   "moves": [
+    {
+     "add": [
+      "screws_10[0]",
+      "screws_10[1]"
+     ],
+     "on": "panel_bay",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "screws_10[2]",
+      "screws_10[3]"
+     ],
+     "on": "panel_bay",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "nuts[8]",
+      "nuts[9]"
+     ],
+     "on": "panel_bay",
+     "from": "+y",
+     "slide": [
+      "12 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": [
+      "nuts[10]",
+      "nuts[11]"
+     ],
+     "on": "panel_bay",
+     "from": "+y",
+     "slide": [
+      "-12 mm",
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Wciśnij ramiona z trzpieniem",
+   "note": "Wsuń je od tyłu w szczeliny obudów, aż klikną.\nTrzpień ma być skierowany w lewo, patrząc od frontu.",
+   "moves": [
+    {
+     "add": "tall_drawer_pin",
+     "on": "tall",
+     "from": "+y",
+     "by": "snap"
+    },
+    {
+     "add": [
+      "upper_drawer_pin",
+      "lower_drawer_pin"
+     ],
+     "on": "split",
+     "from": "+y",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Załóż śruby pod prawą nakładkę",
+   "note": "Śruby M3×12 włóż od środka dolnej komory dwóch szuflad.\nZ tyłu dokręć po jednej nakrętce do ścianki.\nDrugą nakręć na koniec śruby tak, by między nakrętkami zostało 3,6 mm. W tę szczelinę wejdzie nakładka.",
+   "moves": [
+    {
+     "add": [
+      "screws_12[0]",
+      "screws_12[1]"
+     ],
+     "on": "split",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "nuts[12]",
+      "nuts[13]"
+     ],
+     "on": "split",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "nuts[14]",
+      "nuts[15]"
+     ],
+     "on": "screws_12[0]",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Skręć wnęki na dok i ładowarkę",
+   "note": "Ustaw moduły na płaskim stole i zrównaj fronty.\nU góry trzy śruby M3×8 od środka prawego modułu, nakrętki od środka lewego.\nNisko dwie śruby bez nakrętek, gwint wytną same: z przodu M3×8, z tyłu M3×12 prosto w słupek.\nTe niskie trzymają moduł, gdy ciągniesz za wtyczkę.",
+   "moves": [
+    {
+     "add": "dock_bay",
+     "on": "charger_bay",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "screws_8[0]",
+      "screws_8[1]",
+      "tie_top",
+      "tie_back"
+     ],
+     "on": "charger_bay",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key",
+     "slide": [
+      "12 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": [
+      "nuts[0]",
+      "nuts[1]",
+      "tie_nut"
+     ],
+     "on": "dock_bay",
+     "from": "+y",
+     "slide": [
+      "-12 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "tie_front",
+     "on": "charger_bay",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key",
+     "slide": [
+      "12 mm",
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Dołącz moduł panelu",
+   "note": "Zrównaj fronty i górne krawędzie, potem dokręć dwie śruby M3×8 u góry.\nNisko, od środka modułu panelu, wkręć jedną M3×6 bez nakrętki.",
+   "moves": [
+    {
+     "add": "panel_bay",
+     "on": "charger_bay",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "screws_8[2]",
+      "screws_8[3]",
+      "tie_panel"
+     ],
+     "on": "panel_bay",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key",
+     "slide": [
+      "12 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": [
+      "nuts[2]",
+      "nuts[3]"
+     ],
+     "on": "charger_bay",
+     "from": "+y",
+     "slide": [
+      "-12 mm",
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Dołącz obie obudowy szuflad",
+   "note": "Najpierw obudowa szuflady wysokiej, potem obudowa dwóch niskich.\nPo dwie śruby M3×8 na połączenie, tym razem od frontu.",
+   "moves": [
+    {
+     "add": "tall",
+     "on": "panel_bay",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "screws_8[4]",
+      "screws_8[5]"
+     ],
+     "on": "tall",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key",
+     "slide": [
+      "12 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": [
+      "nuts[4]",
+      "nuts[5]"
+     ],
+     "on": "panel_bay",
+     "from": "+y",
+     "slide": [
+      "-12 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "split",
+     "on": "tall",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "screws_8[6]",
+      "screws_8[7]"
+     ],
+     "on": "split",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key",
+     "slide": [
+      "12 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": [
+      "nuts[6]",
+      "nuts[7]"
+     ],
+     "on": "tall",
+     "from": "-y",
+     "slide": [
+      "-12 mm",
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Załóż krzywki i sprężyny na szuflady",
+   "note": "Nasuń je z góry na prowadnice, do oporu.\nKrzywka idzie na prawy bok, torem na zewnątrz. Sprężyna na tył, ramionami do tyłu.\nWyższa sprężyna pasuje do wysokiej szuflady.",
+   "moves": [
+    {
+     "add": "tall_drawer_cam",
+     "on": "tall_drawer",
+     "from": "+z"
+    },
+    {
+     "add": "tall_drawer_spring",
+     "on": "tall_drawer",
+     "from": "+z"
+    },
+    {
+     "add": "upper_drawer_cam",
+     "on": "upper_drawer",
+     "from": "+z"
+    },
+    {
+     "add": "upper_drawer_spring",
+     "on": "upper_drawer",
+     "from": "+z"
+    },
+    {
+     "add": "lower_drawer_cam",
+     "on": "lower_drawer",
+     "from": "+z"
+    },
+    {
+     "add": "lower_drawer_spring",
+     "on": "lower_drawer",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Wsuń szuflady i sprawdź zatrzaski",
+   "note": "Wsuń każdą prosto, aż ząb z lewej przeskoczy za słupek.\nDociśnij gładkie pole z prawej: szuflada ma się zatrzasnąć, a po drugim naciśnięciu wysunąć.\nSprawdź to teraz, bo po montażu nie sięgniesz do tyłu.",
+   "moves": [
+    {
+     "add": "tall_drawer",
+     "on": "tall",
+     "from": "-y"
+    },
+    {
+     "add": "upper_drawer",
+     "on": "split",
+     "from": "-y"
+    },
+    {
+     "add": "lower_drawer",
+     "on": "split",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Wkręć śruby dociskowe",
+   "note": "Śruby M3×30 wkręć od tyłu w słupki za dokiem i ładowarką. Gwint wytną same. Jeśli idą ciężko, przewierć otwory wiertłem 2,7 mm.\nZostaw je cofnięte, a na końce nabij po jednej nakładce, żeby nie rysowały urządzeń.",
+   "moves": [
+    {
+     "add": [
+      "screws_30[0]",
+      "screws_30[1]"
+     ],
+     "on": "dock_bay",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "screws_30[2]",
+      "screws_30[3]"
+     ],
+     "on": "charger_bay",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "pads[0]",
+      "pads[1]"
+     ],
+     "on": "screws_30[0]",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pads[2]",
+      "pads[3]"
+     ],
+     "on": "screws_30[2]",
+     "from": "-y",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Włóż dok i ładowarkę, dociśnij",
+   "note": "Kable mają być odłączone.\nWsuń urządzenia od tyłu nad słupkami, opuść na dno i dosuń do cienkich rantów z przodu.\nDokręcaj śruby na zmianę, aż urządzenie przestanie się ruszać. Potem najwyżej ćwierć obrotu, mocniej może wygiąć ranty.\nNie zasłaniaj szczelin ani tyłu, tamtędy uchodzi ciepło.",
+   "moves": [
+    {
+     "add": "dock",
+     "on": "dock_bay",
+     "from": "+y",
+     "slide": [
+      0,
+      0,
+      "40 mm"
+     ]
+    },
+    {
+     "add": "charger",
+     "on": "charger_bay",
+     "from": "+y",
+     "slide": [
+      0,
+      0,
+      "40 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Wsuń organizer pod półkę",
+   "note": "Półka zostaje na miejscu. Odsuń kable, które leżą przed rynnami.\nNaklej podkładki pod przednią krawędź modułów.\nWsuwaj od frontu, lekko unosząc przód, aż fronty zrównają się z krawędzią półki.",
+   "moves": [
+    {
+     "add": "foot",
+     "on": "duct",
+     "from": "+z"
+    },
+    {
+     "add": "duct_2",
+     "on": "foot",
+     "from": "+x"
+    },
+    {
+     "add": "shelf",
+     "on": "duct",
+     "from": "+z"
+    },
+    {
+     "add": "split",
+     "on": "shelf",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Załóż nakładki od tyłu",
+   "note": "Nie przytnij kabli, zwłaszcza zasilania ładowarki.\nTrzymaj nakładkę ok. 2 cm nad rynną, wsuń ją pod półkę i opuść.\nLewa: wycięcia ramion mają objąć śruby. Wybierz te, przy których nakładka obejmuje rynnę.\nPrawa: płytka wchodzi między nakrętki.\nŻeby wyjąć organizer, najpierw unieś obie nakładki.",
+   "moves": [
+    {
+     "add": "cap",
+     "on": "duct",
+     "from": "+y",
+     "slide": [
+      0,
+      0,
+      "20 mm"
+     ]
+    },
+    {
+     "add": "cap_2",
+     "on": "duct_2",
+     "from": "+y",
+     "slide": [
+      0,
+      0,
+      "20 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Podłącz kable z tyłu",
+   "note": "Ładowarkę włącz do gniazdka na końcu.\nSięgnij zza półki i wepnij wtyczki w dok i ładowarkę. Urządzenia są zablokowane, więc nie uciekną do przodu.\nKabel panelu poprowadź z zapasem na uchylanie."
+  },
+  {
+   "title": "Zatrzaśnij pokrywę nad ładowarką",
+   "note": "Wsuń ją prosto, aż oba boki klikną.\nŻeby ją zdjąć, pociągnij palcem za wycięcie na dole. Nie trzeba wyjmować ładowarki.\nPrzez otwór przełożysz kable z wtyczkami. Dwa cienkie mogą zostać w wycięciu przy założonej pokrywie.",
+   "moves": [
+    {
+     "add": "cable_cover",
+     "on": "charger_bay",
+     "from": "-y",
+     "by": "snap"
+    }
+   ]
+  }
+ ]
+}

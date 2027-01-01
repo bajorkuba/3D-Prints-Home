@@ -1,0 +1,13 @@
+partdown 3
+part "Śruba M3 stożkowa" {
+  material "304 stainless"
+  color "#b9bdc2"
+  bought
+  designation "ISO 10642 M3 x {length:mm}"
+  param length = 8 mm in 6..30 mm "Długość"
+  sketch half on xz { shape = polygon([[0, 0], [2.95 mm, 0], [1.5 mm, 1.45 mm], [1.5 mm, length], [0, length]]) }
+  body = revolve(half, axis: y)
+  socket = hole(body.bottom, at: [0, 0], d: 2.2 mm, depth: 1.1 mm)
+  frame tip = place(origin: [0, 0, length], z: [0, 0, 1])
+  frame head = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

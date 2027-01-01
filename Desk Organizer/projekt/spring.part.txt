@@ -1,0 +1,26 @@
+partdown 3
+part "Sprężyna wypychająca" {
+  material "PETG"
+  color "#d9793f"
+  made by print(walls: 4, infill: 100)
+  warning "Drukuj tylko przy Podgląd = 0 w projekcie. Przy 1 sprężyna wychodzi płaska."
+  or made by print(process: "SLS"), material "PA12"
+  param rise = 26.5 mm in 3..32 mm "Wygięcie ramion (26,5 = kształt do druku)"
+  param arm = 71 mm in 40..110 mm "Długość ramienia"
+  param thick = 1.5 mm in 1..2.4 mm "Grubość ramienia"
+  // why: half of the push is lost as PETG relaxes, so the spring starts about twice as strong as needed
+  param height = 42 mm in 10..90 mm "Wysokość sprężyny"
+  let span = arm - 8 mm
+  let bend = formula(u, is: rise * u * u * (3 - u) / 2)
+  let bow = formula(s, is: stroke([s * 8 mm, 2.6 mm], spline([[s * (8 mm + 0.25 * span), 2.6 mm + bend(0.25)], [s * (8 mm + 0.5 * span), 2.6 mm + bend(0.5)], [s * (8 mm + 0.75 * span), 2.6 mm + bend(0.75)], [s * arm, 2.6 mm + rise]]), width: thick))
+  // why: printed curved; with the drawer shut the arms are pressed almost flat
+  sketch plan on xy {
+    hub = polygon([[-12 mm, 0.1 mm], [12 mm, 0.1 mm], [10 mm, 4.2 mm], [-10 mm, 4.2 mm]], corner: 0.6 mm)
+    keyway = polygon([[-4.15 mm, -1 mm], [-4.15 mm, 0], [-5.15 mm, 2 mm], [5.15 mm, 2 mm], [4.15 mm, 0], [4.15 mm, -1 mm]])
+    tips = circle(d: 5 mm, center: [arm, 2.6 mm + rise]) + circle(d: 5 mm, center: [-arm, 2.6 mm + rise])
+    outline = hub + bow(1) + bow(-1) + tips - keyway
+  }
+  spring = extrude(plan, height)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(spring.bottom, at: [0, 0])
+}

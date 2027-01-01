@@ -1,0 +1,225 @@
+partdown 3
+assembly "Organizer pod monitor" {
+  // why: the user measured the gap as 742.5 x 102.5 x 205 mm; every module follows it
+  param opening_w = 742.5 mm in 660..1000 mm "Szerokość między nogami półki"
+  param opening_h = 102.5 mm in 96..130 mm "Wysokość pod półką"
+  param board_d = 205 mm in 180..300 mm "Głębokość półki"
+  // rough: the ducts are scaled from photos by the 100 mm foot, give or take 10 mm; the depth of the panel is a guess
+  param duct_y = 205 mm in 170..400 mm "Od frontu do rynny"
+  param duct_w = 40 mm in 20..120 mm "Szerokość rynny"
+  param duct_h = 30 mm in 24..70 mm "Wysokość rynny"
+  // why: measured, the foot starts 427 mm from the left leg and is 100 mm wide; it takes the full height
+  param foot_left = 427 mm in 0..900 mm "Od lewej nogi do stopy monitora"
+  // why: the user gave 55 mm with a margin; the tall drawer module ends right in front of it
+  param foot_reach = 55 mm in 0..90 mm "Stopa wchodzi pod półkę na"
+  param behind = 25 mm in 20..80 mm "Miejsce na kable za niskimi szufladami"
+  param foot_w = 100 mm in 60..300 mm "Szerokość stopy"
+  param panel_d = 14 mm in 6..18 mm "Głębokość panelu"
+  // why: the springs must have their printed shape by default, or the print files come out with flat ones
+  param preview: count = 0 in 0..1 "Podgląd: 0 = do druku, 1 = zamknięte"
+  let h = opening_h - 2 mm
+  let wall = 2.4 mm
+  let dock_w = 158 mm
+  let charger_w = 122 mm
+  let panel_w = 114 mm
+  // why: the heads of the latch arms need 3 mm behind the drawer modules
+  let drawer_depth = min(board_d - 8 mm, duct_y - behind - 3 mm)
+  // why: the foot of the monitor arm stands behind the tall drawer, so that module gives way to it
+  let tall_depth = min(drawer_depth, board_d - foot_reach - 3 mm)
+  let drawer_w = (opening_w - 4 mm - dock_w - charger_w - panel_w) / 2
+  let x0 = -opening_w / 2 + 2 mm
+  let x1 = x0 + dock_w
+  let x2 = x1 + charger_w
+  let x3 = x2 + panel_w
+  let x4 = x3 + drawer_w
+  let low_h = (h - 3 * wall) / 2 - 2 mm
+  let spring_arm = (drawer_w - 19.9 mm) / 2 - 5 mm
+  let ready = (1 - preview) * 22 mm
+  let shape = 4.3 mm + (1 - preview) * 22.2 mm
+
+  // What is already on the desk
+  use shelf = part("shelf.part", opening_w: opening_w, opening_h: opening_h, board_d: board_d)
+  joint shelf_place = fixed(world, shelf.seat, same_way: true)
+  use duct = part("duct.part", duct_w: duct_w, duct_h: duct_h, length: 368 mm)
+  frame duct_spot = place(origin: [-330 mm, duct_y, 0], z: [0, 0, 1])
+  joint duct_place = fixed(duct_spot, duct.seat, same_way: true)
+  use duct_2 = part("duct.part", duct_w: duct_w, duct_h: duct_h, length: 200 mm)
+  frame duct_spot_2 = place(origin: [-opening_w / 2 + foot_left + foot_w + 5 mm, duct_y, 0], z: [0, 0, 1])
+  joint duct_place_2 = fixed(duct_spot_2, duct_2.seat, same_way: true)
+  use foot = part("foot.part", foot_w: foot_w)
+  frame foot_spot = place(origin: [-opening_w / 2 + foot_left + foot_w / 2, board_d - foot_reach, 0], z: [0, 0, 1])
+  joint foot_place = fixed(foot_spot, foot.seat, same_way: true)
+
+  use dock_bay = part("bay.part", width: dock_w, height: h)
+  use charger_bay = part("cable_bay.part", width: charger_w, height: h)
+  // why: the user takes this cover off to pass cables over the charger while prototyping
+  use cable_cover = part("cable_cover.part", width: charger_w - 2 * wall, height: h - wall - 38.2 mm)
+  use panel_bay = part("panel_bay.part", width: panel_w, height: h, duct_h: duct_h)
+  use tall = part("shell_tall.part", width: drawer_w, height: h, depth: tall_depth)
+  use split = part("shell_split.part", width: drawer_w, height: h, depth: drawer_depth, duct_h: duct_h)
+  frame dock_bay_spot = place(origin: [x0, 0, 0], z: [0, 0, 1])
+  joint dock_bay_place = fixed(dock_bay_spot, dock_bay.seat, same_way: true)
+  frame charger_bay_spot = place(origin: [x1, 0, 0], z: [0, 0, 1])
+  joint charger_bay_place = fixed(charger_bay_spot, charger_bay.seat, same_way: true)
+  frame panel_bay_spot = place(origin: [x2, 0, 0], z: [0, 0, 1])
+  joint panel_bay_place = fixed(panel_bay_spot, panel_bay.seat, same_way: true)
+  frame tall_spot = place(origin: [x3, 0, 0], z: [0, 0, 1])
+  joint tall_place = fixed(tall_spot, tall.seat, same_way: true)
+  frame split_spot = place(origin: [x4, 0, 0], z: [0, 0, 1])
+  joint split_place = fixed(split_spot, split.seat, same_way: true)
+
+  joint cover_on = fixed(charger_bay.cover_seat, cable_cover.seat, same_way: true)
+  use dock = part("dock.part")
+  use charger = part("charger.part")
+  joint dock_in = fixed(dock_bay.device, dock.seat, same_way: true)
+  joint charger_in = fixed(charger_bay.device, charger.seat, same_way: true)
+  // Two screws behind each device press it against the rims in front, so that it has no play
+  use screws_30 = part("screw.part", copies: 4, length: 30 mm)
+  use pads = part("press_pad.part", copies: 4)
+  joint press_0 = fixed(dock_bay.press_left, screws_30[0].head, same_way: true)
+  joint pad_0 = fixed(screws_30[0].tip, pads[0].seat, same_way: true)
+  joint press_1 = fixed(dock_bay.press_right, screws_30[1].head, same_way: true)
+  joint pad_1 = fixed(screws_30[1].tip, pads[1].seat, same_way: true)
+  joint press_2 = fixed(charger_bay.press_left, screws_30[2].head, same_way: true)
+  joint pad_2 = fixed(screws_30[2].tip, pads[2].seat, same_way: true)
+  joint press_3 = fixed(charger_bay.press_right, screws_30[3].head, same_way: true)
+  joint pad_3 = fixed(screws_30[3].tip, pads[3].seat, same_way: true)
+  // why: these tie the floors and the far corners together, so the dock module doesn't sway when a plug is pulled at its far end
+  use tie_back = part("screw.part", length: 12 mm)
+  frame tie_back_spot = place(origin: [x1 + wall, 118 mm, 12 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint tie_back_on = fixed(tie_back_spot, tie_back.head, same_way: true)
+  use tie_front = part("screw.part", length: 8 mm)
+  joint tie_front_on = fixed(charger_bay.low_head, tie_front.head, same_way: true)
+  use tie_panel = part("screw.part", length: 6 mm)
+  joint tie_panel_on = fixed(panel_bay.low_head, tie_panel.head, same_way: true)
+  use tie_top = part("screw.part", length: 8 mm)
+  frame tie_top_spot = place(origin: [x1 + wall, 114 mm, h - 8 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint tie_top_on = fixed(tie_top_spot, tie_top.head, same_way: true)
+  use tie_nut = part("nut.part")
+  frame tie_nut_spot = place(origin: [x1 - wall, 114 mm, h - 8 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint tie_nut_on = fixed(tie_nut_spot, tie_nut.seat, same_way: true)
+  fit tie_threads = threaded(tie_back, dock_bay)
+  fit tie_threads_2 = threaded(tie_front, dock_bay)
+  fit tie_threads_3 = threaded(tie_panel, charger_bay)
+  fit press_threads = threaded(screws_30, dock_bay)
+  fit press_threads_2 = threaded(screws_30, charger_bay)
+  fit pad_grip = threaded(screws_30, pads)
+  use carrier = part("carrier.part", width: panel_w - 2 * wall - 2 mm, height: h - 2 * wall - 2.5 mm, body_d: panel_d)
+  use panel = part("panel.part", body_d: panel_d)
+  joint tilt = revolute(panel_bay.hinge, carrier.axle, limit: 0..24 deg, same_way: true)
+  joint panel_in = fixed(carrier.panel_seat, panel.seat, same_way: true)
+  // why: a screwless hold, since nobody has the clips of the panel measured; the strips can only leave once the plate is out of the module
+  use panel_keys = part("panel_key.part", copies: 2, length: h - 2 * wall - 3.7 mm)
+  joint key_r = fixed(carrier.key_seats_r, panel_keys[0].seat, same_way: true)
+  joint key_l = fixed(carrier.key_seats_l, panel_keys[1].seat, same_way: true)
+  use cap = part("duct_cap.part", duct_y: duct_y, duct_w: duct_w, width: panel_w - 2 * wall - 0.6 mm)
+  joint cap_on = fixed(panel_bay.cap_seat, cap.seat, same_way: true)
+  use cap_2 = part("duct_cap_2.part", duct_gap: duct_y - drawer_depth, duct_w: duct_w)
+  joint cap_2_on = fixed(split.cap_seat, cap_2.seat, same_way: true)
+
+  use tall_drawer = part("drawer.part", cell_w: drawer_w, height: h - 2 * wall - 2 mm, length: tall_depth - 12 mm)
+  use tall_drawer_spring = part("spring.part", rise: shape, arm: spring_arm, height: 80 mm)
+  use tall_drawer_cam = part("cam.part")
+  use tall_drawer_pin = part("pin_arm.part")
+  joint tall_drawer_slide = prismatic(tall.slide, tall_drawer.runner, limit: 0 mm..tall_depth - 58 mm, at: ready, same_way: true)
+  joint tall_drawer_spring_on = fixed(tall_drawer.spring_seat, tall_drawer_spring.seat, same_way: true)
+  joint tall_drawer_cam_on = fixed(tall_drawer.cam_seat, tall_drawer_cam.seat, same_way: true)
+  joint tall_drawer_pin_in = fixed(tall.arm_seat, tall_drawer_pin.seat, same_way: true)
+
+  use upper_drawer = part("drawer.part", cell_w: drawer_w, height: low_h, length: drawer_depth - 12 mm)
+  use upper_drawer_spring = part("spring.part", rise: shape, arm: spring_arm, height: 42 mm)
+  use upper_drawer_cam = part("cam.part")
+  use upper_drawer_pin = part("pin_arm.part")
+  joint upper_drawer_slide = prismatic(split.slide_2, upper_drawer.runner, limit: 0 mm..drawer_depth - 58 mm, at: ready, same_way: true)
+  joint upper_drawer_spring_on = fixed(upper_drawer.spring_seat, upper_drawer_spring.seat, same_way: true)
+  joint upper_drawer_cam_on = fixed(upper_drawer.cam_seat, upper_drawer_cam.seat, same_way: true)
+  joint upper_drawer_pin_in = fixed(split.arm_seat_2, upper_drawer_pin.seat, same_way: true)
+
+  use lower_drawer = part("drawer.part", cell_w: drawer_w, height: low_h, length: drawer_depth - 12 mm)
+  use lower_drawer_spring = part("spring.part", rise: shape, arm: spring_arm, height: 42 mm)
+  use lower_drawer_cam = part("cam.part")
+  use lower_drawer_pin = part("pin_arm.part")
+  joint lower_drawer_slide = prismatic(split.slide, lower_drawer.runner, limit: 0 mm..drawer_depth - 58 mm, at: ready, same_way: true)
+  joint lower_drawer_spring_on = fixed(lower_drawer.spring_seat, lower_drawer_spring.seat, same_way: true)
+  joint lower_drawer_cam_on = fixed(lower_drawer.cam_seat, lower_drawer_cam.seat, same_way: true)
+  joint lower_drawer_pin_in = fixed(split.arm_seat, lower_drawer_pin.seat, same_way: true)
+
+  // Screws between the modules, the studs that the duct caps drop over, and in the hinge
+  use screws_8 = part("screw.part", copies: 10, length: 8 mm)
+  frame s0 = place(origin: [x1 + wall, 28 mm, h - 8 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint screw_0 = fixed(s0, screws_8[0].head, same_way: true)
+  frame s1 = place(origin: [x1 + wall, 54 mm, h - 8 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint screw_1 = fixed(s1, screws_8[1].head, same_way: true)
+  frame s2 = place(origin: [x2 + wall, 28 mm, h - 8 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint screw_2 = fixed(s2, screws_8[2].head, same_way: true)
+  frame s3 = place(origin: [x2 + wall, 54 mm, h - 8 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint screw_3 = fixed(s3, screws_8[3].head, same_way: true)
+  frame s4 = place(origin: [x3 + wall, 28 mm, h - 8 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint screw_4 = fixed(s4, screws_8[4].head, same_way: true)
+  frame s5 = place(origin: [x3 + wall, 54 mm, h - 8 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint screw_5 = fixed(s5, screws_8[5].head, same_way: true)
+  frame s6 = place(origin: [x4 + wall, 28 mm, h - 8 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint screw_6 = fixed(s6, screws_8[6].head, same_way: true)
+  frame s7 = place(origin: [x4 + wall, 54 mm, h - 8 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint screw_7 = fixed(s7, screws_8[7].head, same_way: true)
+  frame s12 = place(origin: [x2, 6 mm, h - wall - 6.5 mm], z: [1, 0, 0], x: [0, 1, 0])
+  joint screw_12 = fixed(s12, screws_8[8].head, same_way: true)
+  frame s13 = place(origin: [x3, 6 mm, h - wall - 6.5 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint screw_13 = fixed(s13, screws_8[9].head, same_way: true)
+  use screws_10 = part("screw.part", copies: 4, length: 10 mm)
+  frame s8 = place(origin: [x2, 90 mm, duct_h - 6 mm], z: [1, 0, 0], x: [0, 1, 0])
+  joint screw_8 = fixed(s8, screws_10[0].head, same_way: true)
+  frame s9 = place(origin: [x2, 114 mm, duct_h - 6 mm], z: [1, 0, 0], x: [0, 1, 0])
+  joint screw_9 = fixed(s9, screws_10[1].head, same_way: true)
+  frame s10 = place(origin: [x3, 90 mm, duct_h - 6 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint screw_10 = fixed(s10, screws_10[2].head, same_way: true)
+  frame s11 = place(origin: [x3, 114 mm, duct_h - 6 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint screw_11 = fixed(s11, screws_10[3].head, same_way: true)
+  use screws_12 = part("screw.part", copies: 2, length: 12 mm)
+  frame s14 = place(origin: [x4 + drawer_w / 2 + 18 mm - 30 mm, drawer_depth - wall, duct_h + 13 mm], z: [0, 1, 0], x: [1, 0, 0])
+  joint screw_14 = fixed(s14, screws_12[0].head, same_way: true)
+  frame s15 = place(origin: [x4 + drawer_w / 2 + 18 mm + 30 mm, drawer_depth - wall, duct_h + 13 mm], z: [0, 1, 0], x: [1, 0, 0])
+  joint screw_15 = fixed(s15, screws_12[1].head, same_way: true)
+  use nuts = part("nut.part", copies: 16)
+  frame n0 = place(origin: [x1 - wall, 28 mm, h - 8 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint nut_0 = fixed(n0, nuts[0].seat, same_way: true)
+  frame n1 = place(origin: [x1 - wall, 54 mm, h - 8 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint nut_1 = fixed(n1, nuts[1].seat, same_way: true)
+  frame n2 = place(origin: [x2 - wall, 28 mm, h - 8 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint nut_2 = fixed(n2, nuts[2].seat, same_way: true)
+  frame n3 = place(origin: [x2 - wall, 54 mm, h - 8 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint nut_3 = fixed(n3, nuts[3].seat, same_way: true)
+  frame n4 = place(origin: [x3 - wall, 28 mm, h - 8 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint nut_4 = fixed(n4, nuts[4].seat, same_way: true)
+  frame n5 = place(origin: [x3 - wall, 54 mm, h - 8 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint nut_5 = fixed(n5, nuts[5].seat, same_way: true)
+  frame n6 = place(origin: [x4 - wall, 28 mm, h - 8 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint nut_6 = fixed(n6, nuts[6].seat, same_way: true)
+  frame n7 = place(origin: [x4 - wall, 54 mm, h - 8 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint nut_7 = fixed(n7, nuts[7].seat, same_way: true)
+  frame n8 = place(origin: [x2 + wall, 90 mm, duct_h - 6 mm], z: [1, 0, 0], x: [0, 1, 0])
+  joint nut_8 = fixed(n8, nuts[8].seat, same_way: true)
+  frame n9 = place(origin: [x2 + wall, 114 mm, duct_h - 6 mm], z: [1, 0, 0], x: [0, 1, 0])
+  joint nut_9 = fixed(n9, nuts[9].seat, same_way: true)
+  frame n10 = place(origin: [x3 - wall, 90 mm, duct_h - 6 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint nut_10 = fixed(n10, nuts[10].seat, same_way: true)
+  frame n11 = place(origin: [x3 - wall, 114 mm, duct_h - 6 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint nut_11 = fixed(n11, nuts[11].seat, same_way: true)
+  frame n14 = place(origin: [x4 + drawer_w / 2 + 18 mm - 30 mm, drawer_depth + 0 mm, duct_h + 13 mm], z: [0, 1, 0], x: [1, 0, 0])
+  joint nut_14 = fixed(n14, nuts[12].seat, same_way: true)
+  frame n15 = place(origin: [x4 + drawer_w / 2 + 18 mm + 30 mm, drawer_depth + 0 mm, duct_h + 13 mm], z: [0, 1, 0], x: [1, 0, 0])
+  joint nut_15 = fixed(n15, nuts[13].seat, same_way: true)
+  frame n16 = place(origin: [x4 + drawer_w / 2 + 18 mm - 30 mm, drawer_depth + 6 mm, duct_h + 13 mm], z: [0, 1, 0], x: [1, 0, 0])
+  joint nut_16 = fixed(n16, nuts[14].seat, same_way: true)
+  frame n17 = place(origin: [x4 + drawer_w / 2 + 18 mm + 30 mm, drawer_depth + 6 mm, duct_h + 13 mm], z: [0, 1, 0], x: [1, 0, 0])
+  joint nut_17 = fixed(n17, nuts[15].seat, same_way: true)
+  fit pin_a = pinched(tall_drawer_pin, tall_drawer_cam, by: 0.45 mm)
+  fit pin_b = pinched(upper_drawer_pin, upper_drawer_cam, by: 0.45 mm)
+  fit pin_c = pinched(lower_drawer_pin, lower_drawer_cam, by: 0.45 mm)
+  fit key_grip = pinched(panel_keys, panel, by: 0.3 mm)
+  fit hinge_threads = threaded(screws_8, carrier)
+
+  pose zamkniete = [tall_drawer_slide: 0 mm, upper_drawer_slide: 0 mm, lower_drawer_slide: 0 mm, tilt: 0 deg]
+  pose po_nacisnieciu = [tall_drawer_slide: 22 mm, upper_drawer_slide: 22 mm, lower_drawer_slide: 22 mm]
+  pose otwarte = [tall_drawer_slide: tall_depth - 58 mm, upper_drawer_slide: 80 mm, lower_drawer_slide: drawer_depth - 58 mm, tilt: 24 deg]
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Półka dębowa (Twoja)" {
+  material "Oak" (density: 700 kg/m3)
+  color "#c89a62"
+  bought
+  designation ""
+  param opening_w = 742.5 mm in 400..1400 mm "Szerokość między nogami"
+  param opening_h = 102.5 mm in 50..150 mm "Wysokość pod półką"
+  param board_d = 205 mm in 120..350 mm "Głębokość półki"
+  // rough: legs and overhang are estimated from the photo
+  sketch board_plan on xy(opening_h) { board = rect(opening_w + 260 mm, board_d, center: [0, board_d / 2], corner: 3 mm) }
+  board = extrude(board_plan, 26 mm)
+  sketch leg_plan on xy { legs = rect(28 mm, board_d - 30 mm, center: [opening_w / 2 + 14 mm, board_d / 2]) + rect(28 mm, board_d - 30 mm, center: [-opening_w / 2 - 14 mm, board_d / 2]) }
+  legs = extrude(leg_plan, opening_h + 1 mm)
+  soft_edges = fillet(edges(board.top, board.sides), 2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

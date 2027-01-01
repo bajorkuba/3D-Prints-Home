@@ -1,0 +1,1657 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.163",
+ "physics": 8,
+ "result": "simulated",
+ "about": "Naciśnij gładkie pole z prawej strony frontu: szuflada wyskoczy ok. 2 cm. Zatrzask działa tu w uproszczeniu.",
+ "place": {
+  "like": "desk",
+  "wall": "320 mm",
+  "edge": "-400 mm"
+ },
+ "floor": {
+  "z": 0
+ },
+ "joints": {
+  "tilt": {
+   "friction": "0.06 N·m"
+  },
+  "tall_drawer_slide": {
+   "friction": "0.8 N",
+   "start": 0
+  },
+  "upper_drawer_slide": {
+   "friction": "0.8 N",
+   "start": 0
+  },
+  "lower_drawer_slide": {
+   "friction": "0.8 N",
+   "start": 0
+  }
+ },
+ "design": {
+  "fixed": true,
+  "flexible": [
+   "tall_drawer_spring",
+   "tall_drawer_pin",
+   "tall_drawer_cam",
+   "upper_drawer_spring",
+   "upper_drawer_pin",
+   "upper_drawer_cam",
+   "lower_drawer_spring",
+   "lower_drawer_pin",
+   "lower_drawer_cam",
+   "carrier",
+   "panel_keys"
+  ],
+  "standIns": {
+   "tall_drawer": [
+    {
+     "box": [
+      "tall_drawer.right-tall_drawer.left",
+      "tall_drawer.length",
+      "2 mm"
+     ],
+     "at": [
+      "(tall_drawer.left+tall_drawer.right)/2",
+      "tall_drawer.length/2",
+      "1 mm"
+     ]
+    },
+    {
+     "box": [
+      "tall_drawer.face_r-tall_drawer.face_l",
+      "5 mm",
+      "tall_drawer.height"
+     ],
+     "at": [
+      "(tall_drawer.face_l+tall_drawer.face_r)/2",
+      "2.5 mm",
+      "tall_drawer.height/2"
+     ]
+    },
+    {
+     "box": [
+      "2 mm",
+      "tall_drawer.length",
+      "tall_drawer.height"
+     ],
+     "at": [
+      "tall_drawer.left+1 mm",
+      "tall_drawer.length/2",
+      "tall_drawer.height/2"
+     ]
+    },
+    {
+     "box": [
+      "2 mm",
+      "tall_drawer.length",
+      "tall_drawer.height"
+     ],
+     "at": [
+      "tall_drawer.right-1 mm",
+      "tall_drawer.length/2",
+      "tall_drawer.height/2"
+     ]
+    },
+    {
+     "box": [
+      "tall_drawer.right-tall_drawer.left",
+      "2 mm",
+      "tall_drawer.height"
+     ],
+     "at": [
+      "(tall_drawer.left+tall_drawer.right)/2",
+      "tall_drawer.length-1 mm",
+      "tall_drawer.height/2"
+     ]
+    }
+   ],
+   "upper_drawer": [
+    {
+     "box": [
+      "upper_drawer.right-upper_drawer.left",
+      "upper_drawer.length",
+      "2 mm"
+     ],
+     "at": [
+      "(upper_drawer.left+upper_drawer.right)/2",
+      "upper_drawer.length/2",
+      "1 mm"
+     ]
+    },
+    {
+     "box": [
+      "upper_drawer.face_r-upper_drawer.face_l",
+      "5 mm",
+      "upper_drawer.height"
+     ],
+     "at": [
+      "(upper_drawer.face_l+upper_drawer.face_r)/2",
+      "2.5 mm",
+      "upper_drawer.height/2"
+     ]
+    },
+    {
+     "box": [
+      "2 mm",
+      "upper_drawer.length",
+      "upper_drawer.height"
+     ],
+     "at": [
+      "upper_drawer.left+1 mm",
+      "upper_drawer.length/2",
+      "upper_drawer.height/2"
+     ]
+    },
+    {
+     "box": [
+      "2 mm",
+      "upper_drawer.length",
+      "upper_drawer.height"
+     ],
+     "at": [
+      "upper_drawer.right-1 mm",
+      "upper_drawer.length/2",
+      "upper_drawer.height/2"
+     ]
+    },
+    {
+     "box": [
+      "upper_drawer.right-upper_drawer.left",
+      "2 mm",
+      "upper_drawer.height"
+     ],
+     "at": [
+      "(upper_drawer.left+upper_drawer.right)/2",
+      "upper_drawer.length-1 mm",
+      "upper_drawer.height/2"
+     ]
+    }
+   ],
+   "lower_drawer": [
+    {
+     "box": [
+      "lower_drawer.right-lower_drawer.left",
+      "lower_drawer.length",
+      "2 mm"
+     ],
+     "at": [
+      "(lower_drawer.left+lower_drawer.right)/2",
+      "lower_drawer.length/2",
+      "1 mm"
+     ]
+    },
+    {
+     "box": [
+      "lower_drawer.face_r-lower_drawer.face_l",
+      "5 mm",
+      "lower_drawer.height"
+     ],
+     "at": [
+      "(lower_drawer.face_l+lower_drawer.face_r)/2",
+      "2.5 mm",
+      "lower_drawer.height/2"
+     ]
+    },
+    {
+     "box": [
+      "2 mm",
+      "lower_drawer.length",
+      "lower_drawer.height"
+     ],
+     "at": [
+      "lower_drawer.left+1 mm",
+      "lower_drawer.length/2",
+      "lower_drawer.height/2"
+     ]
+    },
+    {
+     "box": [
+      "2 mm",
+      "lower_drawer.length",
+      "lower_drawer.height"
+     ],
+     "at": [
+      "lower_drawer.right-1 mm",
+      "lower_drawer.length/2",
+      "lower_drawer.height/2"
+     ]
+    },
+    {
+     "box": [
+      "lower_drawer.right-lower_drawer.left",
+      "2 mm",
+      "lower_drawer.height"
+     ],
+     "at": [
+      "(lower_drawer.left+lower_drawer.right)/2",
+      "lower_drawer.length-1 mm",
+      "lower_drawer.height/2"
+     ]
+    }
+   ],
+   "tall": [],
+   "split": [],
+   "tall_drawer_spring": [],
+   "tall_drawer_pin": [],
+   "tall_drawer_cam": [],
+   "upper_drawer_spring": [],
+   "upper_drawer_pin": [],
+   "upper_drawer_cam": [],
+   "lower_drawer_spring": [],
+   "lower_drawer_pin": [],
+   "lower_drawer_cam": [],
+   "charger_bay": [
+    {
+     "box": [
+      "(charger_bay.wall)-(0 mm)",
+      "(23.7 mm)-(0 mm)",
+      "(charger_bay.height)-(0 mm)"
+     ],
+     "at": [
+      "((0 mm)+(charger_bay.wall))/2",
+      "((0 mm)+(23.7 mm))/2",
+      "((0 mm)+(charger_bay.height))/2"
+     ]
+    },
+    {
+     "box": [
+      "(charger_bay.wall)-(0 mm)",
+      "(charger_bay.depth)-(28.3 mm)",
+      "(charger_bay.height)-(0 mm)"
+     ],
+     "at": [
+      "((0 mm)+(charger_bay.wall))/2",
+      "((28.3 mm)+(charger_bay.depth))/2",
+      "((0 mm)+(charger_bay.height))/2"
+     ]
+    },
+    {
+     "box": [
+      "(charger_bay.wall)-(0 mm)",
+      "(28.3 mm)-(23.7 mm)",
+      "(charger_bay.click_z-2.3 mm)-(0 mm)"
+     ],
+     "at": [
+      "((0 mm)+(charger_bay.wall))/2",
+      "((23.7 mm)+(28.3 mm))/2",
+      "((0 mm)+(charger_bay.click_z-2.3 mm))/2"
+     ]
+    },
+    {
+     "box": [
+      "(charger_bay.wall)-(0 mm)",
+      "(28.3 mm)-(23.7 mm)",
+      "(charger_bay.height)-(charger_bay.click_z+2.3 mm)"
+     ],
+     "at": [
+      "((0 mm)+(charger_bay.wall))/2",
+      "((23.7 mm)+(28.3 mm))/2",
+      "((charger_bay.click_z+2.3 mm)+(charger_bay.height))/2"
+     ]
+    },
+    {
+     "box": [
+      "(charger_bay.wall+1.4 mm)-(charger_bay.wall)",
+      "(8 mm)-(5.15 mm)",
+      "(charger_bay.win_top+6 mm+7 mm)-(charger_bay.win_top+6 mm)"
+     ],
+     "at": [
+      "((charger_bay.wall)+(charger_bay.wall+1.4 mm))/2",
+      "((5.15 mm)+(8 mm))/2",
+      "((charger_bay.win_top+6 mm)+(charger_bay.win_top+6 mm+7 mm))/2"
+     ]
+    },
+    {
+     "box": [
+      "(charger_bay.wall+1.4 mm)-(charger_bay.wall)",
+      "(8 mm)-(5.15 mm)",
+      "(charger_bay.height-22 mm+7 mm)-(charger_bay.height-22 mm)"
+     ],
+     "at": [
+      "((charger_bay.wall)+(charger_bay.wall+1.4 mm))/2",
+      "((5.15 mm)+(8 mm))/2",
+      "((charger_bay.height-22 mm)+(charger_bay.height-22 mm+7 mm))/2"
+     ]
+    },
+    {
+     "box": [
+      "(charger_bay.mid-charger_bay.g)-(charger_bay.wall)",
+      "(charger_bay.device_d)-(0 mm)",
+      "(charger_bay.win_top-0.5 mm)-(0 mm)"
+     ],
+     "at": [
+      "((charger_bay.wall)+(charger_bay.mid-charger_bay.g))/2",
+      "((0 mm)+(charger_bay.device_d))/2",
+      "((0 mm)+(charger_bay.win_top-0.5 mm))/2"
+     ]
+    },
+    {
+     "box": [
+      "(charger_bay.width)-(charger_bay.width-charger_bay.wall)",
+      "(23.7 mm)-(0 mm)",
+      "(charger_bay.height)-(0 mm)"
+     ],
+     "at": [
+      "((charger_bay.width-charger_bay.wall)+(charger_bay.width))/2",
+      "((0 mm)+(23.7 mm))/2",
+      "((0 mm)+(charger_bay.height))/2"
+     ]
+    },
+    {
+     "box": [
+      "(charger_bay.width)-(charger_bay.width-charger_bay.wall)",
+      "(charger_bay.depth)-(28.3 mm)",
+      "(charger_bay.height)-(0 mm)"
+     ],
+     "at": [
+      "((charger_bay.width-charger_bay.wall)+(charger_bay.width))/2",
+      "((28.3 mm)+(charger_bay.depth))/2",
+      "((0 mm)+(charger_bay.height))/2"
+     ]
+    },
+    {
+     "box": [
+      "(charger_bay.width)-(charger_bay.width-charger_bay.wall)",
+      "(28.3 mm)-(23.7 mm)",
+      "(charger_bay.click_z-2.3 mm)-(0 mm)"
+     ],
+     "at": [
+      "((charger_bay.width-charger_bay.wall)+(charger_bay.width))/2",
+      "((23.7 mm)+(28.3 mm))/2",
+      "((0 mm)+(charger_bay.click_z-2.3 mm))/2"
+     ]
+    },
+    {
+     "box": [
+      "(charger_bay.width)-(charger_bay.width-charger_bay.wall)",
+      "(28.3 mm)-(23.7 mm)",
+      "(charger_bay.height)-(charger_bay.click_z+2.3 mm)"
+     ],
+     "at": [
+      "((charger_bay.width-charger_bay.wall)+(charger_bay.width))/2",
+      "((23.7 mm)+(28.3 mm))/2",
+      "((charger_bay.click_z+2.3 mm)+(charger_bay.height))/2"
+     ]
+    },
+    {
+     "box": [
+      "(charger_bay.width-charger_bay.wall)-(charger_bay.width-charger_bay.wall-1.4 mm)",
+      "(8 mm)-(5.15 mm)",
+      "(charger_bay.win_top+6 mm+7 mm)-(charger_bay.win_top+6 mm)"
+     ],
+     "at": [
+      "((charger_bay.width-charger_bay.wall-1.4 mm)+(charger_bay.width-charger_bay.wall))/2",
+      "((5.15 mm)+(8 mm))/2",
+      "((charger_bay.win_top+6 mm)+(charger_bay.win_top+6 mm+7 mm))/2"
+     ]
+    },
+    {
+     "box": [
+      "(charger_bay.width-charger_bay.wall)-(charger_bay.width-charger_bay.wall-1.4 mm)",
+      "(8 mm)-(5.15 mm)",
+      "(charger_bay.height-22 mm+7 mm)-(charger_bay.height-22 mm)"
+     ],
+     "at": [
+      "((charger_bay.width-charger_bay.wall-1.4 mm)+(charger_bay.width-charger_bay.wall))/2",
+      "((5.15 mm)+(8 mm))/2",
+      "((charger_bay.height-22 mm)+(charger_bay.height-22 mm+7 mm))/2"
+     ]
+    },
+    {
+     "box": [
+      "(charger_bay.width-charger_bay.wall)-(charger_bay.mid+charger_bay.g)",
+      "(charger_bay.device_d)-(0 mm)",
+      "(charger_bay.win_top-0.5 mm)-(0 mm)"
+     ],
+     "at": [
+      "((charger_bay.mid+charger_bay.g)+(charger_bay.width-charger_bay.wall))/2",
+      "((0 mm)+(charger_bay.device_d))/2",
+      "((0 mm)+(charger_bay.win_top-0.5 mm))/2"
+     ]
+    },
+    {
+     "box": [
+      "(charger_bay.width)-(0 mm)",
+      "(charger_bay.depth)-(0 mm)",
+      "(charger_bay.wall)-(0 mm)"
+     ],
+     "at": [
+      "((0 mm)+(charger_bay.width))/2",
+      "((0 mm)+(charger_bay.depth))/2",
+      "((0 mm)+(charger_bay.wall))/2"
+     ]
+    },
+    {
+     "box": [
+      "(charger_bay.width)-(0 mm)",
+      "(charger_bay.depth)-(0 mm)",
+      "(charger_bay.height)-(charger_bay.height-charger_bay.wall)"
+     ],
+     "at": [
+      "((0 mm)+(charger_bay.width))/2",
+      "((0 mm)+(charger_bay.depth))/2",
+      "((charger_bay.height-charger_bay.wall)+(charger_bay.height))/2"
+     ]
+    }
+   ]
+  },
+  "loose": [
+   "cable_cover"
+  ],
+  "hollow": [
+   "cable_cover"
+  ],
+  "bends": [
+   {
+    "part": "cable_cover",
+    "from": [
+     "cable_cover.half - 8 mm",
+     "2 mm",
+     "cable_cover.click_z - 9 mm"
+    ],
+    "to": [
+     "cable_cover.half + 4 mm",
+     "33 mm",
+     "cable_cover.click_z + 9 mm"
+    ]
+   },
+   {
+    "part": "cable_cover",
+    "from": [
+     "-cable_cover.half - 4 mm",
+     "2 mm",
+     "cable_cover.click_z - 9 mm"
+    ],
+    "to": [
+     "8 mm - cable_cover.half",
+     "33 mm",
+     "cable_cover.click_z + 9 mm"
+    ]
+   }
+  ]
+ },
+ "grips": {
+  "tall_drawer": {
+   "kind": "edge",
+   "at": [
+    "tall_drawer.right-70 mm",
+    "2.5 mm",
+    "tall_drawer.height-3 mm"
+   ],
+   "from": [
+    0,
+    -0.6,
+    1
+   ],
+   "thumb": [
+    0,
+    -1,
+    0
+   ]
+  },
+  "upper_drawer": {
+   "kind": "edge",
+   "at": [
+    "upper_drawer.right-70 mm",
+    "2.5 mm",
+    "upper_drawer.height-3 mm"
+   ],
+   "from": [
+    0,
+    -0.6,
+    1
+   ],
+   "thumb": [
+    0,
+    -1,
+    0
+   ]
+  },
+  "lower_drawer": {
+   "kind": "edge",
+   "at": [
+    "lower_drawer.right-70 mm",
+    "2.5 mm",
+    "lower_drawer.height-3 mm"
+   ],
+   "from": [
+    0,
+    -0.6,
+    1
+   ],
+   "thumb": [
+    0,
+    -1,
+    0
+   ]
+  },
+  "carrier": {
+   "kind": "finger",
+   "at": [
+    "carrier.width/2-14 mm",
+    "-6 mm",
+    "8 mm-carrier.height"
+   ],
+   "from": [
+    0,
+    -1,
+    0
+   ]
+  },
+  "cable_cover": {
+   "kind": "finger",
+   "at": [
+    0,
+    "0 mm",
+    "cable_cover.height/2"
+   ],
+   "from": [
+    0,
+    -1,
+    0
+   ]
+  }
+ },
+ "props": {
+  "monitor_panel": {
+   "shapes": [
+    {
+     "box": [
+      "712 mm",
+      "30 mm",
+      "415 mm"
+     ],
+     "round": "6 mm",
+     "color": "#24262a",
+     "finish": "matte"
+    },
+    {
+     "box": [
+      "696 mm",
+      "1 mm",
+      "394 mm"
+     ],
+     "at": [
+      0,
+      "-15.3 mm",
+      "5 mm"
+     ],
+     "color": "#22384d",
+     "finish": "gloss"
+    }
+   ],
+   "at": [
+    "20 mm",
+    "120 mm",
+    "shelf.zmax + 240 mm"
+   ],
+   "fixed": true,
+   "material": "ABS"
+  },
+  "monitor_arm": {
+   "shapes": [
+    {
+     "cylinder": [
+      "36 mm",
+      "190 mm"
+     ],
+     "at": [
+      "(foot.xmin+foot.xmax)/2",
+      "foot.ymax-32 mm",
+      "foot.zmax+92 mm"
+     ]
+    },
+    {
+     "tube": [
+      [
+       "(foot.xmin+foot.xmax)/2",
+       "foot.ymax-32 mm",
+       "foot.zmax+170 mm"
+      ],
+      [
+       "20 mm",
+       "140 mm",
+       "foot.zmax+178 mm"
+      ]
+     ],
+     "d": "34 mm"
+    }
+   ],
+   "color": "#3c3d40",
+   "material": "aluminum",
+   "fixed": true
+  },
+  "speaker_l": {
+   "shapes": [
+    {
+     "box": [
+      "105 mm",
+      "140 mm",
+      "185 mm"
+     ],
+     "round": "6 mm",
+     "color": "#ecebe6",
+     "finish": "matte"
+    },
+    {
+     "cylinder": [
+      "78 mm",
+      "3 mm"
+     ],
+     "at": [
+      0,
+      "-71 mm",
+      "-32 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#24262a"
+    },
+    {
+     "cylinder": [
+      "34 mm",
+      "3 mm"
+     ],
+     "at": [
+      0,
+      "-71 mm",
+      "46 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#24262a"
+    }
+   ],
+   "at": [
+    "-425 mm",
+    "95 mm",
+    "shelf.zmax + 93 mm"
+   ],
+   "mass": "1.9 kg",
+   "material": "wood"
+  },
+  "speaker_r": {
+   "shapes": [
+    {
+     "box": [
+      "105 mm",
+      "140 mm",
+      "185 mm"
+     ],
+     "round": "6 mm",
+     "color": "#ecebe6",
+     "finish": "matte"
+    },
+    {
+     "cylinder": [
+      "78 mm",
+      "3 mm"
+     ],
+     "at": [
+      0,
+      "-71 mm",
+      "-32 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#24262a"
+    },
+    {
+     "cylinder": [
+      "34 mm",
+      "3 mm"
+     ],
+     "at": [
+      0,
+      "-71 mm",
+      "46 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "color": "#24262a"
+    }
+   ],
+   "at": [
+    "440 mm",
+    "95 mm",
+    "shelf.zmax + 93 mm"
+   ],
+   "mass": "1.9 kg",
+   "material": "wood"
+  },
+  "laptop": {
+   "model": "laptop",
+   "at": [
+    "-700 mm",
+    "-60 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "16 deg"
+   ]
+  },
+  "mug": {
+   "model": "mug",
+   "at": [
+    "-300 mm",
+    "-190 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "200 deg"
+   ]
+  },
+  "phone": {
+   "model": "phone",
+   "at": [
+    "-100 mm",
+    "-190 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "-14 deg"
+   ]
+  },
+  "charge": {
+   "shapes": [
+    {
+     "tube": [
+      [
+       "charger.xmin+14 mm",
+       "1 mm",
+       "charger.zmin+17.5 mm"
+      ],
+      [
+       "charger.xmin+14 mm",
+       "-26 mm",
+       "charger.zmin+14 mm"
+      ],
+      [
+       "-185 mm",
+       "-70 mm",
+       "3 mm"
+      ],
+      [
+       "-210 mm",
+       "-190 mm",
+       "3 mm"
+      ],
+      [
+       "-165 mm",
+       "-285 mm",
+       "3 mm"
+      ],
+      [
+       "-124 mm",
+       "-278 mm",
+       "4 mm"
+      ]
+     ],
+     "d": "4 mm",
+     "color": "#f1efe9"
+    }
+   ],
+   "material": "rubber",
+   "fixed": true
+  },
+  "ui": {
+   "on": "panel",
+   "at": [
+    0,
+    0,
+    "0.3 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "70 mm",
+      "68 mm",
+      "0.5 mm"
+     ],
+     "color": "#123338",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "box": [
+      "60 mm",
+      "26 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      0,
+      "12 mm",
+      "0.3 mm"
+     ],
+     "color": "#123338",
+     "finish": "glow",
+     "text": "22,4°",
+     "ink": "#ffffff",
+     "ghost": true
+    },
+    {
+     "box": [
+      "28 mm",
+      "14 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "-16 mm",
+      "-20 mm",
+      "0.3 mm"
+     ],
+     "color": "#e0a040",
+     "finish": "glow",
+     "text": "Lampa",
+     "ink": "#20180a",
+     "ghost": true
+    },
+    {
+     "box": [
+      "28 mm",
+      "14 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "16 mm",
+      "-20 mm",
+      "0.3 mm"
+     ],
+     "color": "#2f6f6a",
+     "finish": "glow",
+     "text": "Biurko",
+     "ink": "#ffffff",
+     "ghost": true
+    }
+   ]
+  },
+  "coil": {
+   "shapes": [
+    {
+     "tube": [
+      [
+       "23.0 mm",
+       "0.0 mm",
+       "0.0 mm"
+      ],
+      [
+       "16.3 mm",
+       "16.3 mm",
+       "0.8 mm"
+      ],
+      [
+       "0.0 mm",
+       "23.0 mm",
+       "1.6 mm"
+      ],
+      [
+       "-16.3 mm",
+       "16.3 mm",
+       "2.4 mm"
+      ],
+      [
+       "-23.0 mm",
+       "0.0 mm",
+       "3.2 mm"
+      ],
+      [
+       "-16.3 mm",
+       "-16.3 mm",
+       "4.0 mm"
+      ],
+      [
+       "-0.0 mm",
+       "-23.0 mm",
+       "4.8 mm"
+      ],
+      [
+       "16.3 mm",
+       "-16.3 mm",
+       "5.6 mm"
+      ],
+      [
+       "23.0 mm",
+       "-0.0 mm",
+       "6.4 mm"
+      ],
+      [
+       "16.3 mm",
+       "16.3 mm",
+       "7.2 mm"
+      ],
+      [
+       "0.0 mm",
+       "23.0 mm",
+       "8.0 mm"
+      ],
+      [
+       "-16.3 mm",
+       "16.3 mm",
+       "8.8 mm"
+      ],
+      [
+       "-23.0 mm",
+       "0.0 mm",
+       "9.6 mm"
+      ],
+      [
+       "-16.3 mm",
+       "-16.3 mm",
+       "10.4 mm"
+      ],
+      [
+       "-0.0 mm",
+       "-23.0 mm",
+       "11.2 mm"
+      ],
+      [
+       "16.3 mm",
+       "-16.3 mm",
+       "12.0 mm"
+      ],
+      [
+       "23.0 mm",
+       "-0.0 mm",
+       "12.8 mm"
+      ],
+      [
+       "16.3 mm",
+       "16.3 mm",
+       "13.6 mm"
+      ],
+      [
+       "0.0 mm",
+       "23.0 mm",
+       "14.4 mm"
+      ],
+      [
+       "-16.3 mm",
+       "16.3 mm",
+       "15.2 mm"
+      ],
+      [
+       "-23.0 mm",
+       "0.0 mm",
+       "16.0 mm"
+      ],
+      [
+       "-16.3 mm",
+       "-16.3 mm",
+       "16.8 mm"
+      ],
+      [
+       "-0.0 mm",
+       "-23.0 mm",
+       "17.6 mm"
+      ],
+      [
+       "16.3 mm",
+       "-16.3 mm",
+       "18.4 mm"
+      ],
+      [
+       "23.0 mm",
+       "-0.0 mm",
+       "19.2 mm"
+      ]
+     ],
+     "d": "6 mm",
+     "color": "#f1efe9"
+    }
+   ],
+   "mass": "60 g",
+   "material": "rubber",
+   "at": [
+    "150 mm",
+    "-205 mm",
+    "4 mm"
+   ]
+  },
+  "tape": {
+   "shapes": [
+    {
+     "lathe": [
+      [
+       "24 mm",
+       0
+      ],
+      [
+       "33 mm",
+       0
+      ],
+      [
+       "33 mm",
+       "24 mm"
+      ],
+      [
+       "24 mm",
+       "24 mm"
+      ]
+     ],
+     "color": "#d9793f"
+    }
+   ],
+   "mass": "70 g",
+   "material": "PVC",
+   "at": [
+    "tall_drawer",
+    "tall_drawer.right-37 mm",
+    "44 mm",
+    "2.5 mm"
+   ]
+  },
+  "pens": {
+   "model": "pencil",
+   "mass": "6 g",
+   "copies": [
+    {
+     "at": [
+      "upper_drawer",
+      "upper_drawer.left+24 mm",
+      "upper_drawer.length/2 - 12 mm",
+      "6 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ]
+    },
+    {
+     "at": [
+      "upper_drawer",
+      "upper_drawer.left+36 mm",
+      "upper_drawer.length/2 - 12 mm",
+      "6 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ]
+    },
+    {
+     "at": [
+      "upper_drawer",
+      "upper_drawer.left+48 mm",
+      "upper_drawer.length/2 - 12 mm",
+      "6 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ]
+    }
+   ],
+   "size": 0.72
+  },
+  "cells": {
+   "model": "aa_battery",
+   "mass": "23 g",
+   "copies": [
+    {
+     "at": [
+      "upper_drawer",
+      "upper_drawer.right-24 mm",
+      "70 mm",
+      "10 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ]
+    },
+    {
+     "at": [
+      "upper_drawer",
+      "upper_drawer.right-42 mm",
+      "70 mm",
+      "10 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ]
+    },
+    {
+     "at": [
+      "upper_drawer",
+      "upper_drawer.right-60 mm",
+      "70 mm",
+      "10 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "keys": {
+   "model": "keys",
+   "mass": "45 g",
+   "at": [
+    "lower_drawer",
+    "(lower_drawer.left+lower_drawer.right)/2",
+    "62 mm",
+    "3 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "8 deg"
+   ]
+  }
+ },
+ "electronics": {
+  "sensors": {
+   "tall_hit": {
+    "touch": "tall_drawer"
+   },
+   "tall_pos": {
+    "joint": "tall_drawer_slide"
+   },
+   "upper_hit": {
+    "touch": "upper_drawer"
+   },
+   "upper_pos": {
+    "joint": "upper_drawer_slide"
+   },
+   "lower_hit": {
+    "touch": "lower_drawer"
+   },
+   "lower_pos": {
+    "joint": "lower_drawer_slide"
+   }
+  },
+  "loop": {
+   "tall_rest": "smooth(tall_hit, 0.6 s)",
+   "tall_in": "(tall_hit > tall_rest + 1.5 N) * (time > 0.5 s)",
+   "tall_arm": "if(tall_free > 0, 0, max(tall_arm, rose(tall_in)))",
+   "tall_go": "tall_arm * not(tall_in)",
+   "tall_free": "if(tall_free > 0, not(tall_out * (tall_pos < 1 mm)), max(tall_go, tall_pos > 5 mm))",
+   "tall_out": "if(tall_free > 0, max(tall_out, tall_pos > 12 mm), 0)",
+   "upper_rest": "smooth(upper_hit, 0.6 s)",
+   "upper_in": "(upper_hit > upper_rest + 1.5 N) * (time > 0.5 s)",
+   "upper_arm": "if(upper_free > 0, 0, max(upper_arm, rose(upper_in)))",
+   "upper_go": "upper_arm * not(upper_in)",
+   "upper_free": "if(upper_free > 0, not(upper_out * (upper_pos < 1 mm)), max(upper_go, upper_pos > 5 mm))",
+   "upper_out": "if(upper_free > 0, max(upper_out, upper_pos > 12 mm), 0)",
+   "lower_rest": "smooth(lower_hit, 0.6 s)",
+   "lower_in": "(lower_hit > lower_rest + 1.5 N) * (time > 0.5 s)",
+   "lower_arm": "if(lower_free > 0, 0, max(lower_arm, rose(lower_in)))",
+   "lower_go": "lower_arm * not(lower_in)",
+   "lower_free": "if(lower_free > 0, not(lower_out * (lower_pos < 1 mm)), max(lower_go, lower_pos > 5 mm))",
+   "lower_out": "if(lower_free > 0, max(lower_out, lower_pos > 12 mm), 0)"
+  },
+  "outputs": [
+   {
+    "motor": "tall_drawer_slide",
+    "to": 0,
+    "speed": "0.15 m/s",
+    "most": "30 N",
+    "when": "not(tall_free)"
+   },
+   {
+    "motor": "tall_drawer_slide",
+    "effort": "21 N * max(0, 1 - tall_pos / 22 mm)",
+    "speed": "0.16 m/s",
+    "when": "tall_free * (tall_pos < 22 mm)"
+   },
+   {
+    "sound": "click",
+    "when": "tall_free"
+   },
+   {
+    "sound": "clack",
+    "when": "not(tall_free) * (time > 0.3 s)"
+   },
+   {
+    "motor": "upper_drawer_slide",
+    "to": 0,
+    "speed": "0.15 m/s",
+    "most": "30 N",
+    "when": "not(upper_free)"
+   },
+   {
+    "motor": "upper_drawer_slide",
+    "effort": "11 N * max(0, 1 - upper_pos / 22 mm)",
+    "speed": "0.16 m/s",
+    "when": "upper_free * (upper_pos < 22 mm)"
+   },
+   {
+    "sound": "click",
+    "when": "upper_free"
+   },
+   {
+    "sound": "clack",
+    "when": "not(upper_free) * (time > 0.3 s)"
+   },
+   {
+    "motor": "lower_drawer_slide",
+    "to": 0,
+    "speed": "0.15 m/s",
+    "most": "30 N",
+    "when": "not(lower_free)"
+   },
+   {
+    "motor": "lower_drawer_slide",
+    "effort": "11 N * max(0, 1 - lower_pos / 22 mm)",
+    "speed": "0.16 m/s",
+    "when": "lower_free * (lower_pos < 22 mm)"
+   },
+   {
+    "sound": "click",
+    "when": "lower_free"
+   },
+   {
+    "sound": "clack",
+    "when": "not(lower_free) * (time > 0.3 s)"
+   }
+  ]
+ },
+ "sounds": {
+  "click": [
+   {
+    "wave": "noise",
+    "t": 0,
+    "for": "0.018 s",
+    "frequency": "2600 Hz",
+    "level": [
+     0.16,
+     0
+    ]
+   }
+  ],
+  "clack": [
+   {
+    "wave": "noise",
+    "t": 0,
+    "for": "0.025 s",
+    "frequency": "1500 Hz",
+    "level": [
+     0.14,
+     0
+    ]
+   }
+  ]
+ },
+ "camera": {
+  "from": [
+   "17 deg",
+   "12 deg"
+  ],
+  "at": [
+   "30 mm",
+   "-40 mm",
+   "150 mm"
+  ],
+  "span": "1000 mm"
+ },
+ "scenes": [
+  {
+   "title": "Naciśnij i otwórz",
+   "duration": "17 s",
+   "expect": [
+    "coil on tall_drawer",
+    "tape on tall_drawer",
+    "pens on upper_drawer",
+    "cells on upper_drawer",
+    "keys on lower_drawer"
+   ],
+   "inputs": [
+    "tall_drawer.length > 110 mm",
+    "lower_drawer.length > 150 mm",
+    "lower_drawer.cell_w > 160 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.7 s",
+     "for": "0.28 s",
+     "push": [
+      "tall_drawer",
+      "tall_drawer.right-8 mm",
+      0,
+      "tall_drawer.height/2"
+     ],
+     "force": [
+      0,
+      "5 N",
+      0
+     ],
+     "button": "Duża szuflada"
+    },
+    {
+     "t": "1.7 s",
+     "for": "0.9 s",
+     "drive": "tall_drawer_slide",
+     "to": "tall_drawer.length - 52 mm",
+     "grip": "tall_drawer"
+    },
+    {
+     "t": "3.3 s",
+     "for": "0.5 s",
+     "drive": "tall_drawer_slide",
+     "to": "tall_drawer.length - 52 mm",
+     "grip": "tall_drawer",
+     "hand": false,
+     "button": "Schowaj kabel"
+    },
+    {
+     "t": "3.9 s",
+     "for": "2 s",
+     "carry": "coil",
+     "to": [
+      "tall_drawer",
+      "tall_drawer.left+40 mm",
+      "42 mm",
+      "8 mm"
+     ],
+     "lift": "140 mm"
+    },
+    {
+     "t": "6 s",
+     "for": "0.28 s",
+     "push": [
+      "upper_drawer",
+      "upper_drawer.right-8 mm",
+      0,
+      "upper_drawer.height/2"
+     ],
+     "force": [
+      0,
+      "5 N",
+      0
+     ],
+     "button": "Górna szuflada"
+    },
+    {
+     "t": "7 s",
+     "for": "0.9 s",
+     "drive": "upper_drawer_slide",
+     "to": "75 mm",
+     "grip": "upper_drawer"
+    },
+    {
+     "t": "8.5 s",
+     "for": "0.28 s",
+     "push": [
+      "lower_drawer",
+      "lower_drawer.right-8 mm",
+      0,
+      "lower_drawer.height/2"
+     ],
+     "force": [
+      0,
+      "5 N",
+      0
+     ],
+     "button": "Dolna szuflada"
+    },
+    {
+     "t": "9.5 s",
+     "for": "0.9 s",
+     "drive": "lower_drawer_slide",
+     "to": "lower_drawer.length - 52 mm",
+     "grip": "lower_drawer"
+    },
+    {
+     "t": "11 s",
+     "for": "0.8 s",
+     "drive": "tilt",
+     "to": "24 deg",
+     "grip": "carrier",
+     "button": "Odchyl ekran"
+    },
+    {
+     "t": "12.4 s",
+     "for": "0.8 s",
+     "drive": "tall_drawer_slide",
+     "to": 0,
+     "grip": [
+      "tall_drawer",
+      "tall_drawer.right-60 mm",
+      0,
+      "tall_drawer.height/2"
+     ],
+     "button": "Zamknij wszystko"
+    },
+    {
+     "t": "13.5 s",
+     "for": "0.8 s",
+     "drive": "upper_drawer_slide",
+     "to": 0,
+     "grip": [
+      "upper_drawer",
+      "upper_drawer.right-60 mm",
+      0,
+      "upper_drawer.height/2"
+     ]
+    },
+    {
+     "t": "14.6 s",
+     "for": "0.8 s",
+     "drive": "lower_drawer_slide",
+     "to": 0,
+     "grip": [
+      "lower_drawer",
+      "lower_drawer.right-60 mm",
+      0,
+      "lower_drawer.height/2"
+     ]
+    },
+    {
+     "t": "15.7 s",
+     "for": "0.7 s",
+     "drive": "tilt",
+     "to": 0,
+     "grip": "carrier"
+    }
+   ]
+  },
+  {
+   "title": "Przełóż kabel",
+   "duration": "14 s",
+   "expect": [
+    "plug on floor",
+    "cable_cover on charger_bay"
+   ],
+   "inputs": [
+    "charger_bay.win_top > 36 mm",
+    "charger_bay.win_top < 41 mm",
+    "cable_cover.height > 50 mm"
+   ],
+   "camera": {
+    "from": [
+     "14 deg",
+     "16 deg"
+    ],
+    "at": [
+     "-140 mm",
+     "-50 mm",
+     "60 mm"
+    ],
+    "span": "520 mm"
+   },
+   "props": {
+    "mug": null,
+    "phone": null,
+    "charge": null,
+    "coil": null,
+    "plug": {
+     "shapes": [
+      {
+       "box": [
+        "12 mm",
+        "24 mm",
+        "7 mm"
+       ],
+       "round": "2 mm",
+       "color": "#f1efe9"
+      },
+      {
+       "box": [
+        "8.4 mm",
+        "7 mm",
+        "2.6 mm"
+       ],
+       "at": [
+        0,
+        "-15 mm",
+        0
+       ],
+       "color": "#b9bdc2",
+       "finish": "metal"
+      }
+     ],
+     "material": "ABS",
+     "mass": "8 g",
+     "at": [
+      "(charger_bay.xmin+charger_bay.xmax)/2",
+      "50 mm",
+      "charger.zmax+4 mm"
+     ]
+    }
+   },
+   "ropes": [
+    {
+     "path": [
+      [
+       "(charger_bay.xmin+charger_bay.xmax)/2",
+       "300 mm",
+       "45 mm"
+      ],
+      [
+       "(charger_bay.xmin+charger_bay.xmax)/2",
+       "2 mm",
+       "charger_bay.win_top+5 mm"
+      ],
+      [
+       "plug",
+       0,
+       "12 mm",
+       0
+      ]
+     ],
+     "d": "4 mm",
+     "color": "#f1efe9",
+     "length": "470 mm"
+    }
+   ],
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "0.7 s",
+     "carry": "cable_cover",
+     "to": [
+      "(charger_bay.xmin+charger_bay.xmax)/2",
+      "-45 mm",
+      "charger_bay.win_top"
+     ],
+     "lift": 0,
+     "hold": "0.1 s",
+     "button": "Zdejmij pokrywę"
+    },
+    {
+     "t": "1.5 s",
+     "for": "1.2 s",
+     "carry": "cable_cover",
+     "to": [
+      "-265 mm",
+      "-100 mm",
+      "1 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "lift": "20 mm"
+    },
+    {
+     "t": "4 s",
+     "for": "1.2 s",
+     "carry": "plug",
+     "to": [
+      "(charger_bay.xmin+charger_bay.xmax)/2",
+      "-45 mm",
+      "charger.zmax+22 mm"
+     ],
+     "lift": "6 mm",
+     "hold": "0.1 s",
+     "button": "Przeciągnij kabel"
+    },
+    {
+     "t": "5.4 s",
+     "for": "0.9 s",
+     "carry": "plug",
+     "to": [
+      "-120 mm",
+      "-120 mm",
+      "5 mm"
+     ],
+     "lift": "5 mm"
+    },
+    {
+     "t": "8 s",
+     "for": "1.2 s",
+     "carry": "cable_cover",
+     "to": [
+      "(charger_bay.xmin+charger_bay.xmax)/2",
+      "-30 mm",
+      "charger_bay.win_top"
+     ],
+     "turn": [
+      0,
+      0,
+      0
+     ],
+     "lift": "40 mm",
+     "hold": "0.35 s",
+     "button": "Załóż pokrywę"
+    },
+    {
+     "t": "9.4 s",
+     "for": "0.8 s",
+     "push": [
+      "cable_cover",
+      0,
+      0,
+      "cable_cover.height/2"
+     ],
+     "force": [
+      0,
+      "14 N",
+      0
+     ],
+     "reach": "60 mm"
+    }
+   ]
+  }
+ ]
+}

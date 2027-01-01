@@ -1,0 +1,17 @@
+partdown 3
+part "Anker Prime 200 W (Twój)" {
+  material "ABS"
+  color "#7b7e82"
+  mass 530 g
+  bought
+  designation ""
+  // rough: outside size from the maker; the ports are only indicated
+  sketch plan on xz(-76 mm) { outline = rect(112 mm, 35 mm, center: [0, 17.5 mm], corner: 6 mm) }
+  body = extrude(plan, 76 mm)
+  sketch port_plan on body.front {
+    usb_c = repeat(slot(from: [-3 mm, 17.5 mm], to: [3 mm, 17.5 mm], width: 3 mm), at: row(from: [-42 mm, 0], to: [6 mm, 0], count: 4))
+    usb_a = rect(13 mm, 5.5 mm, center: [25 mm, 17.5 mm]) + rect(13 mm, 5.5 mm, center: [43 mm, 17.5 mm])
+  }
+  ports = cut(port_plan, depth: 1.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

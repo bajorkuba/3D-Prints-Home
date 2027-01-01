@@ -1,0 +1,77 @@
+partdown 3
+part "Uchylna ramka panelu" {
+  material "PETG"
+  color "#e9e3d6"
+  made by print(walls: 3, infill: 30, layer: 0.2 mm)
+  or made by print(process: "SLS"), material "PA12"
+  param width = 107.2 mm in 90..130 mm "Szerokość ramki"
+  // why: the module is this much wider; its width sets the rhythm of the flutes
+  param around = 6.8 mm in 4..12 mm "Moduł szerszy od ramki o"
+  param height = 93.2 mm in 80..120 mm "Wysokość ramki"
+  // rough: the outline comes from listings and the photo; the depth of the body is a guess
+  param glass = 86 mm in 60..90 mm "Bok panelu"
+  param body_d = 14 mm in 6..18 mm "Głębokość panelu z ramką"
+  param lip = 1.2 mm in 0.8..3 mm "Zakładka ramki na szkło"
+  let plate = 5 mm
+  let rim = 0.8 mm
+  let half = glass / 2 + 0.35 mm
+  let top = 5 mm
+  let cz = top - height / 2
+  // The back of the panel, and the middle of the strips that lock it
+  let back_y = body_d - 6 mm + rim
+  let key_x = half - 3.2 mm
+
+  // why: the hinge axis is the origin, and the front face is at y = -6
+  sketch plate_plan on xz(6 mm - plate) {
+    face = rect(width, height, center: [0, cz], corner: 2 mm)
+    window = rect(glass - 2 * lip, glass - 2 * lip, center: [0, cz], corner: 3 mm)
+    nick = slot(from: [-9 mm, top - height - 6.4 mm], to: [9 mm, top - height - 6.4 mm], width: 18 mm)
+    outline = face - window - nick
+  }
+  front = extrude(plate_plan, plate)
+  // The top front edge is bevelled so that it clears the roof when the plate swings
+  top_bevel = chamfer(edges(near: [0, -6 mm, top]), 1.5 mm)
+  // why: one flute on each side, in line with the other modules; a calm border keeps the thin rim over the glass whole
+  let step = (width + around) / 17
+  let flute_x = (width + around) / 2 - step
+  let flute_w = 2.4 mm + 3 mm * sin(180 deg / 17)
+  sketch flute_plan on xy { flutes = circle(r: 0.519 * flute_w, center: [flute_x, -6 mm -0.139 * flute_w]) + circle(r: 0.519 * flute_w, center: [-flute_x, -6 mm -0.139 * flute_w]) }
+  flutes = cut(flute_plan)
+  // why: a thin rim over the black edge of the glass keeps the panel from falling out forwards; it goes in from behind
+  sketch pocket_plan on xz(6 mm - rim) { pocket = rect(2 * half, 2 * half, center: [0, cz], corner: 4 mm) }
+  pocket = cut(pocket_plan, depth: plate)
+
+  // Four corners hold the rim from the sides, and leave every edge and the back free for plugs
+  sketch corner_plan on xz(6 mm - plate + 0.5 mm) {
+    block = rect(2 * half + 3.6 mm, 2 * half + 3.6 mm, center: [0, cz], corner: 5.8 mm) - rect(2 * half, 2 * half, center: [0, cz], corner: 4 mm)
+    spans = rect(2 * half - 28 mm, 200 mm, center: [0, cz]) + rect(200 mm, 2 * half - 26 mm, center: [0, cz])
+    corners = block - spans
+  }
+  corners = extrude(corner_plan, back_y + 11.4 mm - plate, down: true)
+  // Two strips slide through these slots, behind the rim of the panel, and lock it in
+  sketch key_plan on xy(cz) {
+    slots = rect(6 mm, 3.6 mm, center: [key_x, back_y + 1.9 mm]) + rect(6 mm, 3.6 mm, center: [-key_x, back_y + 1.9 mm])
+  }
+  key_slots = cut(key_plan)
+
+  // Hinge ears: an M3 screw cuts its own thread in each
+  let ear_shape = formula(is: polygon([[-3.5 mm, -7 mm], [-3.5 mm, 4.4 mm], [3 mm, 4.4 mm], [4.5 mm, 2.9 mm], [4.5 mm, -3 mm]]))
+  sketch ear_plan on yz(width / 2 - 6.5 mm) { ear = ear_shape() }
+  ear_right = extrude(ear_plan, 6.5 mm)
+  sketch ear_plan_2 on yz(-width / 2) { ear = ear_shape() }
+  ear_left = extrude(ear_plan_2, 6.5 mm)
+  sketch bore_plan on yz { bore = circle(d: 2.7 mm) }
+  bores = cut(bore_plan)
+  // Springy tabs with a bump that clicks into the dimples of the module, three lines of a 0.6 nozzle thick
+  sketch tab_plan on xy(-30 mm) { tab = rect(1.85 mm, 35 mm, center: [width / 2 - 0.925 mm, 15 mm]) + rect(1.85 mm, 35 mm, center: [-width / 2 + 0.925 mm, 15 mm]) }
+  tabs = extrude(tab_plan, 12 mm)
+  let bump = formula(s, is: polygon([[s * (width / 2 - 0.3 mm), 26 mm], [s * (width / 2 + 1.5 mm), 27.4 mm], [s * (width / 2 + 1.5 mm), 28.6 mm], [s * (width / 2 - 0.3 mm), 30 mm]]))
+  sketch bump_plan on xy(-25.5 mm) { bumps = bump(1) + bump(-1) }
+  bumps = extrude(bump_plan, 3 mm)
+
+  frame axle = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame panel_seat = place(origin: [0, -6 mm + rim, cz], z: [0, -1, 0], x: [1, 0, 0])
+  frame key_seats_r = place(origin: [key_x, back_y, cz], z: [0, 0, 1])
+  frame key_seats_l = place(origin: [-key_x, back_y, cz], z: [0, 0, 1])
+  frame print_bed = place(front.end, at: [width / 2 - 2 mm, cz])
+}

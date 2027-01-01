@@ -1,0 +1,16 @@
+partdown 3
+part "Listwa blokująca panel" {
+  material "PETG"
+  color "#d9793f"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  param length = 92 mm in 60..120 mm "Długość listwy"
+  param bow = 0.9 mm in 0..1.5 mm "Wygięcie listwy"
+  // why: the slight bow presses on the rim of the panel, so it should not rattle if it is a little thinner
+  sketch plan on yz(-2.75 mm) {
+    strip = path([0.8 mm, -length / 2], line([3.6 mm, -length / 2]), arc([3.6 mm, length / 2], through: [3.6 mm - bow, 0]), line([0.8 mm, length / 2]), arc([0.8 mm, -length / 2], through: [0.8 mm - bow, 0]))
+  }
+  strip = extrude(plan, 5.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(strip.end, at: [2.2 mm, length / 2 - 2 mm])
+}

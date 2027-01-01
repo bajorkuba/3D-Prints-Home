@@ -1,0 +1,29 @@
+partdown 3
+part "Ramię z trzpieniem" {
+  material "PETG"
+  color "#d9793f"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  param arm = 47.4 mm in 30..70 mm "Długość ramienia"
+  param thick = 3 mm in 2..4 mm "Grubość ramienia"
+  param blade = 2.6 mm in 2..4 mm "Szerokość ramienia"
+  param pin = 3.6 mm in 3..4 mm "Średnica trzpienia"
+  // The head stays behind the back wall and takes the pull of the drawer
+  sketch head_plan on xy { head = rect(3 mm, 19 mm, center: [-1.5 mm, 0], corner: 1 mm) }
+  head = extrude(head_plan, 11 mm)
+  // Two prongs snap in behind the wall; the long blade bends to let the pin run round the cam
+  sketch neck_plan on xy {
+    neck = rect(3 mm, 11.8 mm, center: [0.9 mm, 0])
+    prongs = rect(16 mm, 1.4 mm, center: [8 mm, 5.2 mm]) + rect(16 mm, 1.4 mm, center: [8 mm, -5.2 mm])
+    teeth = polygon([[2.7 mm, 5 mm], [2.7 mm, 6.9 mm], [7 mm, 5.9 mm], [7 mm, 5 mm]]) + polygon([[2.7 mm, -5 mm], [2.7 mm, -6.9 mm], [7 mm, -5.9 mm], [7 mm, -5 mm]])
+    blade_shape = rect(arm, blade, center: [arm / 2, 0]) + circle(d: 5 mm, center: [arm, 0])
+    outline = neck + prongs + teeth + blade_shape
+  }
+  clip = extrude(neck_plan, thick)
+  sketch pin_plan on xy { pin_shape = circle(d: pin, center: [arm, 0]) }
+  // why: 0.4 mm longer than the gap, so the blade always presses the pin into the track
+  pin_post = extrude(pin_plan, thick + 4.3 mm)
+  pin_tip = chamfer(edges(pin_post.end), 0.3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(head.bottom, at: [0, 0])
+}

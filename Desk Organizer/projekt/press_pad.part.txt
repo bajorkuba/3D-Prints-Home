@@ -1,0 +1,17 @@
+partdown 3
+part "Nakładka na śrubę dociskową" {
+  material "PETG"
+  color "#d9793f"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  param across = 8 mm in 6..10 mm "Średnica"
+  param floor_t = 2 mm in 1.2..4 mm "Grubość dna"
+  // why: the tip of the screw would scratch the device and press on a single point
+  sketch plan on xy { disc = circle(d: across) }
+  body = extrude(plan, floor_t + 3.5 mm)
+  // Tight enough to stay on the tip of an M3 screw
+  socket = hole(body.top, at: [0, 0], d: 2.8 mm, depth: 3.5 mm)
+  soft_rim = chamfer(edges(body.bottom, body.sides) + edges(body.top, body.sides), 0.5 mm)
+  frame seat = place(origin: [0, 0, floor_t], z: [0, 0, -1])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}
