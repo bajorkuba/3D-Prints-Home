@@ -1,0 +1,18 @@
+partdown 3
+part "Zawias, skrzydło stałe" {
+  bought
+  material "304 stainless"
+  color "#c9ced3"
+  designation "Zawias czołowy 30 x 30 mm, nierdzewny, 2 otwory na skrzydło"
+  // rough: 30 x 30 mm is the maker's; knuckle and holes are guesses
+  param x = 121 mm in 110..130 mm "Środek od osi"
+  param axis_z = 86 mm in 80..125 mm "Oś pod blatem"
+  sketch leaf_plan on xz { leaf = rect(30 mm, 15 mm, center: [x, -axis_z + 7.5 mm]) - rect(10.6 mm, 5 mm, center: [x - 9.7 mm, -axis_z]) - rect(10.6 mm, 5 mm, center: [x + 9.7 mm, -axis_z]) }
+  leaf = extrude(leaf_plan, 1 mm)
+  sketch knuckle_plan on yz(x - 4.2 mm) { knuckle = circle(d: 4 mm, center: [-2 mm, -axis_z]) }
+  knuckle = extrude(knuckle_plan, 8.4 mm)
+  holes = hole(leaf.front, at: [[x - 8 mm, 0, 9 mm - axis_z], [x + 8 mm, 0, 9 mm - axis_z]], d: 3.6 mm, countersink_d: 5.5 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame axle = place(origin: [x, -2 mm, -axis_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame heads = axis(holes, at: leaf.front)
+}

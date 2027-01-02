@@ -1,0 +1,10 @@
+partdown 3
+part "Wkładka mosiężna M4" {
+  material "360 brass"
+  color "#c9a24a"
+  bought
+  designation "Wkładka mosiężna do wtapiania M4, długość 10 mm, otwór 5,6 mm"
+  sketch plan on xy(-10 mm) { ring = circle(d: 5.6 mm) - circle(d: 4.05 mm) }
+  body = extrude(plan, 10 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

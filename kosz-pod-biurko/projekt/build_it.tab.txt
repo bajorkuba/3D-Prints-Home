@@ -1,178 +1,674 @@
 {
  "title": "Build it",
- "about": "Wydrukuj części i zamontuj kosz pod blatem",
+ "about": "Druk, stal, wkręty i montaż pod blatem",
  "show": "build",
- "format": "4.160",
+ "format": "4.163",
  "buy": [
   {
-   "name": "Filament {material}",
+   "name": "Filament {material}, miętowy zielony mat",
    "parts": [
-    "rail.part",
-    "slider.part",
-    "nose.part",
-    "bin.part",
-    "cup.part"
+    "front.part",
+    "bin.part"
    ],
    "note": "Około {parts.mass as mass}, na: {parts}",
    "inputs": [
-    "material = PLA or PETG"
+    "material = PETG"
    ]
   },
   {
+   "name": "Filament {material}, niebieski mat",
+   "parts": [
+    "beam.part",
+    "ledge.part",
+    "cover.part"
+   ],
+   "note": "Około {parts.mass as mass}, na: {parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Kątownik stalowy 50 x 50 x 4 mm, 1 m",
+   "size": [
+    "1000 mm",
+    "50 mm",
+    "50 mm"
+   ],
+   "color": "#9aa1a8",
+   "kerf": "1.5 mm",
+   "holdable": [
+    "150 mm",
+    0
+   ],
+   "pieces": [
+    "angle.part",
+    "bracket.part",
+    "bracket_back.part"
+   ],
+   "note": "Zwykła stal S235. Sklep z metalem często tnie na wymiar.",
+   "step": {
+    "mark": {
+     "title": "Odmierz kątowniki i narożniki",
+     "note": "Kreska rysikiem przez oba ramiona.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "Przetnij kątownik",
+    "note": "Okulary i rękawice.\nZamocuj kątownik w imadle, blisko cięcia.",
+    "do": {
+     "tool": "hacksaw",
+     "in": "vise"
+    }
+   }
+  },
+  {
+   "name": "Płaskownik stalowy 30 x 4 mm, 1 m",
+   "size": [
+    "1000 mm",
+    "30 mm",
+    "4 mm"
+   ],
+   "color": "#9aa1a8",
+   "kerf": "1.5 mm",
+   "holdable": [
+    "150 mm",
+    0
+   ],
+   "pieces": [
+    "rail.part"
+   ],
+   "note": "Ten sam gatunek, S235.",
+   "step": {
+    "mark": {
+     "title": "Odmierz płaskowniki",
+     "note": "Kreska rysikiem w poprzek.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "Przetnij płaskownik",
+    "note": "Okulary i rękawice. Mocno w imadle.",
+    "do": {
+     "tool": "hacksaw",
+     "in": "vise"
+    }
+   }
+  },
+  {
+   "name": "Klej do gwintów, średni (niebieski)",
+   "note": "Na nakrętki M4, żeby nie luzowały się od trzaskania. Trzymaj z dala od plastiku.",
+   "count": 1
+  },
+  {
+   "name": "Farba antykorozyjna w sprayu",
+   "note": "Na cięcia i spiłowane krawędzie",
+   "count": 1
+  },
+  {
    "name": "Worki na śmieci 20 l",
-   "note": "Szerokość na płasko co najmniej 37 cm, żeby przeszły przez kołnierz kosza",
+   "note": "Szerokość na płasko co najmniej 42 cm, żeby przeszły przez kołnierz kosza",
+   "count": 1
+  },
+  {
+   "name": "Metalowa puszka z metalową pokrywką",
+   "note": "Osobno, na biurko, na gorące resztki z lutowania. Nie do szuflady.",
    "count": 1
   }
  ],
  "tools": [
-  "Wiertarka i wiertło do drewna 2,5 mm",
-  "Śrubokręt do użytych wkrętów",
-  "Klucz imbusowy 3 mm",
+  "Wiertarka lub wkrętarka",
+  "Wiertła do metalu 3, 4,5 i 5,5 mm",
+  "Pogłębiacz stożkowy 90°, 10 mm",
+  "Wiertło do drewna 2,5 i 3 mm",
+  "Piłka do metalu i imadło",
+  "Punktak i młotek",
+  "Pilniki do metalu, płaski i półokrągły",
+  "Lutownica z grotem do wkładek M4",
+  "Klucze imbusowe 2,5 i 3 mm",
   "Klucz płaski 7 mm",
-  "Kątownik i miarka",
-  "Ołówek",
-  "Nożyk i pilnik",
-  "Taśma malarska"
+  "Wkrętak krzyżowy",
+  "Miarka, kątownik i rysik",
+  "Taśma malarska",
+  "Okulary i rękawice"
  ],
  "inputs": [
-  "80 mm <= main.bin_depth <= 200 mm",
-  "50 mm <= main.can_d <= 56 mm",
-  "30 mm <= main.can_h <= 60 mm"
+  "60 mm <= main.bin_depth <= 84 mm",
+  "main.free_depth >= 330 mm",
+  "desk.thick >= 18 mm",
+  "angle_r.length = 280 mm",
+  "angle_r.t = 4 mm",
+  "rail_r.length = 286 mm",
+  "rail_r.thick = 4 mm",
+  "corner_fr.length = 30 mm",
+  "corner_br.length = 30 mm"
  ],
  "before": [
   {
-   "title": "Sprawdź blat od spodu",
-   "note": "Blat: lite drewno, sklejka lub płyta, min. 18 mm grubości.\nNie montuj w blacie o pustym środku (plaster miodu).\nPotrzebne miejsce: 24 cm szerokości, 29 cm w głąb, {main.bin_depth + 10 mm as length} w dół.\nUchwyt wystaje ok. 4 cm przed blat.\nBez belek i kabli."
+   "title": "Sprawdź blat i miejsce pod nim",
+   "note": "Blat: lite drewno, sklejka lub płyta, min. 18 mm. Nie nadaje się płyta z pustym środkiem.\nWolne miejsce: {2 * (angle_r.face_x + 14 mm) as length} szerokości, 330 mm w głąb, 104 mm w dół.\nOmiń belki, silniki i kable stelaża w całym zakresie ruchu biurka."
   },
   {
-   "title": "Zmierz puszkę przed drukiem",
-   "note": "Puszka ma mieć ok. {main.can_d as length} średnicy i {main.can_h as length} wysokości.\nInna? Zmień te dwa wymiary w projekcie, potem drukuj."
+   "title": "Porównaj prowadnice z rysunkiem",
+   "note": "Otwory od przodu prowadnicy. W profilu szuflady: 37 i 279 mm. W profilu korpusu: 37, 165 i 261 mm.\nSklepy podają je różnie, więc przyłóż swoją prowadnicę do stali i odrysuj otwory.\nWydruki od nich nie zależą.\nŁeb stożkowy M4 ma się schować w profilu i nie trzeć przy wysuwaniu."
   },
   {
-   "title": "Drukuj szyny na stojąco",
-   "note": "Obie szyny: czołem na stole, z brimem 8 mm. Nie kładź ich, bo wtedy są dużo słabsze.\nSzyny, ramka i przód: pełne wypełnienie.\nKoszyczek na puszkę drukuj tylko z PETG, nie z PLA."
+   "title": "Wysusz filament i ustaw druk",
+   "note": "Matowy PETG wysusz przed drukiem, bo wilgotny jest kruchy.\nDysza 0,6 mm, bez podpór.\nFront leży na plecach, kwadratami do góry. Belka stoi na dolnej krawędzi. Osłony leżą płaską stroną od blatu.\nFront i belka: 6 ścianek, 100%. Nie zmniejszaj.\nPęknięcia, białe smugi lub rozwarstwienia? Wydrukuj od nowa."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "angle.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Wyznacz otwory",
+     "note": "Kątowniki są lustrzane: lewy i prawy.\nOtwory na prowadnicę odrysuj z prowadnicy.\nNapunktuj środki.",
+     "do": [
+      {
+       "tool": "ruler",
+       "on": "holes"
+      },
+      {
+       "tool": "center_punch",
+       "on": "holes"
+      }
+     ]
+    },
+    {
+     "title": "Wywierć otwory",
+     "note": "Okulary. Ściśnij kątownik w imadle, bo wiertło potrafi nim szarpnąć.\nNajpierw 3 mm, potem na wymiar: 7 otworów 5,5 mm do blatu, 3 otwory 4,5 mm do prowadnicy.\nKapka oleju pod wiertło.",
+     "do": {
+      "tool": "drill",
+      "on": "holes",
+      "in": "vise"
+     }
+    },
+    {
+     "title": "Zaokrąglij krawędzie",
+     "note": "Nie tylko zadziory: zaokrąglij pilnikiem rogi końców i wszystkie cięte krawędzie, aż przestaną zaczepiać paznokieć.\nPrzejedź papierem ściernym i pomaluj cięcia.",
+     "do": {
+      "tool": "file",
+      "on": "ends"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "rail.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Wyznacz otwory",
+     "note": "Płaskowniki są lustrzane.\nDwa otwory na prowadnicę odrysuj z prowadnicy.\nNapunktuj środki.",
+     "do": [
+      {
+       "tool": "ruler",
+       "on": "holes"
+      },
+      {
+       "tool": "center_punch",
+       "on": "holes"
+      }
+     ]
+    },
+    {
+     "title": "Wywierć otwory",
+     "note": "Okulary, imadło. Najpierw 3 mm, potem 4,5 mm.\nTrzy otwory narożników pogłęb od zewnątrz, aż łeb schowa się równo z płaskownikiem.",
+     "do": {
+      "tool": "drill",
+      "on": "holes",
+      "in": "vise"
+     }
+    },
+    {
+     "title": "Zaokrąglij krawędzie",
+     "note": "Nie tylko zadziory: zaokrąglij pilnikiem rogi końców i wszystkie cięte krawędzie, aż przestaną zaczepiać paznokieć.\nPrzejedź papierem ściernym i pomaluj cięcia.",
+     "do": {
+      "tool": "file",
+      "on": "ends"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "bracket.part",
+    "bracket_back.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Wyznacz otwory",
+     "note": "Przednie narożniki mają 6 otworów, tylne 4.\nTylnych nie wierć blisko zgięcia, bo osłabisz je przy trzaśnięciu.",
+     "do": [
+      {
+       "tool": "ruler",
+       "on": "holes"
+      },
+      {
+       "tool": "center_punch",
+       "on": "holes"
+      }
+     ]
+    },
+    {
+     "title": "Wywierć otwory",
+     "note": "Okulary. Mały kawałek trzymaj tylko w imadle, nigdy w ręce.\nNajpierw 3 mm, potem 4,5 mm.",
+     "do": {
+      "tool": "drill",
+      "on": "holes",
+      "in": "vise"
+     }
+    },
+    {
+     "title": "Zaokrąglij krawędzie",
+     "note": "Nie tylko zadziory: zaokrąglij pilnikiem rogi końców i wszystkie cięte krawędzie, aż przestaną zaczepiać paznokieć.\nPrzejedź papierem ściernym i pomaluj cięcia.",
+     "do": {
+      "tool": "file",
+      "on": "ends"
+     }
+    }
+   ]
   }
  ],
  "steps": [
   {
-   "title": "Ustaw prawą szynę pod blatem",
-   "note": "Prawa strona: gdy siedzisz przy biurku.\nPrzód to koniec z dwoma otworami blisko siebie.\nPrzód szyny równo z krawędzią blatu (0 mm), pod kątem prostym do niej. Cofnięta szyna nie pozwoli wyjąć kosza.\nOdrysuj ołówkiem 4 otwory.",
-   "moves": [
-    {
-     "on": "rail_right"
-    }
+   "title": "Rozłącz prowadnice",
+   "note": "Wysuń prowadnicę do końca, naciśnij dźwignię i wyjmij profil szuflady.\nTrzymaj palce z dala od krawędzi, bo ścinają.\nPowtórz z drugą.",
+   "show": [
+    "outer_r",
+    "outer_l"
    ]
   },
   {
-   "title": "Nawierć i przykręć prawą szynę",
-   "note": "Załóż okulary, wiercisz nad głową.\nOwiń wiertło 2,5 mm taśmą 14 mm od końca i nie wierć głębiej.\nWkręty 4 x 25 wprowadź od dołu przez otwory w dolnej półce.\nDokręć ręcznie, do oporu łba.",
-   "inputs": [
-    "rail_right.screw_d = 4.5 mm"
-   ],
+   "title": "Wtop wkładki M4",
+   "note": "Lutownica ok. 230 °C, przewietrz pokój.\n10 wkładek we front, 4 w belkę. Prosto, równo z powierzchnią lub odrobinę głębiej.\nOstygną przed skręcaniem. Uważaj, wkładka i grot parzą.",
    "moves": [
     {
      "add": [
-      "screws[0]",
-      "screws[1]",
-      "screws[2]",
-      "screws[3]"
+      "inserts[0]",
+      "inserts[1]",
+      "inserts[2]",
+      "inserts[3]",
+      "inserts[4]",
+      "inserts[5]",
+      "inserts[6]",
+      "inserts[7]",
+      "inserts[8]",
+      "inserts[9]"
      ],
-     "on": "rail_right",
-     "from": "-z",
-     "by": "screw",
-     "with": "screwdriver"
-    }
-   ]
-  },
-  {
-   "title": "Przykręć lewą szynę na dwa wkręty",
-   "note": "Odstęp między szynami: {2 * rail_right.inner as length}, taki sam z przodu i z tyłu.\nPrzód też równo z krawędzią blatu.\nNawierć jak poprzednio.\nWkręć tylko pierwszy i ostatni wkręt.",
-   "moves": [
-    {
-     "add": "rail_left",
-     "on": "rail_right",
-     "from": "-z"
+     "on": "front",
+     "from": "+y",
+     "by": "press",
+     "with": "soldering_iron"
     },
     {
      "add": [
-      "screws[4]",
-      "screws[7]"
+      "inserts[10]",
+      "inserts[11]",
+      "inserts[12]",
+      "inserts[13]"
      ],
-     "on": "rail_left",
-     "from": "-z",
-     "by": "screw",
-     "with": "screwdriver"
+     "on": "beam",
+     "from": "+y",
+     "by": "press",
+     "with": "soldering_iron"
     }
    ]
   },
   {
-   "title": "Skręć przód z ramką",
-   "note": "Rób to na stole.\n6 śrub M4 x 30 od strony otworu na kosz, nakrętki we wnęce przodu.\nDokręcaj na krzyż, aż ścianki się zejdą.",
+   "title": "Skręć stalowe boki",
+   "note": "Przedni narożnik ma cztery otwory na front, tylny dwa.\nM4 x 12 od zewnątrz, łby schowane. Kropla kleju do gwintów na nakrętki.\nDrugi bok zrób lustrzanie.",
    "moves": [
     {
-     "add": "nose",
-     "on": "slider",
-     "from": "-y"
+     "add": "corner_fr",
+     "on": "rail_r",
+     "from": "-x"
+    },
+    {
+     "add": "corner_br",
+     "on": "rail_r",
+     "from": "-x"
     },
     {
      "add": [
-      "bolts[0]",
-      "bolts[1]",
-      "bolts[2]",
-      "bolts[3]",
-      "bolts[4]",
-      "bolts[5]"
+      "short[6]",
+      "short[7]",
+      "short[8]"
      ],
-     "on": "slider",
-     "from": "+z",
-     "slide": [
-      0,
-      "36 mm",
-      0
-     ],
+     "on": "rail_r",
+     "from": "+x",
      "by": "screw",
      "with": "hex_key"
     },
     {
      "add": [
-      "nuts[3]",
-      "nuts[4]",
+      "nuts[0]"
+     ],
+     "on": "corner_fr",
+     "from": "-x",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": [
+      "nuts[2]",
+      "nuts[3]"
+     ],
+     "on": "corner_br",
+     "from": "-x",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "corner_fl",
+     "on": "rail_l",
+     "from": "+x"
+    },
+    {
+     "add": "corner_bl",
+     "on": "rail_l",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "short[10]",
+      "short[11]",
+      "short[12]"
+     ],
+     "on": "rail_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
       "nuts[5]"
      ],
-     "on": "nose",
-     "from": "-z",
+     "on": "corner_fl",
+     "from": "+x",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": [
+      "nuts[7]",
+      "nuts[8]"
+     ],
+     "on": "corner_bl",
+     "from": "+x",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Skręć ramę szuflady",
+   "note": "Na płaskim stole. Śruby M4 x 12 z łbem walcowym, we wszystkie 12 miejsc.\nDokręć z wyczuciem, bo wkładka może się wyrwać.\nWyrównaj przekątne, potem przykręć listwę z napisem dwiema M4 x 20.",
+   "moves": [
+    {
+     "add": "rail_r",
+     "on": "front",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "caps[0]",
+      "caps[1]",
+      "caps[2]",
+      "caps[3]"
+     ],
+     "on": "corner_fr",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "rail_l",
+     "on": "front",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "caps[4]",
+      "caps[5]",
+      "caps[6]",
+      "caps[7]"
+     ],
+     "on": "corner_fl",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "beam",
+     "on": "corner_br",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "caps[8]",
+      "caps[9]"
+     ],
+     "on": "corner_br",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "caps[10]",
+      "caps[11]"
+     ],
+     "on": "corner_bl",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "ledge",
+     "on": "front",
+     "from": "+z",
      "slide": [
       0,
-      "-12 mm",
+      "8 mm",
       0
      ]
     },
     {
      "add": [
-      "nuts[0]",
-      "nuts[1]",
-      "nuts[2]"
+      "caps_long[0]",
+      "caps_long[1]"
      ],
-     "on": "nose",
-     "from": "-z",
-     "slide": [
-      0,
-      "-12 mm",
-      0
-     ]
+     "on": "ledge",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
     }
    ]
   },
   {
-   "title": "Wypróbuj pustą ramkę i dokręć resztę",
-   "note": "Unieś przód ramki o ok. 1,5 cm, wsuń tył w szyny za zderzaki, opuść przód.\nMa jeździć lekko do końca. Jeśli trze, popraw odstęp lewej szyny.\nWyjmij ramkę: wysuń do oporu, unieś przód, pociągnij.\nWkręć dwa ostatnie wkręty.",
+   "title": "Przykręć profile do boków szuflady",
+   "note": "Z przodu M4 x 16, przechodzi też przez narożnik. Z tyłu M4 x 12.\nŁeb nie może wystawać z profilu. Kropla kleju na nakrętki, nic na kulki.",
    "moves": [
     {
+     "add": "inner_r",
+     "on": "rail_r",
+     "from": "+x"
+    },
+    {
      "add": [
-      "screws[5]",
-      "screws[6]"
+      "middle[0]",
+      "short[9]"
      ],
-     "on": "rail_left",
+     "on": "inner_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "nuts[1]"
+     ],
+     "on": "corner_fr",
+     "from": "-x",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": [
+      "nuts[4]"
+     ],
+     "on": "rail_r",
+     "from": "-x",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "inner_l",
+     "on": "rail_l",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "middle[1]",
+      "short[13]"
+     ],
+     "on": "inner_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "nuts[6]"
+     ],
+     "on": "corner_fl",
+     "from": "+x",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": [
+      "nuts[9]"
+     ],
+     "on": "rail_l",
+     "from": "+x",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Przykręć prowadnice do kątowników",
+   "note": "Prowadnica wystaje 13 mm przed kątownik.\nPrzesuń profil środkowy, żeby odsłonić otwory.\nM4 x 12 od strony prowadnicy, nakrętki kołpakowe na zewnątrz: są gładkie i zakrywają końce śrub.\nDrugą stronę zrób lustrzanie.",
+   "moves": [
+    {
+     "on": "angle_r"
+    },
+    {
+     "add": "outer_r",
+     "on": "angle_r",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "short[0]",
+      "short[1]",
+      "short[2]"
+     ],
+     "on": "outer_r",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "domes[0]",
+      "domes[1]",
+      "domes[2]"
+     ],
+     "on": "angle_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "mid_r",
+     "on": "outer_r",
+     "from": "-y"
+    },
+    {
+     "add": "outer_l",
+     "on": "angle_l",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "short[3]",
+      "short[4]",
+      "short[5]"
+     ],
+     "on": "outer_l",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "domes[3]",
+      "domes[4]",
+      "domes[5]"
+     ],
+     "on": "angle_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "mid_l",
+     "on": "outer_l",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Przykręć prawy kątownik do blatu",
+   "note": "Okulary, wiercisz nad głową.\nPłaskie ramię do środka. Kątownik {angle_r.ymin as length} za krawędzią blatu, prostopadle do niej.\nWiertło 3 mm owiń taśmą 12 mm od końca i nie wierć głębiej.\nTylko wkręty 5 x 20: przez 4 mm stali wchodzą 16 mm, dłuższe mogą przebić blat.\nDokręcaj ręcznie.",
+   "inputs": [
+    "wood.count = 14"
+   ],
+   "moves": [
+    {
+     "add": "angle_r",
+     "on": "desk",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "wood[0]",
+      "wood[1]",
+      "wood[2]",
+      "wood[3]",
+      "wood[4]",
+      "wood[5]",
+      "wood[6]"
+     ],
+     "on": "angle_r",
      "from": "-z",
      "by": "screw",
      "with": "screwdriver"
@@ -180,45 +676,124 @@
    ]
   },
   {
-   "title": "Włóż koszyczek i puszkę",
-   "note": "Spiłuj ostry brzeg puszki, umyj ją i wysusz.\nKoszyczek wchodzi w okrągły otwór, puszka w koszyczek.\nGorące resztki z lutowania wrzucaj tylko do puszki, nigdy do kosza z workiem. Nie wkładaj do niej papieru.\nZanim wsuniesz szufladę lub opróżnisz puszkę, poczekaj, aż resztki całkiem wystygną.\nNie wylewaj do niej cyny z tygla.",
+   "title": "Przykręć lewy kątownik",
+   "note": "Między pionowymi ściankami kątowników: {2 * angle_r.face_x as length (mm):1}, do {2 * angle_r.face_x + 0.8 mm as length (mm):1}. Tyle samo z przodu i z tyłu.\nNajpierw tylko skrajne wkręty. Wsuń pustą szufladę na próbę.\nGdy chodzi lekko, wyjmij ją i wkręć resztę.",
    "moves": [
     {
-     "add": "cup",
-     "on": "nose",
-     "from": "+z"
+     "add": "angle_l",
+     "on": "desk",
+     "from": "-z"
     },
     {
-     "add": "can",
-     "on": "cup",
-     "from": "+z"
+     "add": [
+      "wood[7]",
+      "wood[8]",
+      "wood[9]",
+      "wood[10]",
+      "wood[11]",
+      "wood[12]",
+      "wood[13]"
+     ],
+     "on": "angle_l",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
     }
    ]
   },
   {
-   "title": "Załóż worek i wciśnij kosz",
-   "note": "Włóż worek do kosza i wywiń go ok. 4 cm przez kołnierz.\nWstaw kosz w prostokątny otwór ramki.\nDociśnij brzeg: skos ma przytrzymać worek.",
+   "title": "Załóż osłony i odbojniki",
+   "note": "Przyklej gumę w gniazdo osłony: amortyzuje trzaskanie.\nWsuń osłonę od przodu, aż obejmie kątownik. Zakrywa końce stali, więc nie używaj kosza bez niej.\nPo dwa wkręty 3,5 x 16 na stronę, otwór 2,5 mm.",
    "moves": [
     {
-     "add": "bin",
-     "on": "slider",
-     "from": "+z"
+     "add": "rubber[0]",
+     "on": "cover_r",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "rubber[1]",
+     "on": "cover_l",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "cover_r",
+     "on": "desk",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "small[0]",
+      "small[1]"
+     ],
+     "on": "cover_r",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "cover_l",
+     "on": "desk",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "small[2]",
+      "small[3]"
+     ],
+     "on": "cover_l",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
     }
    ]
   },
   {
-   "title": "Wsuń całość w szyny",
-   "note": "Unieś przód o ok. 1,5 cm, wsuń tył za zderzaki, opuść i wsuń do końca.\nWysuń do oporu: ma się zatrzymać.\nPrzy opróżnianiu wysuń do oporu, najpierw wyjmij zimną puszkę, potem przytrzymaj ramkę i wyjmij kosz do góry.\nNie opieraj się na wysuniętej szufladzie.",
+   "title": "Wsuń szufladę w prowadnice",
+   "note": "Wysuń profile środkowe do przodu, wceluj oba profile szuflady naraz i dosuń do końca, aż zaskoczą.\nWysuń do oporu: ma się zatrzymać i nie wypaść.\nZamknij: front ma oprzeć się o obie gumy naraz.",
    "moves": [
     {
-     "add": "slider",
-     "on": "rail_right",
+     "add": "front",
+     "on": "mid_r",
      "from": "-y"
     }
    ]
+  },
+  {
+   "title": "Próba przed użyciem",
+   "note": "Wysuń do końca. Nogi i stopy z dala.\nPowieś ok. 20 kg (np. dwa wiadra wody) na jednym rogu frontu na minutę. Powtórz na drugim rogu.\nTrzeszczy, bieleje, pęka albo wkręt wychodzi z blatu? Nie używaj, wydrukuj część od nowa lub popraw mocowanie.\nPowtórz po każdej wymianie części.",
+   "show": [
+    "front"
+   ]
+  },
+  {
+   "title": "Ustaw biurko i kable",
+   "note": "Usiądź i ustaw najniższą pozycję biurka tak, żeby zamknięty kosz nie dotykał ud.\nZamknij szufladę, zanim ruszysz biurkiem. Otwarta może przycisnąć nogi.\nPrzewody sieciowe i od lutownicy prowadź z dala od stalowych krawędzi i prowadnic, także gdy blat się rusza.",
+   "show": [
+    "front",
+    "angle_r",
+    "angle_l"
+   ]
+  },
+  {
+   "title": "Załóż worek i wstaw kosz",
+   "note": "Wywiń worek przez kołnierz kosza.\nWysuń szufladę do oporu i wstaw kosz od góry.\nWyjmujesz go, wypychając od spodu.",
+   "moves": [
+    {
+     "add": "bin",
+     "on": "ledge",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Zapamiętaj: nic gorącego",
+   "note": "Gorąca cyna lub niedopałek w worku może wywołać pożar. Gorące resztki do metalowej puszki z pokrywką na biurku, do kosza dopiero wystudzone.\nLutuj tylko przy zamkniętej szufladzie.\nResztki cyny z ołowiem zbieraj osobno i oddaj do punktu zbiórki odpadów, nie do śmieci.\nNie siadaj i nie stawaj na szufladzie, pilnuj dzieci.\nPo tygodniu i potem co kilka miesięcy sprawdź wkręty i front.",
+   "show": [
+    "front",
+    "ledge"
+   ]
   }
- ],
- "flexible": [
-  "slider"
  ]
 }

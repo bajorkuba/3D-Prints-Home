@@ -1,0 +1,17 @@
+partdown 3
+part "Trzpień ustalający, korpus" {
+  bought
+  material "S235 steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#33363a"
+  designation "Trzpień ustalający GN 617-5-AK-M10x1 (trzpień 5 mm, gałka 21 mm, z nakrętką)"
+  // rough: thread, pin, stroke, knob and total length are the maker's; the small steps between are guesses
+  param above = 5.5 mm in 3..6 mm "Gwint nad poprzeczką"
+  sketch thread_plan on xy(above) { rod = circle(d: 10 mm) - circle(d: 5.2 mm) }
+  thread_rod = extrude(thread_plan, 17 mm, down: true)
+  sketch hex_plan on thread_rod.end { hex = ngon(6, across: 12 mm) - circle(d: 5.2 mm) }
+  hex = extrude(hex_plan, 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pull = place(origin: [0, 0, above], z: [0, 0, -1], x: [1, 0, 0])
+  frame nut_above = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_below = place(origin: [0, 0, -4 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,15 +1,12 @@
 partdown 3
-part "Wkręt do drewna 4 x 25" {
+part "Śruba M4 stożkowa" {
   material "1018 steel"
   color "#aeb2b6"
   bought
-  designation "Wkręt do drewna 4 x 25 mm, łeb płaski od spodu, maks. 8 mm"
-  // Łeb i trzpień; gwint pominięty.
-  sketch section on xz {
-    half = path([0, -2.6 mm], line([2.2 mm, -2.6 mm]), arc([4 mm, -1 mm], radius: 2.2 mm, way: ccw), line([4 mm, 0]), line([2 mm, 0]), line([2 mm, 21 mm]), line([0, 25 mm]))
-  }
-  screw = revolve(section, axis: y)
-  sketch drive_plan on xy(-3 mm) { outline = rect(4 mm, 1 mm) + rect(1 mm, 4 mm) }
-  drive = cut(drive_plan, depth: 1.8 mm, from: -1.8 mm)
-  frame head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  designation "ISO 10642 M4 x {length:mm}, łeb stożkowy"
+  param length = 12 mm in 8..40 mm "Długość"
+  sketch half on xz { shape = polygon([[0, 0], [4 mm, 0], [2 mm, 2 mm], [2 mm, length], [0, length]]) }
+  body = revolve(half, axis: y)
+  socket = hole(body.bottom, at: [0, 0], d: 2.6 mm, depth: 1.5 mm)
+  frame head = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

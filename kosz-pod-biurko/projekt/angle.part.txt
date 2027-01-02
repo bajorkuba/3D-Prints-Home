@@ -1,0 +1,38 @@
+partdown 3
+part "Kątownik stalowy" {
+  material "S235JR" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#9aa1a8"
+  made by saw then drill
+  designation "Kątownik stalowy 50 x 50 x 4 mm, długość {length:mm}"
+  param length = 280 mm in 270..380 mm "Długość kątownika"
+  param leg = 50 mm in 50..60 mm "Ramię kątownika"
+  param t = 4 mm in 3..6 mm "Grubość kątownika"
+  param face_x = 117.7 mm in 100..200 mm "Lico dla prowadnicy, od środka"
+  let out = face_x + t
+  let screw_x = face_x - 17 mm
+  // why: the flat leg points in over the drawer, so no steel sticks out beside the front; its screws are reached before the drawer goes in
+  sketch section on xz(-40 mm - length) { shape = path([out, 0], line([out, -leg]), line([face_x, -leg]), line([face_x, -t - 6 mm]), arc([face_x - 6 mm, -t], radius: 6 mm, way: ccw), line([out - leg, -t]), line([out - leg, 0])) }
+  body = extrude(section, length)
+  // why: four screws near the front, where leaning on the open drawer pulls hardest
+  desk_holes = hole(body.top, at: [[screw_x, 52 mm], [screw_x, 70 mm], [screw_x, 88 mm], [screw_x, 112 mm], [screw_x, 150 mm], [screw_x, 215 mm], [screw_x, 308 mm]], d: 5.5 mm)
+  // why: 37, 165 and 261 mm from the slide's front are the maker's own hole positions
+  slide_holes = hole(body.right, at: [[62 mm, -34 mm], [190 mm, -34 mm], [286 mm, -34 mm]], d: 4.5 mm)
+  // why: no square steel corner is left where a hand can reach
+  low_corners = fillet(edges(near: [out - t / 2, 40 mm, -leg]) + edges(near: [out - t / 2, 40 mm + length, -leg]), 8 mm)
+  flat_corners = fillet(edges(near: [out - leg, 40 mm, -t / 2]) + edges(near: [out - leg, 40 mm + length, -t / 2]), 8 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame w0 = place(origin: [screw_x, 52 mm, -t], z: [0, 0, 1])
+  frame w1 = place(origin: [screw_x, 70 mm, -t], z: [0, 0, 1])
+  frame w2 = place(origin: [screw_x, 88 mm, -t], z: [0, 0, 1])
+  frame w3 = place(origin: [screw_x, 112 mm, -t], z: [0, 0, 1])
+  frame w4 = place(origin: [screw_x, 150 mm, -t], z: [0, 0, 1])
+  frame w5 = place(origin: [screw_x, 215 mm, -t], z: [0, 0, 1])
+  frame w6 = place(origin: [screw_x, 308 mm, -t], z: [0, 0, 1])
+  frame n0 = place(origin: [out, 62 mm, -34 mm], z: [1, 0, 0])
+  frame n1 = place(origin: [out, 190 mm, -34 mm], z: [1, 0, 0])
+  frame n2 = place(origin: [out, 286 mm, -34 mm], z: [1, 0, 0])
+  // Screw heads rest on the thin web of the slide
+  frame s0 = place(origin: [face_x - 3.2 mm, 62 mm, -34 mm], z: [1, 0, 0])
+  frame s1 = place(origin: [face_x - 3.2 mm, 190 mm, -34 mm], z: [1, 0, 0])
+  frame s2 = place(origin: [face_x - 3.2 mm, 286 mm, -34 mm], z: [1, 0, 0])
+}

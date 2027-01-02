@@ -5,28 +5,40 @@ part "Listwa DIGITUS DN-95418" {
   color "#b9bec4"
   designation "DIGITUS DN-95418, 10 cali 1U, 4 x Schuko, 254 x 45 x 45 mm"
 
-  // rough: the maker states only 254 x 45 x 45 mm. Body length, socket spacing, angles and cable exit are guesses.
+  // rough: the maker states only 254 x 45 x 45 mm and sockets turned 45 degrees. Body length, socket spacing, the ears' holes and place, and the cable's exit are guesses until it's measured.
   param body_l = 220 mm in 200..254 mm "Długość profilu"
   param size = 45 mm in 43..46 mm "Bok profilu"
   param pitch = 44 mm in 42..50 mm "Rozstaw gniazd"
+  param ear_x = 118.25 mm in 112..122 mm "Otwory uchwytów od środka"
+  param ear_pitch = 31.75 mm in 20..34 mm "Rozstaw otworów w pionie"
+  param face_y = 100 mm in 80..130 mm "Gniazda za frontem"
+  param mid_z = 63 mm in 50..80 mm "Środek listwy pod blatem"
 
-  sketch section on yz { box = rect(size, size, center: [-size / 2, 0], corner: 1.5 mm) }
+  // The aluminium profile, sockets toward the user
+  sketch section on yz { box = rect(size, size, center: [face_y + size / 2, -mid_z], corner: 1.5 mm) }
   box = extrude(section, body_l, both: true)
-  // Metal rack angles, at the maker's overall width of 254 mm.
-  sketch ear_plan on xz(size - 2 mm) {
-    ears = rect(254 mm, 43 mm) - rect(body_l - 1 mm, 60 mm) - repeat(slot(from: [-2 mm, 0], to: [2 mm, 0], width: 6.5 mm), at: [[-118.25 mm, -14 mm], [-118.25 mm, 14 mm], [118.25 mm, -14 mm], [118.25 mm, 14 mm]])
+  // Its own two rack angles, set at the back
+  sketch ear_plan on xz(-face_y - size + 2 mm) {
+    ears = rect(254 mm, 43 mm, center: [0, -mid_z]) - rect(body_l - 1 mm, 60 mm, center: [0, -mid_z]) - repeat(slot(from: [-2 mm, 0], to: [2 mm, 0], width: 6.5 mm), at: [[-ear_x, -mid_z - ear_pitch / 2], [-ear_x, -mid_z + ear_pitch / 2], [ear_x, -mid_z - ear_pitch / 2], [ear_x, -mid_z + ear_pitch / 2]])
   }
-  ears = extrude(ear_plan, 2 mm)
-  let centers = row(from: [-1.5 * pitch, 0], to: [1.5 * pitch, 0], count: 4)
+  ears = extrude(ear_plan, 2 mm, down: true)
+  let centers = row(from: [-1.5 * pitch, -mid_z], to: [1.5 * pitch, -mid_z], count: 4)
   sketch well_plan on box.front { round = repeat(circle(d: 39 mm), at: centers) }
   wells = cut(well_plan, depth: 17 mm)
-  pins = hole(wells.floor.near([-1.5 * pitch, -28 mm, 0]), at: [[-1.5 * pitch - 9.5 mm, 0], [-1.5 * pitch + 9.5 mm, 0], [-0.5 * pitch - 9.5 mm, 0], [-0.5 * pitch + 9.5 mm, 0], [0.5 * pitch - 9.5 mm, 0], [0.5 * pitch + 9.5 mm, 0], [1.5 * pitch - 9.5 mm, 0], [1.5 * pitch + 9.5 mm, 0]], d: 5 mm, depth: 10 mm)
+  // why: the maker shows the sockets turned 45 degrees
+  let s = 9.5 mm * sin(45 deg)
+  sketch pin_plan on xz(-face_y - 10 mm) { pins = repeat(circle(d: 5 mm, center: [-s, -s]) + circle(d: 5 mm, center: [s, s]), at: centers) }
+  pins = cut(pin_plan, depth: 17 mm)
   color wells.walls + wells.floor "#26282b"
-  color pins.wall + pins.floor "#101112"
-  // Cable gland, drawn at the right end.
-  sketch gland_plan on box.right { gland = circle(d: 13 mm, center: [-14 mm, 0]) }
-  gland = extrude(gland_plan, 14 mm)
+  color pins.walls + pins.floor "#101112"
+  // Cable gland. why: always the left end, away from the lock; if the lead leaves the other end, the strip goes in upside down
+  sketch gland_plan on yz(-body_l / 2) { gland = circle(d: 13 mm, center: [face_y + size / 2, -mid_z]) }
+  gland = extrude(gland_plan, 14 mm, down: true)
   color gland.sides + gland.end "#26282b"
 
-  frame back = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ear_rt = place(origin: [ear_x, face_y + size - 2 mm, -mid_z + ear_pitch / 2], z: [0, -1, 0], x: [1, 0, 0])
+  frame ear_rb = place(origin: [ear_x, face_y + size - 2 mm, -mid_z - ear_pitch / 2], z: [0, -1, 0], x: [1, 0, 0])
+  frame ear_lt = place(origin: [-ear_x, face_y + size - 2 mm, -mid_z + ear_pitch / 2], z: [0, -1, 0], x: [1, 0, 0])
+  frame ear_lb = place(origin: [-ear_x, face_y + size - 2 mm, -mid_z - ear_pitch / 2], z: [0, -1, 0], x: [1, 0, 0])
 }

@@ -1,0 +1,11 @@
+partdown 3
+part "Odbojnik gumowy" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#2b2d30"
+  bought
+  designation "Odbojnik gumowy samoprzylepny, miękki, średnica 12 mm, wysokość 6 mm"
+  sketch plan on xy { disc = circle(d: 12 mm) }
+  body = extrude(plan, 6 mm)
+  soft_rim = fillet(edges(body.top), 1.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

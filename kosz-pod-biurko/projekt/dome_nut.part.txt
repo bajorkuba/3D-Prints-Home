@@ -1,0 +1,13 @@
+partdown 3
+part "Nakrętka kołpakowa M4" {
+  material "1018 steel"
+  color "#aeb2b6"
+  bought
+  designation "DIN 1587 M4, nakrętka kołpakowa"
+  sketch plan on xy { outline = ngon(6, across: 7 mm) }
+  body = extrude(plan, 3.2 mm)
+  sketch cap_plan on xz { cap = path([0, 3 mm], line([3.25 mm, 3 mm]), line([3.25 mm, 4.8 mm]), arc([0, 8 mm], radius: 3.3 mm, way: ccw)) }
+  cap = revolve(cap_plan, axis: y)
+  bore = hole(body.bottom, at: [0, 0], d: 4.05 mm, depth: 5.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

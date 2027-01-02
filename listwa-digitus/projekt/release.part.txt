@@ -1,0 +1,20 @@
+partdown 3
+part "Czerwony uchwyt blokady" {
+  material "PETG"
+  color "#bc2726"
+  made by print(walls: 4, infill: 40, layer: 0.2 mm)
+  or made by print(process: "SLS"), material "PA12"
+  param knob_d = 21 mm in 18..26 mm "Średnica gałki"
+  param neck_d = 10 mm in 8..14 mm "Średnica szyjki"
+  // It slides on over the knob from the front; its roof rests on the knob and pulls it down
+  sketch round_plan on xy(3.2 mm) { outline = circle(d: knob_d + 13 mm) }
+  body = extrude(round_plan, 16 mm, down: true)
+  // why: a waist for two fingers
+  grip_rim = chamfer(edges(body.end, body.sides), 1.5 mm)
+  sketch room_plan on xy(0.2 mm) { room = circle(d: knob_d + 0.5 mm) + rect(knob_d - 0.7 mm, 30 mm, center: [0, 15 mm]) }
+  room = cut(room_plan, depth: 30 mm)
+  sketch neck_plan on xy { neck = circle(d: neck_d + 1 mm) + rect(neck_d + 1 mm, 30 mm, center: [0, 15 mm]) }
+  neck = cut(neck_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.start, at: [0, -knob_d / 2 - 4 mm])
+}

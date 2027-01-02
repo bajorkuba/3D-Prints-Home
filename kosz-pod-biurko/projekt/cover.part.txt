@@ -1,0 +1,29 @@
+partdown 3
+part "Osłona końca stali" {
+  material "PETG"
+  color "#1729ab"
+  made by print(walls: 5, infill: 60, layer: 0.2 mm)
+  or made by print(process: "SLS"), material "PA12"
+  param low = 62 mm in 58..70 mm "Wysokość osłony"
+  param out_x = 126 mm in 125..130 mm "Lico zewnętrzne, od środka"
+  // why: a blunt cheek stands beside the front and laps over the steel, so no hand meets the ends of the slide or the angle
+  sketch cheek_plan on yz(118.2 mm) { cheek = polygon([[6 mm, -low], [39.6 mm, -low], [39.6 mm, 0], [6 mm, 0]], corner: [8 mm, 0, 0, 0]) }
+  cheek = extrude(cheek_plan, out_x - 118.2 mm)
+  sketch lap_plan on yz(122.1 mm) { lap = polygon([[39 mm, -low], [52 mm, -low], [52 mm, 0], [39 mm, 0]], corner: [0, 8 mm, 0, 0]) }
+  lap = extrude(lap_plan, out_x - 122.1 mm)
+  // Flange for two screws into the desk; it lies over the slide
+  sketch flange_plan on xy(-6 mm) { flange = rect(60 mm, 14.1 mm, center: [90 mm, 32.55 mm], corner: 3 mm) + rect(20 mm, 14.1 mm, center: [112 mm, 32.55 mm]) }
+  flange = extrude(flange_plan, 6 mm)
+  // Seat for the rubber bumper that stops the drawer softly
+  sketch seat_plan on xy(-15 mm) { seat = rect(18 mm, 14.1 mm, center: [84.5 mm, 32.55 mm], corner: 2 mm) }
+  seat = extrude(seat_plan, 15 mm)
+  sketch bumper_plan on xz(-27 mm) { pocket = circle(d: 12.6 mm, center: [84.5 mm, -8 mm]) }
+  pocket = cut(bumper_plan, depth: 5 mm, from: -5 mm)
+  screws = hole(flange.start, at: [[68 mm, -32.5 mm], [101 mm, -32.5 mm]], d: 3.8 mm, countersink_d: 7.4 mm)
+  soft_front = fillet(edges(near: [out_x, 6 mm, -20 mm]), 3 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame c0 = place(origin: [68 mm, 32.5 mm, -6 mm], z: [0, 0, 1])
+  frame c1 = place(origin: [101 mm, 32.5 mm, -6 mm], z: [0, 0, 1])
+  frame rubber = place(origin: [84.5 mm, 27 mm, -8 mm], z: [0, -1, 0])
+  frame print_bed = place(origin: [95 mm, 30 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

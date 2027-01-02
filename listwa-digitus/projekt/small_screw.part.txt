@@ -1,0 +1,10 @@
+partdown 3
+part "Wkręt z łbem stożkowym" {
+  bought
+  material "Case-hardened steel" (density: 7850 kg/m3, modulus: 205 GPa, yield: 600 MPa)
+  color "#d4d8dc"
+  designation "Wkręt do płyty wiórowej 3,5 x 16 mm, łeb stożkowy"
+  sketch side on xz { half = polygon([[0, 0], [3.5 mm, 0], [1.7 mm, -1.9 mm], [1.7 mm, -13 mm], [0, -16 mm]]) }
+  body = revolve(side, axis: y)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

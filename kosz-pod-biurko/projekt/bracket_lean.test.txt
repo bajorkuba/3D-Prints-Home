@@ -1,0 +1,52 @@
+{
+ "title": "Narożnik pod dłonią",
+ "format": "5.163",
+ "target": 2,
+ "body": "corner_fr",
+ "inputs": [
+  "front.ymin - beam.ymin",
+  "corner_fr.t",
+  "corner_fr.length"
+ ],
+ "partMaterial": "S235JR",
+ "madeFor": {
+  "loads": "source=dbd4uhr2166136261;axis=z;parts=3iv3f,2,0 3wjl1,1,1 96pda,2,0 9nu77,2,0 by65e,4,0 czyni,16,2 e4c2i,1,0 fchqb,1,0 fhec9,1,0 gjc97,14,4 gzcab,10,2 lchb9,2,0 n6vmw,2,0 ppi0t,1,1 qqin7,1,1 rncw1,6,0 t3b50,2,1 tc0am,14,0 uzcx9,2,0 w6pbi,2,0 wi3sj,14,4;3wjl1:contact=-50,0,-50,-3 0,50,17,50 -15,15,-15,15;czyni:contact=-50,0,-8.8,-8.3,0,0 0,50,10,33,18,41 -15,15,-4,-4,4,4;gjc97:contact=-50,0,-46.5,-46.5,-18.5,-18.5,-39.5,-39.5,-11.5,-11.5 0,50,0,0,0,0,8,8,8,8 -15,15,-12.5,-12.5,5.5,5.5,-5.5,-5.5,12.5,12.5;gzcab:contact=-50,0,-7.2,-7.2,-4,-4 0,50,10,33,18,41 -15,15,-3.5,-3.5,3.5,3.5;ppi0t:contact=-50,0,-50,-9.5 0,50,0,23 -15,15,-3,15;qqin7:contact=-50,0,-50,0 0,50,0,0 -15,15,-15,15;t3b50:contact=-50,0,0,0 0,50,1,50 -15,15,-15,15;wi3sj:contact=-50,0,-45.8,-45.8,-17.8,-17.8,-40.2,-40.2,-12.2,-12.2 0,50,0,0,0,0,0,0,0,0 -15,15,-11.8,-11.8,6.2,6.2,-6.2,-6.2,11.8,11.8;czyni:material=1018 steel;gzcab:material=1018 steel;3wjl1:material=PETG;front.ymin - beam.ymin @ front.ymin:mm1:-291 beam.ymin:mm1:-34 @ front.ymin-beam.ymin=-257;corner_fr.t @ corner_fr.t:mm1:4 @ corner_fr.t=4;corner_fr.length @ corner_fr.length:mm1:30 @ corner_fr.length=30;fhec9:layout=5810,0,-101,251,1,50,50,30;qqin7:layout=23300,0,-101,-8,-19.3,50,50,30;ppi0t:layout=4210,0,-101,11.5,7,50,50,30;gjc97:layout=1680,126.9,-101,75.3,0.9,50,50,30;#=1xajo6y",
+  "touches": "0=1;0:czyni=1;0:gzcab=0.26;1=1;1:3wjl1=0.53;1:czyni=1;1:gzcab=0.26;2=1;2:ppi0t=0.5;2:gjc97=1",
+  "strength": "formed=;settings=1o5yncp;layers=;figures=3228409376;yield=235",
+  "answer": "source=d15xgiv92166136261;axis=z;solid=3101409976;strength=2506472245;up=[0,0,1];asked=3556772457;seconds=3",
+  "edges": "pvtnw3=x 3~3 -45.25~-12.75 near max:-12.75 max:-12.75,y -8~-8 0~4 near min:0 min:0,z 31~31 -11.25~11.25 near max:11.25 max:11.25"
+ },
+ "partBox": [
+  [-50,0,-15],
+  [0,50,15]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Śruba 1",
+   "faces": [
+    "side_bolts hole [-1,0,0] from [-4,11.75,-2.25] to [0,16.25,2.25] 0t7z-m3x4-279-ffau-@xdat"
+   ]
+  },
+  {
+   "name": "Śruba 2",
+   "faces": [
+    "side_bolts hole [-1,0,0] from [-4,34.75,-2.25] to [0,39.25,2.25] 0t7z-o4ff-279-3l73-@ljj2"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Dłoń przez front",
+   "faces": [
+    "face_bolts hole [0,1,0] from [-17.25,0,-11.25] to [-12.75,4,-6.75] 0t7z-em1k-279-uup4-tbgo-@n3dz",
+    "face_bolts hole [0,1,0] from [-17.25,0,6.75] to [-12.75,4,11.25] 0t7z-nsam-279-ased-5gxj-@dpao",
+    "face_bolts hole [0,1,0] from [-45.25,0,-11.25] to [-40.75,4,-6.75] 0t7z-lbb2-279-5gxj-ased-@okf9",
+    "face_bolts hole [0,1,0] from [-45.25,0,6.75] to [-40.75,4,11.25] 0t7z-c520-279-tbgo-uup4-@ni9a"
+   ],
+   "through": ["3 mm","-8 mm","31 mm"],
+   "force": [0,"-68 N","-200 N"]
+  }
+ ]
+}

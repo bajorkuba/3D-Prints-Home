@@ -1,0 +1,12 @@
+partdown 3
+part "Magnes frontu" {
+  bought
+  material "Neodymium" (density: 7500 kg/m3)
+  color "#c9ced3"
+  designation "Magnes neodymowy walcowy {d:mm} x {t:mm}"
+  param d = 12 mm in 10..15 mm "Średnica"
+  param t = 3 mm in 2..4 mm "Grubość"
+  sketch plan on xy { disc = circle(d: d) }
+  disc = extrude(plan, t, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

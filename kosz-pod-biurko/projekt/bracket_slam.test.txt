@@ -1,0 +1,54 @@
+{
+ "title": "Narożnik i uderzenie",
+ "format": "5.163",
+ "target": 2,
+ "body": "corner_br",
+ "inputs": [
+  "bin.mass",
+  "corner_br.t",
+  "corner_br.length"
+ ],
+ "partMaterial": "S235JR",
+ "madeFor": {
+  "loads": "source=dbd4uhr2166136261;axis=z;parts=3iv3f,2,0 3wjl1,1,1 96pda,2,0 9nu77,2,0 by65e,4,0 czyni,16,2 e4c2i,2,0 fchqb,1,0 fhec9,1,1 gjc97,14,2 gzcab,10,2 lchb9,2,0 n6vmw,2,0 ppi0t,1,0 qqin7,1,0 rncw1,6,0 t3b50,2,1 tc0am,14,0 uzcx9,2,0 w6pbi,1,0 wi3sj,14,2;3wjl1:contact=-50,0,-50,-3 0,50,18,50 -15,15,-15,15;czyni:contact=-50,0,-8.3,-8.3,0,0 0,50,10,33,18,41 -15,15,-4,-4,4,4;fhec9:contact=-50,0,-50,-10.2 0,50,4,24 -15,15,-15,15;gjc97:contact=-50,0,-46.5,-46.5,-39.5,-39.5 0,50,0,0,12,12 -15,15,-12.5,5.5,-5.5,12.5;gzcab:contact=-50,0,-7.2,-7.2,-4,-4 0,50,10,33,18,41 -15,15,-3.5,-3.5,3.5,3.5;t3b50:contact=-50,0,0,0 0,50,0,50 -15,15,-15,15;wi3sj:contact=-50,0,-45.8,-45.8,-40.2,-40.2 0,50,4,4,14,14 -15,15,-11.8,6.2,-6.2,11.8;czyni:material=1018 steel;gzcab:material=1018 steel;3wjl1:material=PETG;t3b50:material=S235JR;bin.mass @ bin.mass:g1:220.2144 @ bin.mass=220.2144;corner_br.t @ corner_br.t:mm1:4 @ corner_br.t=4;corner_br.length @ corner_br.length:mm1:30 @ corner_br.length=30;fhec9:layout=5810,0,-101,14,-1,50,50,30;3wjl1:layout=45100,0,-101,133,23,50,50,30;making=1hprs7i;weighed=165rd52,1pwshzv;#=14i3azu",
+  "touches": "0=1;0:czyni=1;0:gzcab=0.26;1=1;1:3wjl1=0.53;1:czyni=1;1:gzcab=0.26;2=1;2:t3b50=1;3=1;3:fhec9=1",
+  "strength": "formed=;settings=1o5yncp;layers=;figures=3228409376;yield=235",
+  "answer": "source=d15xgiv92166136261;axis=z;solid=985895684;strength=2506472245;up=[0,0,-1];asked=1786202998;seconds=4"
+ },
+ "partBox": [
+  [-50,0,-15],
+  [0,50,15]
+ ],
+ "partUp": [0,0,-1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Śruba 1",
+   "faces": [
+    "side_bolts hole [-1,0,0] from [-4,11.75,-2.25] to [0,16.25,2.25] 0t7z-m3x4-279-ffau-@xdat"
+   ]
+  },
+  {
+   "name": "Śruba 2",
+   "faces": [
+    "side_bolts hole [-1,0,0] from [-4,34.75,-2.25] to [0,39.25,2.25] 0t7z-o4ff-279-3l73-@ljj2"
+   ]
+  },
+  {
+   "name": "Płaskownik",
+   "faces": [
+    "body flat [1,0,0] from [0,0,-15] to [0,50,15] 0t7z-lpm3-97-@yq5h"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Pół rozpędzonego kosza",
+   "faces": [
+    "body flat [0,1,0] from [-50,4,-15] to [-10,4,15] 0t7z-m3x4-96-mvlj-@z0w1"
+   ],
+   "force": [0,"-325 N","-65 N"]
+  }
+ ]
+}

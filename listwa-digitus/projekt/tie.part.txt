@@ -1,0 +1,24 @@
+partdown 3
+part "Łącznik frontu i uchwyt" {
+  material "S235 steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#9aa0a6"
+  made by saw then drill
+  or made by laser
+  designation "Płaskownik stalowy 40 x 4 mm, odcinek {length:mm}"
+  param length = 200 mm in 150..200 mm "Długość"
+  param low_z = 89 mm in 80..110 mm "Dolna krawędź pod blatem"
+  let high = 35 mm - low_z
+  let low = 11 mm - low_z
+  // why: fingers pull on this steel edge, not on the print
+  sketch plan on xz(4 mm) { bar = rect(length, 40 mm, center: [0, 20 mm - low_z], corner: 3 mm) }
+  bar = extrude(plan, 4 mm, down: true)
+  grip_round = fillet(edges(bar.back, bar.bottom), 1.8 mm)
+  // Screws into the brass inserts of both halves
+  screws = hole(bar.back, at: [[-90 mm, 0, high], [-90 mm, 0, low], [-66 mm, 0, low], [-40 mm, 0, low], [-14 mm, 0, high], [-14 mm, 0, low], [14 mm, 0, high], [14 mm, 0, low], [40 mm, 0, low], [66 mm, 0, low], [90 mm, 0, high], [90 mm, 0, low]], d: 3.4 mm, countersink_d: 6.4 mm)
+  // why: the hinges are screwed to plastic, so this steel needs its own earth wire
+  earth_hole = hole(bar.front, at: [62 mm, 0, high], d: 4.5 mm, countersink_d: 8.4 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame heads = axis(screws, at: bar.back)
+  frame earth_head = axis(earth_hole, at: bar.front)
+  frame earth_nut = axis(earth_hole, at: bar.back)
+}

@@ -1,0 +1,24 @@
+partdown 3
+part "Blat biurka (Twój)" {
+  // context only: the person's own desk, not something to buy or make
+  material "Oak" (density: 700 kg/m3)
+  color "#c89a62"
+  bought
+  designation ""
+  // rough: the free depth is a guess until it's measured; the thickness must be at least 18 mm
+  param free_depth = 400 mm in 200..800 mm "Wolna głębokość pod blatem"
+  param thick = 28 mm in 18..50 mm "Grubość blatu"
+  param screw_x = 100.7 mm in 80..200 mm "Wkręty od środka"
+  sketch plan on xy { board = rect(560 mm, free_depth, center: [0, free_depth / 2], corner: 2 mm) }
+  board = extrude(plan, thick)
+  soft_edges = fillet(edges(board.top, board.sides), 2 mm)
+  // Pilot holes, so that the screws show how deep they reach
+  sketch pilot_plan on xy { pilots = repeat(circle(d: 3.4 mm), at: mirrored([[screw_x, 52 mm], [screw_x, 70 mm], [screw_x, 88 mm], [screw_x, 112 mm], [screw_x, 150 mm], [screw_x, 215 mm], [screw_x, 308 mm]], across: y)) }
+  pilots = cut(pilot_plan, depth: 16.5 mm, from: -16.5 mm)
+  sketch small_plan on xy { pilots = repeat(circle(d: 2.5 mm), at: mirrored([[68 mm, 32.5 mm], [101 mm, 32.5 mm]], across: y)) }
+  small_pilots = cut(small_plan, depth: 11 mm, from: -11 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame zero_l = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame track = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame track_l = place(origin: [0, 0, 0], z: [0, -1, 0], x: [-1, 0, 0])
+}

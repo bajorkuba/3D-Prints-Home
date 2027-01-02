@@ -1,0 +1,21 @@
+partdown 3
+part "Prowadnica KA 5632, profil szuflady" {
+  material "1018 steel"
+  color "#d2d6da"
+  bought
+  designation ""
+  // rough: outline and holes follow Hettich's drawing MS 10230; the thin profiles are simplified and the balls left out
+  param face_x = 117.7 mm in 100..200 mm "Lico kątownika, od środka"
+  param length = 298 mm in 240..500 mm "Długość"
+  let w = formula(u, is: face_x - u)
+  sketch section on xz(-23 mm - length) {
+    web = rect(1.2 mm, 27 mm, center: [w(12.1 mm), -34 mm])
+    roof = rect(6.2 mm, 1.2 mm, center: [w(9.6 mm), -21.1 mm])
+    sill = rect(6.2 mm, 1.2 mm, center: [w(9.6 mm), -46.9 mm])
+    shape = web + roof + sill
+  }
+  body = extrude(section, length)
+  holes = hole(body.left, at: [[-58 mm, -34 mm], [-300 mm, -34 mm]], d: 4.4 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame track = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

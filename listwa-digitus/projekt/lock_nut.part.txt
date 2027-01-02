@@ -1,0 +1,10 @@
+partdown 3
+part "Nakrętka M10 x 1" {
+  bought
+  material "8 steel" (density: 7850 kg/m3, modulus: 205 GPa, yield: 640 MPa)
+  color "#33363a"
+  designation "Nakrętka niska M10 x 1, klucz 17, wysokość 5 mm (jedna jest w komplecie z trzpieniem)"
+  sketch plan on xy { nut = ngon(6, across: 17 mm) - circle(d: 10 mm) }
+  nut = extrude(plan, 5 mm)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

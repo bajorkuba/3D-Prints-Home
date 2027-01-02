@@ -1,0 +1,81 @@
+partdown 3
+part "Szuflada niska górna" {
+  material "PETG"
+  color "#4ccbfe"
+  // why: the front prints as an upright wall in plain sight, so its layers are fine
+  made by print(walls: 2, infill: 15, layer: 0.2 mm)
+  or made by print(process: "SLS"), material "PA12"
+  param cell_w = 172.25 mm in 110..250 mm "Szerokość modułu"
+  param height = 93.7 mm in 26..125 mm "Wysokość szuflady"
+  param length = 185 mm in 110..230 mm "Długość szuflady"
+  param shell_wall = 2.4 mm in 2..4 mm "Ścianka obudowy"
+  param side = 1.8 mm in 1.6..3 mm "Grubość boków"
+  param base = 2 mm in 1.6..3 mm "Grubość dna"
+  param square = 5 mm in 4..8 mm "Bok kwadratu na froncie"
+  param pitch = 7 mm in 6..11 mm "Rozstaw kwadratów"
+  param relief = 1 mm in 0.6..1.4 mm "Wysokość kwadratów"
+  param barb = 2 mm in 1.2..2.2 mm "Ząb blokady wysuwu"
+  let left = shell_wall + 2.6 mm
+  let right = cell_w - shell_wall - 12.5 mm
+  let face_l = shell_wall + 1 mm
+  let face_r = cell_w - shell_wall - 1 mm
+  let centre = (left + right) / 2
+  // why: the sides of the squares lean 40 degrees, so their undersides print without supports
+  let foot = square + 2 * relief * tan(40 deg)
+  let face_w = face_r - face_l
+  let cols = floor((face_w - foot - 1.5 mm) / pitch) + 1
+  let rows = floor((height - foot - 1.5 mm) / pitch) + 1
+  let mid_x = (face_l + face_r) / 2
+  // why: pressing between the push spring in the middle and the latch on the right moves the drawer without twisting it
+  let key = 4
+  let key_x = mid_x + ((cols - 1) / 2 - 1 - (key - 1) / 2) * pitch
+  let key_row = floor((rows - key) * 0.35 + 0.5)
+  let key_z = height / 2 + (key_row + (key - 1) / 2 - (rows - 1) / 2) * pitch
+
+  // A plain front, set back by the height of the squares, so they end flush with the modules
+  sketch face_plan on xy {
+    block = rect(face_r - face_l, 5 mm - relief, center: [(face_l + face_r) / 2, (5 mm + relief) / 2], corner: 1 mm)
+  }
+  face = extrude(face_plan, height)
+  // The grid of small squares, and one large smooth square that shows where to press
+  sketch square_plan on xz(-relief) {
+    small = repeat(rect(foot, foot, corner: 1.2 mm), at: grid(center: [mid_x, height / 2], count: [cols, rows], step: [pitch, pitch]))
+    large = rect((key - 1) * pitch + foot, (key - 1) * pitch + foot, center: [key_x, key_z], corner: 1.2 mm)
+    squares = small + large
+  }
+  squares = extrude(square_plan, relief, draft: 40 deg)
+
+  // The tray itself, with a small closed pocket for the springy tongue
+  sketch box_plan on xy { all = rect(right - left, length - 4 mm, center: [centre, (length + 4 mm) / 2]) }
+  box = extrude(box_plan, height)
+  sketch room_plan on xy(height) {
+    room = rect(right - left - 2 * side, length - 5 mm - side, center: [centre, (length - side + 5 mm) / 2], corner: 2 mm)
+    pocket = rect(2 * side + 5.2 mm, 48 mm, center: [left + side + 2.6 mm, length - 39 mm])
+    inside = room - pocket
+  }
+  room = cut(room_plan, depth: height - base)
+
+  // The left side carries a springy tongue, free on all sides but its front end
+  sketch tongue_gap_plan on xy(height) {
+    gap = rect(5.2 mm, 41.6 mm, center: [left + side + 2.6 mm, length - 38.2 mm])
+    end_gap = rect(side + 2 mm, 1.6 mm, center: [left + side / 2, length - 18.2 mm])
+    cuts = gap + end_gap
+  }
+  tongue_gap = cut(tongue_gap_plan)
+  // Its barb stops the drawer; press the tongue inward to take the drawer out
+  sketch barb_plan on xy(6 mm) { tooth = polygon([[left + 1 mm, length - 27 mm], [left - barb, length - 27 mm], [left - barb, length - 25 mm], [left, length - 19 mm], [left + 1 mm, length - 19 mm]]) }
+  tooth = extrude(barb_plan, height - 6 mm)
+  tooth_slope = chamfer(edges(near: [left - barb, length - 26 mm, 6 mm]), 1.8 mm)
+
+  // Dovetail for the cam of the latch: the cam slides on from above
+  sketch cam_rail_plan on xy { rail = polygon([[right - 0.5 mm, length - 34.4 mm], [right, length - 34.4 mm], [right + 1.8 mm, length - 35.4 mm], [right + 1.8 mm, length - 25.4 mm], [right, length - 26.4 mm], [right - 0.5 mm, length - 26.4 mm]]) }
+  cam_rail = extrude(cam_rail_plan, 17.3 mm, from: 4.7 mm)
+  // Dovetail for the push spring on the back
+  sketch spring_rail_plan on xy { rail = polygon([[centre - 4 mm, length - 0.5 mm], [centre - 4 mm, length], [centre - 5 mm, length + 1.8 mm], [centre + 5 mm, length + 1.8 mm], [centre + 4 mm, length], [centre + 4 mm, length - 0.5 mm]]) }
+  spring_rail = extrude(spring_rail_plan, min(height, 40 mm))
+
+  frame runner = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame spring_seat = place(origin: [centre, length, 0], z: [0, 0, 1])
+  frame cam_seat = place(origin: [right, length - 15.9 mm, 15 mm], z: [1, 0, 0], x: [0, -1, 0])
+  frame print_bed = place(box.bottom, at: [0, 0])
+}

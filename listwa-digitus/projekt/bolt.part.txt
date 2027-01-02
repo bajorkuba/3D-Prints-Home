@@ -1,0 +1,18 @@
+partdown 3
+part "Śruba" {
+  bought
+  material "8.8 steel" (density: 7850 kg/m3, modulus: 205 GPa, yield: 640 MPa)
+  color "#d4d8dc"
+  designation "Śruba M{d:mm} x {length:mm}, łeb kulisty niski (ISO 7380)"
+  param d = 4 mm in 3..6 mm "Gwint"
+  param length = 10 mm in 6..80 mm "Długość"
+  // z = 0 is the underside of the head, and the shank goes down
+  sketch shank_plan on xy { shank = circle(d: d) }
+  shank = extrude(shank_plan, length, down: true)
+  sketch head_plan on xy { head = circle(d: 1.9 * d) }
+  head = extrude(head_plan, 0.55 * d)
+  dome = fillet(edges(head.end, head.sides), 0.3 * d)
+  sketch key_plan on head.end { key = ngon(6, across: 0.62 * d) }
+  key = cut(key_plan, depth: 0.3 * d)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

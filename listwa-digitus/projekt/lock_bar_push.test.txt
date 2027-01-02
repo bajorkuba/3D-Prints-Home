@@ -1,0 +1,51 @@
+{
+ "title": "Blokada: poprzeczka",
+ "format": "5.163",
+ "target": 2,
+ "maxDeflection": "0.8 mm",
+ "body": "lock_bar",
+ "inputs": [
+  "lock_bar.lock_x",
+  "lock_bar.length"
+ ],
+ "partMaterial": "S235 steel",
+ "madeFor": {
+  "loads": "source=dagacqe2166136261;axis=z;parts=34kmh,2,2 4iv5w,2,0 5rywu,2,0 6xz18,2,0 78has,1,0 8yrpj,1,1 96pda,2,0 by65e,4,0 fh292,4,0 fqqeb,29,0 gzcab,44,4 hcw2r,2,0 hivz9,1,0 hjj5v,1,1 jwy96,2,0 lj2ox,2,0 my38c,1,0 n9af7,2,0 p1txc,1,0 pdnpq,1,0 ptq6d,2,2 qqin7,2,0 r0wcs,1,0 rvfg0,1,0 skaq5,29,6 tc0am,12,0 u0zxw,1,1 x6cjd,1,0 xh38p,2,1 z1rmq,2,0;34kmh:contact=-136,136,74.2,74.2,93.8,93.8 -15,15,-8.5,-8.5,8.5,8.5 -4,0,-4,0,-4,0;8yrpj:contact=-136,136,73.5,94.5 -15,15,-10.5,10.5 -4,0,-4,0;gzcab:contact=-136,136,-129,-129,121,121,-121,-121,129,129 -15,15,-11.5,-11.5,4.5,4.5,-4.5,-4.5,11.5,11.5 -4,0,-4,-4,-4,-4,-4,-4,-4,-4;hjj5v:contact=-136,136,77.1,90.9 -15,15,-6,6 -4,0,-4,0;ptq6d:contact=-136,136,-136,111,-111,136 -15,15,-15,-15,15,15 -4,0,-4,-4,0,0;skaq5:contact=-136,136,-128.8,-128.8,-109.8,-91.8,121.2,121.2,-121.2,-121.2,-102.2,-84.2,128.8,128.8 -15,15,-11.8,-11.8,-9.8,-9.8,4.2,4.2,-4.2,-4.2,-2.2,-2.2,11.8,11.8 -4,0,-4,-4,-4,-4,-4,-4,0,0,0,0,0,0;u0zxw:contact=-136,136,-78,60 -15,15,3,15 -4,0,-4,0;xh38p:contact=-136,136,-112,-82 -15,15,-15,15 -4,0,-4,-4;ptq6d:material=S235 steel;skaq5:material=8.8 steel;gzcab:material=8 steel;lock_bar.lock_x @ lock_bar.lock_x:mm1:84 @ lock_bar.lock_x=84;lock_bar.length @ lock_bar.length:mm1:272 @ lock_bar.length=272;hjj5v:layout=305,0,84,0,-5.5,272,30,4;8yrpj:layout=1050,0,84,0,-14.5,272,30,4;34kmh:layout=667,4.5,84,0,-2,272,30,4;#=1wcgv3j",
+  "touches": "0=1;0:ptq6d=1;0:skaq5=1;0:gzcab=0.35;1=1;1:ptq6d=1;1:skaq5=1;1:gzcab=0.35;2=1;2:hjj5v=1;2:8yrpj=1;2:34kmh=0.69",
+  "strength": "formed=;settings=1o5yncp;layers=;figures=1780105837;yield=235",
+  "answer": "source=dagacqe2166136261;axis=z;solid=1316170424;strength=2506472245;up=[0,0,1];asked=1777226235;seconds=10",
+  "edges": "8a3b6h=x 84~84 78.9~89.1 middle min:78.9 max:89.1,y 0~0 -5.1~5.1 middle min:-5.1 max:5.1,z 8.5~8.5 -4~0 near max:0 max:0"
+ },
+ "partBox": [
+  [-136,-15,-4],
+  [136,15,0]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Śruby L",
+   "faces": [
+    "ends hole [0,0,-1] from [-127.25,-10.25,-4] to [-122.75,-5.75,0] 0t7z-lbb2-279-0nii-65j8-@c067",
+    "ends hole [0,0,-1] from [-127.25,5.75,-4] to [-122.75,10.25,0] 0t7z-bkrc-279-amcr-homn-@9pig"
+   ]
+  },
+  {
+   "name": "Śruby P",
+   "faces": [
+    "ends hole [0,0,-1] from [122.75,-10.25,-4] to [127.25,-5.75,0] 0t7z-em1k-279-homn-amcr-@0rgd",
+    "ends hole [0,0,-1] from [122.75,5.75,-4] to [127.25,10.25,0] 0t7z-seke-279-65j8-0nii-@fk7a"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Pchnięcie przy wpinaniu",
+   "faces": [
+    "lock_hole hole [0,0,-1] from [78.9,-5.1,-4] to [89.1,5.1,0] 0t7z-lpm3-123-@hsop"
+   ],
+   "through": ["84 mm",0,"8.5 mm"],
+   "force": [0,"200 N",0]
+  }
+ ]
+}

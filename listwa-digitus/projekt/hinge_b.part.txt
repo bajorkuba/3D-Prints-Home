@@ -1,0 +1,19 @@
+partdown 3
+part "Zawias, skrzydło frontu" {
+  bought
+  material "304 stainless"
+  color "#c9ced3"
+  designation ""
+  param x = 121 mm in 110..130 mm "Środek od osi"
+  param axis_z = 86 mm in 80..125 mm "Oś pod blatem"
+  sketch leaf_plan on xz(3 mm) { leaf = rect(30 mm, 15 mm, center: [x, -axis_z + 7.5 mm]) - rect(9 mm, 5 mm, center: [x, -axis_z]) }
+  leaf = extrude(leaf_plan, 1 mm)
+  sketch knuckle_plan on yz(x - 15 mm) { knuckle = circle(d: 4 mm, center: [-2 mm, -axis_z]) }
+  knuckle_1 = extrude(knuckle_plan, 10.5 mm)
+  sketch knuckle_plan_2 on yz(x + 4.5 mm) { knuckle = circle(d: 4 mm, center: [-2 mm, -axis_z]) }
+  knuckle_2 = extrude(knuckle_plan_2, 10.5 mm)
+  holes = hole(leaf.back, at: [[x - 8 mm, 0, 9 mm - axis_z], [x + 8 mm, 0, 9 mm - axis_z]], d: 3.6 mm, countersink_d: 5.5 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame axle = place(origin: [x, -2 mm, -axis_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame heads = axis(holes, at: leaf.back)
+}

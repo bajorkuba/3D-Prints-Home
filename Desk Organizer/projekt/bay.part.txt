@@ -1,7 +1,7 @@
 partdown 3
 part "Wnęka na urządzenie" {
   material "PETG"
-  color "#e9e3d6"
+  color "#1729ab"
   made by print(walls: 4, infill: 25, layer: 0.2 mm)
   or made by print(process: "SLS"), material "PA12"
   param width = 158 mm in 90..250 mm "Szerokość modułu"
@@ -17,19 +17,18 @@ part "Wnęka na urządzenie" {
   param rim_t = 1.2 mm in 0.8..2 mm "Grubość rantu"
   // rough: placed between the edge and the nearest plug as seen in a photo
   param screw_in = 5.5 mm in 4..16 mm "Śruba dociskowa od boku urządzenia"
-  // why: the flutes take 2 mm, so the front is thicker than they are deep
+  // why: the front braces the rims that hold the device, so it is twice as thick as the walls
+  param square = 5 mm in 4..8 mm "Bok otworu na ciepło"
+  param pitch = 7 mm in 6..11 mm "Rozstaw otworów"
   let plate = 5 mm
   let mid = width / 2
   let g = device_w / 2 + gap
   let d = device_d
   let win_top = wall + device_h + gap
-  // why: a whole number of flutes fits each module, so one always falls on the seam and the wave runs on
-  let step = width / 24
-  let flute_w = formula(k, is: 2.4 mm + 3 mm * sin(180 deg * k / 24))
-  let flute = formula(k, is: circle(r: 0.519 * flute_w(k), center: [step * k, -0.139 * flute_w(k)]))
-  let slit_low = win_top + 3 mm
-  let slit_high = height - wall - 2.1 mm
-  let slit = formula(k, is: rect(flute_w(k) - 1 mm, slit_high - slit_low, center: [step * k, (slit_low + slit_high) / 2], corner: 0.8 mm))
+  // why: a whole frame of at least 6 mm stays at the sides, since it carries the rims that lock the device
+  let cols = floor((width - 12 mm - square) / pitch) + 1
+  let rows = floor((height - wall - win_top - 2.9 mm - square) / pitch + 0.01) + 1
+  let vent_z = (win_top + 2.9 mm + height - wall) / 2
 
   // An open tube, so warm air and cables leave at the back
   sketch tube_plan on xz(-depth) {
@@ -47,15 +46,13 @@ part "Wnęka na urządzenie" {
   }
   front_plate = extrude(front_plan, plate)
 
-  // Flutes that swell and fade above the device; beside it the frame stays whole, since it carries the rims that lock the device
-  sketch flute_plan on xy(height) { flutes = flute(1) + flute(2) + flute(3) + flute(4) + flute(5) + flute(6) + flute(7) + flute(8) + flute(9) + flute(10) + flute(11) + flute(12) + flute(13) + flute(14) + flute(15) + flute(16) + flute(17) + flute(18) + flute(19) + flute(20) + flute(21) + flute(22) + flute(23) }
-  flutes = cut(flute_plan, depth: height - win_top)
-  // Half a fine flute on each side edge, so the seam to the next module lies in a groove
-  sketch seam_plan on xy { seams = circle(r: 0.519 * 1.8 mm, center: [0, -0.139 * 1.8 mm]) + circle(r: 0.519 * 1.8 mm, center: [width, -0.139 * 1.8 mm]) }
-  seam_flutes = cut(seam_plan)
-  // why: the heat leaves through slits in the flutes, in all at least as open as the pattern before this one
-  sketch slit_plan on xz { slits = slit(1) + slit(2) + slit(3) + slit(4) + slit(5) + slit(6) + slit(7) + slit(8) + slit(9) + slit(10) + slit(11) + slit(12) + slit(13) + slit(14) + slit(15) + slit(16) + slit(17) + slit(18) + slit(19) + slit(20) + slit(21) + slit(22) + slit(23) }
-  slits = cut(slit_plan, depth: plate)
+  // A slim bevel on each side edge, so small steps between modules and a squashed first layer don't show
+  let bevel = formula(x, s, is: polygon([[x - s * 1 mm, -1 mm], [x + s * 1.5 mm, -1 mm], [x - s * 1 mm, 1.5 mm]]))
+  sketch seam_plan on xy { seams = bevel(0, 1) + bevel(width, -1) }
+  seam_bevels = cut(seam_plan)
+  // why: the heat leaves through the same squares that stand out on the drawers
+  sketch vent_plan on xz { vents = repeat(rect(square, square, corner: 0.5 mm), at: grid(center: [mid, vent_z], count: [cols, rows], step: [pitch, pitch])) }
+  vents = cut(vent_plan, depth: plate)
 
   // Guides keep the device straight, and as high as the device they also brace the rims
   let guide = formula(s, is: polygon([[mid + s * (g + 2 mm), 1 mm], [mid + s * g, 1 mm], [mid + s * g, d], [mid + s * (g + 2 mm), d]]))

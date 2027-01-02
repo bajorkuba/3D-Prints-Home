@@ -1,0 +1,17 @@
+partdown 3
+part "Obejma kabla" {
+  bought
+  material "304 stainless"
+  color "#33363a"
+  designation "Obejma stalowa z gumą na przewód {cable:mm}, otwór na śrubę M5"
+  // rough: a usual rubber-lined P-clip; the lead's true diameter must be measured
+  param cable = 9 mm in 7..12 mm "Średnica przewodu"
+  // z = 0 lies on the steel; the lead runs along y
+  let r = cable / 2 + 2 mm
+  sketch side on xz { loop = circle(r: r, center: [11 mm + r, r]) + rect(14 mm + r, 2.4 mm, center: [4 mm + r / 2, 1.2 mm]) - circle(d: cable, center: [11 mm + r, r]) }
+  loop = extrude(side, 12 mm, both: true)
+  bolt_hole = hole(loop.top.near([0, 0, 2.4 mm]), at: [0, 0], d: 5.3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flat_head = place(origin: [0, 0, 3.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame head = place(origin: [0, 0, 2.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

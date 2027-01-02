@@ -1,7 +1,7 @@
 partdown 3
 part "Krzywka zatrzasku" {
   material "PETG"
-  color "#d9793f"
+  color "#e5322d"
   made by print(walls: 4, infill: 100)
   or made by print(process: "SLS"), material "PA12"
   param lane = 4.6 mm in 4.2..5 mm "Szerokość toru"

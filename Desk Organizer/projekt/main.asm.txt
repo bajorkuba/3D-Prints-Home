@@ -126,7 +126,7 @@ assembly "Organizer pod monitor" {
   joint tall_drawer_cam_on = fixed(tall_drawer.cam_seat, tall_drawer_cam.seat, same_way: true)
   joint tall_drawer_pin_in = fixed(tall.arm_seat, tall_drawer_pin.seat, same_way: true)
 
-  use upper_drawer = part("drawer.part", cell_w: drawer_w, height: low_h, length: drawer_depth - 12 mm)
+  use upper_drawer = part("drawer_upper.part", cell_w: drawer_w, height: low_h, length: drawer_depth - 12 mm)
   use upper_drawer_spring = part("spring.part", rise: shape, arm: spring_arm, height: 42 mm)
   use upper_drawer_cam = part("cam.part")
   use upper_drawer_pin = part("pin_arm.part")
@@ -135,7 +135,7 @@ assembly "Organizer pod monitor" {
   joint upper_drawer_cam_on = fixed(upper_drawer.cam_seat, upper_drawer_cam.seat, same_way: true)
   joint upper_drawer_pin_in = fixed(split.arm_seat_2, upper_drawer_pin.seat, same_way: true)
 
-  use lower_drawer = part("drawer.part", cell_w: drawer_w, height: low_h, length: drawer_depth - 12 mm)
+  use lower_drawer = part("drawer_lower.part", cell_w: drawer_w, height: low_h, length: drawer_depth - 12 mm)
   use lower_drawer_spring = part("spring.part", rise: shape, arm: spring_arm, height: 42 mm)
   use lower_drawer_cam = part("cam.part")
   use lower_drawer_pin = part("pin_arm.part")

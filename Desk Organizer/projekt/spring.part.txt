@@ -1,7 +1,7 @@
 partdown 3
 part "Sprężyna wypychająca" {
   material "PETG"
-  color "#d9793f"
+  color "#e5322d"
   made by print(walls: 4, infill: 100)
   warning "Drukuj tylko przy Podgląd = 0 w projekcie. Przy 1 sprężyna wychodzi płaska."
   or made by print(process: "SLS"), material "PA12"

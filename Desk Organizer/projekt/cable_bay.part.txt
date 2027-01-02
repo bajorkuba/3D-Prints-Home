@@ -1,7 +1,7 @@
 partdown 3
 part "Wnęka ładowarki z otworem" {
   material "PETG"
-  color "#e9e3d6"
+  color "#ed7334"
   made by print(walls: 4, infill: 25, layer: 0.2 mm)
   or made by print(process: "SLS"), material "PA12"
   param width = 122 mm in 90..250 mm "Szerokość modułu"
@@ -32,16 +32,17 @@ part "Wnęka ładowarki z otworem" {
   }
   tube = extrude(tube_plan, depth)
 
-  // why: the user passes cables here, so all above the device is open and a cover closes it; its slim frame has only the fine seam flutes, since it prints front down and stands on these edges
+  // why: the user passes cables here, so all above the device is open and a cover closes it; its slim frame stays plain, since it prints front down and stands on these edges
   sketch front_plan on xz(-plate) {
     low = rect(width - wall, win_top - wall / 2, center: [mid, (win_top + wall / 2) / 2])
     window = rect(2 * g, device_h + gap + 1 mm, center: [mid, wall + (device_h + gap + 1 mm) / 2])
     face = low - window
   }
   front_plate = extrude(front_plan, plate)
-  // Half a fine flute on each side edge, so the seam to the next module lies in a groove
-  sketch seam_plan on xy { seams = circle(r: 0.519 * 1.8 mm, center: [0, -0.139 * 1.8 mm]) + circle(r: 0.519 * 1.8 mm, center: [width, -0.139 * 1.8 mm]) }
-  seam_flutes = cut(seam_plan)
+  // A slim bevel on each side edge, so small steps between modules and a squashed first layer don't show
+  let bevel = formula(x, s, is: polygon([[x - s * 1 mm, -1 mm], [x + s * 1.5 mm, -1 mm], [x - s * 1 mm, 1.5 mm]]))
+  sketch seam_plan on xy { seams = bevel(0, 1) + bevel(width, -1) }
+  seam_bevels = cut(seam_plan)
   // Small stops keep the cover flush when it is pushed
   let stop = formula(s, is: polygon([[mid + s * (mid - wall + 0.5 mm), cover_t + 0.15 mm], [mid + s * (mid - wall - 1.4 mm), cover_t + 0.15 mm], [mid + s * (mid - wall - 1.4 mm), cover_t + 1.5 mm], [mid + s * (mid - wall + 0.5 mm), cover_t + 5 mm]]))
   sketch stop_plan on xy(height - 22 mm) { low_stops = stop(1) + stop(-1) }

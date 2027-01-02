@@ -1,0 +1,17 @@
+partdown 3
+part "Zaczep blokady" {
+  material "S235 steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#9aa0a6"
+  made by saw then drill
+  or made by laser
+  designation "Płaskownik stalowy 30 x 4 mm, odcinek {length:mm}"
+  param length = 54 mm in 44..70 mm "Długość"
+  param pin_d = 6 mm in 5.2..7 mm "Otwór na trzpień 5 mm"
+  // It lies flat under the desk, and the plunger snaps into it from below
+  sketch plan on xy { plate = rect(length, 30 mm) }
+  plate = extrude(plan, 4 mm, down: true)
+  pin_hole = hole(plate.bottom, at: [0, 0], d: pin_d)
+  screws = hole(plate.bottom, at: [[-20 mm, 0], [20 mm, 0]], d: 4 mm, countersink_d: 7.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(screws, at: plate.bottom)
+}

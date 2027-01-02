@@ -1,0 +1,61 @@
+partdown 3
+part "Koryto na kable" {
+  material "PETG"
+  color "#685bc7"
+  made by print(walls: 4, infill: 60, layer: 0.3 mm)
+  or made by print(process: "SLS"), material "PA12"
+  param half = 125 mm in 120..126 mm "Ścianka od środka"
+  param ear_x = 118.25 mm in 112..119 mm "Otwory listwy od środka"
+  param ear_z = 47.125 mm in 40..56 mm "Górne otwory listwy pod blatem"
+  param front_y = 154 mm in 140..190 mm "Początek za frontem"
+  param back_y = 285 mm in 270..295 mm "Koniec za frontem"
+  param hang_y = 265 mm in 250..290 mm "Kolumny za frontem"
+  param hang_x = 118.5 mm in 112..119 mm "Kolumny od środka"
+  param floor_z = 76.4 mm in 60..90 mm "Dno pod blatem"
+  param hang_z = 11 mm in 10..16 mm "Spód ramienia boku pod blatem"
+  let my = (front_y + back_y) / 2
+  let long = back_y - front_y
+  // A shallow tray behind the strip holds the loops of cables while the drawer moves. It's for cables only, not power bricks
+  sketch plan on xy(-floor_z) { floor = rect(2 * half, long, center: [0, my], corner: 4 mm) }
+  floor = extrude(plan, 4 mm)
+  // why: open at the back, since the mains lead slides in and out there
+  sketch wall_plan on xy(-floor_z) {
+    outer = rect(2 * half, long, center: [0, my], corner: 4 mm)
+    inner = rect(2 * half - 7 mm, long + 20 mm, center: [0, my + 13.5 mm], corner: 0.5 mm)
+    walls = outer - inner
+  }
+  walls = extrude(wall_plan, 20 mm)
+  // why: a soft inside corner, so that the layers at the foot of the wall don't split over the years
+  sketch front_foot on yz { wedge = polygon([[front_y + 3 mm, -floor_z + 3.5 mm], [front_y + 10.5 mm, -floor_z + 3.5 mm], [front_y + 10.5 mm, -floor_z + 4 mm], [front_y + 3.5 mm, -floor_z + 11 mm], [front_y + 3 mm, -floor_z + 11 mm]]) }
+  wall_foot = extrude(front_foot, 2 * half - 4 mm, both: true)
+  sketch side_foot on xz(-my) { wedge = repeat(polygon([[0, 0], [0, 7.5 mm], [0.5 mm, 7.5 mm], [7.5 mm, 0.5 mm], [7.5 mm, 0]]), at: [[3 mm - half, -floor_z + 3.5 mm]]) }
+  wall_foot_l = extrude(side_foot, long - 4 mm, both: true)
+  wall_foot_r = mirror(wall_foot_l, across: yz)
+  // Wide low ribs, with slopes that a cable slides over
+  sketch rib_plan on xy(-floor_z + 3.5 mm) { ribs = repeat(rect(2 * half - 8 mm, 15 mm), at: [[0, front_y + 22 mm], [0, my - 2 mm], [0, back_y - 20 mm]]) }
+  ribs = extrude(rib_plan, 4.5 mm, draft: 45 deg)
+  back_round = fillet(edges(floor.end, floor.back), 2 mm)
+  // Two columns hang the tray from the steel sides
+  sketch column_plan on xy(-floor_z) { columns = repeat(rect(13 mm, 15 mm, corner: 0.5 mm), at: [[-hang_x, hang_y], [hang_x, hang_y]]) }
+  columns = extrude(column_plan, floor_z - hang_z)
+  // Sloped feet spread each column's pull over more layers
+  sketch foot_plan on yz(-hang_x) { foot = polygon([[hang_y - 7 mm, -floor_z + 2 mm], [hang_y - 46 mm, -floor_z + 2 mm], [hang_y - 46 mm, -floor_z + 5 mm], [hang_y - 7.5 mm, -floor_z + 44 mm], [hang_y - 7 mm, -floor_z + 44 mm]]) }
+  foot_l = extrude(foot_plan, 13 mm, both: true)
+  foot_r = mirror(foot_l, across: yz)
+  // why: a steel screw runs the whole way through each column and holds the floor from below, so the layers are pressed together and never pulled apart
+  column_holes = hole(columns.end, at: [[-hang_x, hang_y], [hang_x, hang_y]], d: 4.6 mm)
+  // Air through the floor
+  sketch vent_plan on xy { vents = repeat(slot(from: [-16 mm, 0], to: [16 mm, 0], width: 7 mm), at: grid(center: [0, my], count: [4, 2], step: [50 mm, 44 mm])) }
+  vents = cut(vent_plan)
+  // why: the floor's front lies on the strip's two long lower screws, which are steel; these lugs only keep it from sliding or lifting
+  sketch lug_plan on xz(-front_y - 3.5 mm) { lugs = repeat(rect(24 mm, floor_z - ear_z + 13 mm, center: [0, (-floor_z - ear_z + 13 mm) / 2], corner: 4 mm), at: [[12 mm - half, 0], [half - 12 mm, 0]]) }
+  lugs = extrude(lug_plan, 3.5 mm)
+  sketch lug_slots on xz(-front_y - 6 mm) { slots = repeat(slot(from: [0, -0.8 mm], to: [0, 0.8 mm], width: 5.5 mm), at: [[-ear_x, -ear_z], [ear_x, -ear_z]]) }
+  lug_holes = cut(lug_slots, from: -8 mm, depth: 10 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_seats = place(origin: [-hang_x, hang_y, -floor_z], z: [0, 0, -1], x: [1, 0, 0])
+  frame nut_seats_2 = place(origin: [hang_x, hang_y, -floor_z], z: [0, 0, -1], x: [1, 0, 0])
+  frame lug_nut_r = place(origin: [ear_x, front_y + 3.5 mm, -ear_z], z: [0, 1, 0], x: [0, 0, 1])
+  frame lug_nut_l = place(origin: [-ear_x, front_y + 3.5 mm, -ear_z], z: [0, 1, 0], x: [0, 0, 1])
+  frame print_bed = place(floor.bottom, at: [0, front_y + 12 mm])
+}

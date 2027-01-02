@@ -1,0 +1,65 @@
+partdown 3
+part "Front, połówka" {
+  material "PETG"
+  color "#ed7334"
+  made by print(walls: 4, infill: 100, layer: 0.2 mm)
+  or made by print(process: "SLS"), material "PA12"
+  param half_w = 158.5 mm in 130..200 mm "Szerokość połówki"
+  param seam = 0.5 mm in 0.2..1 mm "Połowa szczeliny na środku"
+  param top_z = 3 mm in 2..8 mm "Szczelina pod blatem"
+  param height = 86 mm in 80..125 mm "Wysokość frontu"
+  param plate = 7 mm in 5..8 mm "Grubość frontu"
+  param grip_w = 206 mm in 80..210 mm "Szerokość wolnego miejsca na palce"
+  param hinge_x = 121 mm in 110..130 mm "Środek zawiasu"
+  param magnet_d = 12 mm in 10..15 mm "Średnica magnesu"
+  param magnet_t = 3 mm in 2..4 mm "Grubość magnesu"
+  let low = top_z + height
+  let cx = seam + half_w / 2
+  let cz = -top_z - height / 2
+
+  // The visible face lies on the print bed
+  sketch face_plan on xz(6 mm) { face = rect(half_w, height, center: [cx, cz], corner: 2 mm) }
+  face = extrude(face_plan, plate)
+  face_edge = chamfer(edges(face.end, face.sides), 0.4 mm)
+  // Raised squares, 5 mm wide every 7 mm and 1 mm proud, centred on the whole front
+  // why: no through holes here, since the sockets are right behind it
+  // why: the sides of the squares lean 40 degrees, as on the organizer, so their undersides print without supports
+  let foot = 5 mm + 2 * 1 mm * tan(40 deg)
+  sketch squares_plan on xz(6 mm + plate) { squares = repeat(rect(foot, foot, corner: 1 mm), at: grid(center: [3.5 mm + 10.5 * 7 mm, cz], count: [22, 12], step: [7 mm, 7 mm])) }
+  squares = extrude(squares_plan, 1 mm, draft: 40 deg)
+  sketch seam_plan on xz(6 mm + plate) { strip = rect(4 mm, height + 2 mm, center: [seam - 2 mm, cz]) }
+  seam_trim = cut(seam_plan, from: -2 mm, depth: 2 mm)
+  // A low rim stiffens the plate; it stops where fingers reach under
+  sketch rim_plan on xz(6 mm) {
+    ring = rect(half_w, height, center: [cx, cz], corner: 2 mm) - rect(half_w - 5 mm, height - 5 mm, center: [cx, cz], corner: 1 mm)
+    open = rect(grip_w, 8 mm, center: [0, -low])
+    hinge_room = rect(36 mm, 21 mm, center: [hinge_x, -low + 9 mm])
+    tie_room = rect(20 mm, 43 mm, center: [0, 23 mm - low])
+    rim = ring - open - hinge_room - tie_room
+  }
+  rim = extrude(rim_plan, 5 mm, down: true)
+  rim_slope = chamfer(edges(near: [1.5 mm, -1 mm, 44.5 mm - low]), 4.5 mm)
+  // why: this slope lets the top rim print without supports or a long bridge
+  sketch top_slope_plan on yz(seam + 2 mm) { slope = polygon([[-6.5 mm, -top_z - 7.9 mm], [-6 mm, -top_z - 7.5 mm], [-1 mm, -top_z - 2.5 mm], [-1 mm, -top_z - 2 mm], [-6.5 mm, -top_z - 2 mm]]) }
+  top_slope = extrude(top_slope_plan, half_w - 4 mm)
+  // This pad rests on the steel post, and holds a magnet
+  sketch pad_plan on xz(6 mm) { pad = rect(34 mm, low - 22 mm - 15 mm, center: [hinge_x + 2 mm, -(low - 22 mm + 15 mm) / 2], corner: 2 mm) }
+  pad = extrude(pad_plan, 6 mm, down: true)
+  pad_slope = chamfer(edges(pad.end, pad.bottom), 3.9 mm)
+  magnet = hole(pad.back, at: [hinge_x + 2 mm, 0, -24 mm], d: magnet_d + 0.3 mm, depth: magnet_t + 0.2 mm)
+  // Low pads for the hinge leaf and the steel tie bar
+  sketch low_plan on xz(6 mm) {
+    leaf = rect(34 mm, 22 mm, center: [hinge_x, -low + 11 mm], corner: 1 mm)
+    tie = rect(104 mm - seam, 45 mm, center: [(104 mm + seam) / 2, 22.5 mm - low], corner: 1 mm)
+  }
+  low_pads = extrude(low_plan, 2 mm, down: true)
+  // Holes for brass M3 inserts, set with a soldering iron
+  inserts = hole(low_pads.back.near([50 mm, -4 mm, 22 mm - low]), at: [[14 mm, 0, 35 mm - low], [14 mm, 0, 11 mm - low], [40 mm, 0, 11 mm - low], [66 mm, 0, 11 mm - low], [90 mm, 0, 35 mm - low], [90 mm, 0, 11 mm - low]], d: 4.1 mm, depth: 5.4 mm)
+  hinge_inserts = hole(low_pads.back.near([hinge_x, -4 mm, -low + 12 mm]), at: [[hinge_x - 8 mm, 0, 12 mm - low], [hinge_x + 8 mm, 0, 12 mm - low]], d: 4.1 mm, depth: 5.4 mm)
+
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame magnet_seat = place(origin: [hinge_x + 2 mm, -0.2 mm, -24 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame leaf_seats = axis(hinge_inserts, at: low_pads.back.near([hinge_x, -4 mm, -low + 12 mm]))
+  // why: standing on its lower edge, the squares and pads need no supports
+  frame print_bed = place(face.bottom, at: [cx, -8 mm])
+}

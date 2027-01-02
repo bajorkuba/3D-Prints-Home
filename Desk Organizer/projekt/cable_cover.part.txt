@@ -1,7 +1,7 @@
 partdown 3
 part "Zdejmowana pokrywa kabli" {
   material "PETG"
-  color "#e9e3d6"
+  color "#fff13f"
   made by print(walls: 3, infill: 30, layer: 0.2 mm)
   or made by print(process: "SLS"), material "PA12"
   param width = 117.2 mm in 85..245 mm "Szerokość otworu"
@@ -9,40 +9,37 @@ part "Zdejmowana pokrywa kabli" {
   param height = 59.9 mm in 40..90 mm "Wysokość otworu"
   param bump = 0.9 mm in 0.4..1.2 mm "Wysokość zaczepu"
   param plate = 5 mm in 3..7 mm "Grubość pokrywy"
+  param square = 5 mm in 4..8 mm "Bok otworu na ciepło"
+  param pitch = 7 mm in 6..11 mm "Rozstaw otworów"
   param rib = 6 mm in 2..8 mm "Wysokość żeber z tyłu"
   // why: a 0.6 nozzle needs more room around the cover than a fine one
   let half = width / 2 - 0.45 mm
   let low = 0.45 mm
   let high = height - 0.45 mm
   let click_z = height / 2
-  // why: the same rhythm as on the module, so its flutes line up with the seams beside it
-  let step = (width + 2 * shell_wall) / 18
-  let flute_w = formula(k, is: 2.4 mm + 3 mm * sin(180 deg * k / 18))
-  let flute = formula(k, is: circle(r: 0.519 * flute_w(k), center: [step * (k - 9), -0.139 * flute_w(k)]))
-  // Each slit is in two halves, with a tie between them at the height of the springy tongues
-  let slit_high = height - 3.9 mm
-  let tie = 3 mm
-  let upper = formula(k, is: rect(flute_w(k) - 1 mm, slit_high - click_z - tie / 2, center: [step * (k - 9), (slit_high + click_z + tie / 2) / 2], corner: 0.8 mm))
-  let lower = formula(k, from_z, is: rect(flute_w(k) - 1 mm, click_z - tie / 2 - from_z, center: [step * (k - 9), (click_z - tie / 2 + from_z) / 2], corner: 0.8 mm))
+  // Even numbers of squares, so the ribs behind lie on whole bars between them
+  let side_cols = floor((half - 2.5 mm - square / 2 - pitch / 2) / pitch) + 1
+  let side_rows = floor((high - click_z - 2 mm - square / 2 - pitch / 2) / pitch) + 1
+  let col = formula(k, is: (k - 0.5) * pitch)
+  let level = formula(k, is: click_z + (k - 0.5) * pitch)
+  let tie = pitch - square
 
   sketch face_plan on xz(-plate) { full = rect(2 * half, high - low, center: [0, (low + high) / 2], corner: 1.2 mm) }
   face = extrude(face_plan, plate)
-  // Flutes that swell towards the middle
-  sketch flute_plan on xy { flutes = flute(1) + flute(2) + flute(3) + flute(4) + flute(5) + flute(6) + flute(7) + flute(8) + flute(9) + flute(10) + flute(11) + flute(12) + flute(13) + flute(14) + flute(15) + flute(16) + flute(17) }
-  flutes = cut(flute_plan)
-  // A smooth border around the grip
-  sketch border_plan on xz(-plate) { border = slot(from: [-4.5 mm, 0], to: [4.5 mm, 0], width: 26 mm) & rect(60 mm, 40 mm, center: [0, 20 mm + low]) }
-  border = extrude(border_plan, plate)
-  // why: the heat of the charger leaves through slits in the flutes, in all at least as open as the pattern before this one
-  sketch slit_plan on xz {
-    high_slits = upper(1) + upper(2) + upper(3) + upper(4) + upper(5) + upper(6) + upper(7) + upper(8) + upper(9) + upper(10) + upper(11) + upper(12) + upper(13) + upper(14) + upper(15) + upper(16) + upper(17)
-    low_slits = lower(1, 5 mm) + lower(2, 5 mm) + lower(3, 5 mm) + lower(4, 5 mm) + lower(5, 5 mm) + lower(6, 5 mm) + lower(7, 16 mm) + lower(8, 16 mm) + lower(9, 16 mm) + lower(10, 16 mm) + lower(11, 16 mm) + lower(12, 5 mm) + lower(13, 5 mm) + lower(14, 5 mm) + lower(15, 5 mm) + lower(16, 5 mm) + lower(17, 5 mm)
+  // why: the heat of the charger leaves through the same squares that stand out on the drawers; the lowest rows leave a whole border around the grip
+  sketch vent_plan on xz {
+    one = rect(square, square, corner: 0.5 mm)
+    top_rows = repeat(one, at: grid(center: [0, (level(side_rows) + level(3 - side_rows)) / 2], count: [2 * side_cols, 2 * side_rows - 2], step: [pitch, pitch]))
+    second_right = repeat(one, at: row(from: [col(3), level(2 - side_rows)], to: [col(side_cols), level(2 - side_rows)], count: side_cols - 2))
+    second_left = repeat(one, at: row(from: [-col(3), level(2 - side_rows)], to: [-col(side_cols), level(2 - side_rows)], count: side_cols - 2))
+    low_right = repeat(one, at: row(from: [col(4), level(1 - side_rows)], to: [col(side_cols), level(1 - side_rows)], count: side_cols - 3))
+    low_left = repeat(one, at: row(from: [-col(4), level(1 - side_rows)], to: [-col(side_cols), level(1 - side_rows)], count: side_cols - 3))
   }
-  slits = cut(slit_plan, depth: plate)
-  // why: upright slats alone would bend under a push, so low ribs behind them carry it to the stops at the sides
+  vents = cut(vent_plan, depth: plate)
+  // why: the thin bars alone would bend under a push, so low ribs behind them carry it to the stops at the sides
   sketch rib_plan on xz(-plate - rib) {
     ring = slot(from: [-4.5 mm, 0], to: [4.5 mm, 0], width: 26 mm) & rect(60 mm, 40 mm, center: [0, 20 mm + low])
-    foot_bar = rect(2 * half - 7.3 mm, 4.5 mm, center: [0, low + 2.25 mm])
+    foot_bar = rect(2 * half - 7.3 mm, 2.4 mm, center: [0, low + 1.2 mm])
     tie_bar = rect(2 * half - 7.3 mm, tie, center: [0, click_z])
   }
   ribs = extrude(rib_plan, rib + 0.5 mm)

@@ -4,7 +4,7 @@
  "format": "4.163",
  "physics": 8,
  "result": "simulated",
- "about": "Naciśnij gładkie pole z prawej strony frontu: szuflada wyskoczy ok. 2 cm. Zatrzask działa tu w uproszczeniu.",
+ "about": "Naciśnij duży gładki kwadrat z prawej strony frontu: szuflada wyskoczy ok. 2 cm. Zatrzask działa tu w uproszczeniu.",
  "place": {
   "like": "desk",
   "wall": "320 mm",
@@ -1335,9 +1335,9 @@
      "for": "0.28 s",
      "push": [
       "tall_drawer",
-      "tall_drawer.right-8 mm",
+      "tall_drawer.key_x",
       0,
-      "tall_drawer.height/2"
+      "tall_drawer.key_z"
      ],
      "force": [
       0,
@@ -1379,9 +1379,9 @@
      "for": "0.28 s",
      "push": [
       "upper_drawer",
-      "upper_drawer.right-8 mm",
+      "upper_drawer.key_x",
       0,
-      "upper_drawer.height/2"
+      "upper_drawer.key_z"
      ],
      "force": [
       0,
@@ -1402,9 +1402,9 @@
      "for": "0.28 s",
      "push": [
       "lower_drawer",
-      "lower_drawer.right-8 mm",
+      "lower_drawer.key_x",
       0,
-      "lower_drawer.height/2"
+      "lower_drawer.key_z"
      ],
      "force": [
       0,

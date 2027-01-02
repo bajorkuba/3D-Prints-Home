@@ -1,7 +1,7 @@
 partdown 3
 part "Nakładka na śrubę dociskową" {
   material "PETG"
-  color "#d9793f"
+  color "#e5322d"
   made by print(walls: 4, infill: 100)
   or made by print(process: "SLS"), material "PA12"
   param across = 8 mm in 6..10 mm "Średnica"

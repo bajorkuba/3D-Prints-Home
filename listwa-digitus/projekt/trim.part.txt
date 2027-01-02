@@ -1,0 +1,12 @@
+partdown 3
+part "Osłona krawędzi" {
+  bought
+  material "EPDM" (density: 1200 kg/m3)
+  color "#33363a"
+  designation "Gumowy profil krawędziowy U na blachę 4 mm, odcinek {length:mm}"
+  param length = 138 mm in 60..160 mm "Długość"
+  // rough: a usual push-on edge trim
+  sketch section on yz { u = rect(13.5 mm, 7 mm, center: [-5.25 mm, 0], corner: 1 mm) - rect(13 mm, 4 mm, center: [-6.5 mm, 0]) }
+  u = extrude(section, length, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

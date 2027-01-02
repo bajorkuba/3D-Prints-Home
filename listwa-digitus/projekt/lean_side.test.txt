@@ -1,0 +1,49 @@
+{
+ "title": "Oparcie: bok",
+ "format": "5.163",
+ "target": 2,
+ "maxDeflection": "4 mm",
+ "body": "side_r",
+ "inputs": [
+  "side_r.length",
+  "side_r.axis_z",
+  "side_r.t",
+  "side_r.leg"
+ ],
+ "partMaterial": "S235 steel",
+ "madeFor": {
+  "loads": "source=dagacqe2166136261;axis=z;parts=34kmh,2,0 4iv5w,2,0 5rywu,2,0 6xz18,2,0 78has,1,0 8yrpj,1,0 96pda,2,0 by65e,4,0 eron7,1,1 fh292,4,2 fqqeb,29,4 gzcab,44,10 hcw2r,2,0 hivz9,1,0 hjj5v,1,0 jwy96,2,0 lj2ox,2,1 my38c,1,0 n9af7,2,0 p1txc,1,0 pdnpq,1,0 ptq6d,1,0 qqin7,2,0 r0wcs,1,0 rvfg0,1,1 skaq5,29,7 tc0am,12,0 u0zxw,1,0 x6cjd,1,1 xh38p,2,0 z1rmq,2,0;eron7:contact=111,141,111,136 0,330,300,330 -37,-7,-15,-11;fh292:contact=111,141,111,111,137,137 0,330,0,145,30,175 -37,-7,-37,-37,-15,-15;fqqeb:contact=111,141,125,125,125,125,141,141,141,141 0,330,5.2,20.2,150.2,165.2,12.8,27.8,157.8,172.8 -37,-7,-29.8,-29.8,-29.8,-29.8,-22.2,-22.2,-22.2,-22.2;gzcab:contact=111,141,121,126,132.2,137 0,330,5,130.2,137.8,326.5 -37,-7,-29.5,-25.7,-19.5,-15;lj2ox:contact=111,141,141,141 0,330,2,300 -37,-7,-37,-11;rvfg0:contact=111,141,111,125 0,330,154,285 -37,-7,-37,-11;skaq5:contact=111,141,114.7,121.2,121.2,121.2,121.2,130.4,130.4,122.3,128.8,128.8,128.8,128.8,141,141 0,330,7.2,23.2,33.2,261.2,275.2,303.2,319.2,14.8,30.8,40.8,268.8,282.8,310.8,326.8 -37,-7,-37,-29.8,-29.8,-23,-23,-23,-23,-22.2,-22.2,-7,-7,-7,-7,-7;x6cjd:contact=111,141,111,136 0,330,4,34 -37,-7,-15,-11;lj2ox:material=S235 steel;side_r.length @ side_r.length:mm1:330 @ side_r.length=330;side_r.axis_z @ side_r.axis_z:mm1:26 @ side_r.axis_z=26;side_r.t @ side_r.t:mm1:4 @ side_r.t=4;side_r.leg @ side_r.leg:mm1:30 @ side_r.leg=30;x6cjd:layout=8160,0,0,19,-13,30,330,30;skaq5:layout=5300,201.9,-4,255.6,-30.8,30,330,30;#=1yzu92r",
+  "touches": "0=1;0:lj2ox=1;1=1;1:x6cjd=0.43;1:skaq5=1",
+  "strength": "formed=;settings=1o5yncp;layers=;figures=1780105837;yield=235",
+  "answer": "source=dagacqe2166136261;axis=z;solid=1474426835;strength=2506472245;up=[0,0,1];asked=2276959689;seconds=3",
+  "edges": "1o1v07z=y 180~302 0~330 median min0:276.75 max1:173.2,z -37~-15 -37~-7 near min:-37 max:-7|slide_holes hole [-1,0,0] from [137,276.75,-28.25] to [141,281.25,-23.75] 0t7z-o4ff-279-i8ym-@epe5|post_holes concave [1,0,0] from [139.05,164.8,-30.2] to [141,173.2,-21.8] 0t7z-u0wb-79-i6l1-4quo-@f205"
+ },
+ "partBox": [
+  [111,0,-37],
+  [141,330,-7]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Prowadnica",
+   "faces": [
+    "angle flat [1,0,0] from [141,0,-37] to [141,330,-7] 0t7z-lpm3-97-@o229"
+   ],
+   "between": {
+    "y": ["180 mm","302 mm"],
+    "z": ["-37 mm","-15 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Oparcie",
+   "faces": [
+    "bar_holes hole [0,0,-1] from [122.75,8.75,-11] to [127.25,13.25,-7] 0t7z-lbb2-279-yw4h-s87b-@owhu",
+    "bar_holes hole [0,0,-1] from [122.75,24.75,-11] to [127.25,29.25,-7] 0t7z-nbtd-279-4kak-s87b-@j3o9"
+   ],
+   "force": [0,0,"-200 N"]
+  }
+ ]
+}

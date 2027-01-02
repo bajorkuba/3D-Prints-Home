@@ -1,7 +1,7 @@
 partdown 3
 part "Obudowa szuflady wysokiej" {
   material "PETG"
-  color "#e9e3d6"
+  color "#1729ab"
   made by print(walls: 2, infill: 15, layer: 0.3 mm)
   or made by print(process: "SLS"), material "PA12"
   param width = 172.25 mm in 90..250 mm "Szerokość modułu"
@@ -22,15 +22,10 @@ part "Obudowa szuflady wysokiej" {
     ring = (outer - low) + strips
   }
   box = extrude(ring_plan, depth)
-  // The flutes of the drawers run on over the front edges, and a fine one lies on each seam
-  let step = width / 26
-  let flute_w = formula(k, is: 5.4 mm * abs(sin(180 deg * (k - 23.25) / 26)) * (0.72 + 0.28 * abs(sin(180 deg * (k - 23.25) / 26))))
-  let flute = formula(k, is: circle(r: 0.519 * flute_w(k), center: [step * k, -0.139 * flute_w(k)]))
-  sketch flute_plan on xy {
-    seams = circle(r: 0.519 * 1.8 mm, center: [0, -0.139 * 1.8 mm]) + circle(r: 0.519 * 1.8 mm, center: [width, -0.139 * 1.8 mm])
-    flutes = flute(1) + flute(2) + flute(3) + flute(4) + flute(5) + flute(6) + flute(7) + flute(8) + flute(9) + flute(10) + flute(11) + flute(12) + flute(13) + flute(14) + flute(15) + flute(16) + flute(17) + flute(18) + flute(19) + flute(20)
-  }
-  flutes = cut(flute_plan)
+  // A slim bevel on each side edge, so small steps between modules and a squashed first layer don't show
+  let bevel = formula(x, s, is: polygon([[x - s * 1 mm, -1 mm], [x + s * 1.5 mm, -1 mm], [x - s * 1 mm, 1.5 mm]]))
+  sketch seam_plan on xy { seams = bevel(0, 1) + bevel(width, -1) }
+  seam_bevels = cut(seam_plan)
   sketch back_plan on xz(-depth) { wall_face = rect(width - wall, height - wall, center: [mid, height / 2]) }
   back_wall = extrude(back_plan, wall)
 

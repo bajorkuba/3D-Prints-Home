@@ -1,0 +1,11 @@
+partdown 3
+part "Podkładka szeroka M4" {
+  bought
+  material "304 stainless"
+  color "#c3c8cd"
+  designation "Podkładka szeroka M4 x 12 x 1 mm (DIN 9021)"
+  sketch plan on xy { ring = circle(d: 12 mm) - circle(d: 4.3 mm) }
+  ring = extrude(plan, 1 mm)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top = place(origin: [0, 0, 1 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

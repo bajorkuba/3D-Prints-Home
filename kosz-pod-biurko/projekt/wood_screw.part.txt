@@ -1,0 +1,13 @@
+partdown 3
+part "Wkręt do drewna 5 x 20" {
+  material "1018 steel"
+  color "#aeb2b6"
+  bought
+  designation "Wkręt do drewna 5 x 20 mm, łeb płaski od spodu (panhead)"
+  // Head and shank; the thread is left out
+  sketch half on xz { shape = path([0, -3 mm], line([3 mm, -3 mm]), arc([5 mm, -1 mm], radius: 2 mm, way: ccw), line([5 mm, 0]), line([2.3 mm, 0]), line([2.3 mm, 16.5 mm]), line([0, 20 mm])) }
+  body = revolve(half, axis: y)
+  sketch drive_plan on xy(-3 mm) { drive = rect(4.4 mm, 1 mm) + rect(1 mm, 4.4 mm) }
+  drive = cut(drive_plan, depth: 1.8 mm, from: -1.8 mm)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

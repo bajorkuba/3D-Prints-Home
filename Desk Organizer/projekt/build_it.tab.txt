@@ -19,35 +19,82 @@
  ],
  "buy": [
   {
-   "name": "Filament {material}, kremowy",
+   "name": "Filament SUNLU High Speed Matte PETG, Klein Blue",
    "parts": [
     "bay.part",
-    "cable_bay.part",
-    "cable_cover.part",
-    "panel_bay.part",
     "shell_tall.part",
-    "shell_split.part",
-    "carrier.part",
-    "duct_cap.part",
-    "duct_cap_2.part"
+    "duct_cap.part"
    ],
-   "note": "Około {parts.mass as mass} plus zapas na próby",
+   "note": "Około {parts.mass as mass} na moduł docka, obudowę wysokiej szuflady i lewą nakładkę",
    "inputs": [
     "material = PETG"
    ]
   },
   {
-   "name": "Filament {material}, szałwiowy",
+   "name": "Filament SUNLU High Speed Matte PETG, Lavender Purple",
+   "parts": [
+    "panel_bay.part",
+    "carrier.part",
+    "shell_split.part",
+    "duct_cap_2.part"
+   ],
+   "note": "Około {parts.mass as mass} na moduł i ramkę panelu, obudowę niskich szuflad i prawą nakładkę. Gdy brak tego koloru, weź SUNLU PETG 2.0 Lavender Purple",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Filament SUNLU High Speed Matte PETG, Sunny Orange",
+   "parts": [
+    "cable_bay.part"
+   ],
+   "note": "Około {parts.mass as mass} na moduł ładowarki",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Filament SUNLU High Speed Matte PETG, Yellow",
+   "parts": [
+    "cable_cover.part"
+   ],
+   "note": "Około {parts.mass as mass} na klapkę nad ładowarką",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Filament SUNLU High Speed Matte PETG, Mint Green",
    "parts": [
     "drawer.part"
    ],
-   "note": "Około {parts.mass as mass}, na trzy szuflady",
+   "note": "Około {parts.mass as mass} na wysoką szufladę",
    "inputs": [
     "material = PETG"
    ]
   },
   {
-   "name": "Filament {material}, pomarańczowy",
+   "name": "Filament SUNLU High Speed Matte PETG, Sky Blue",
+   "parts": [
+    "drawer_upper.part"
+   ],
+   "note": "Około {parts.mass as mass} na górną niską szufladę",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Filament SUNLU High Speed Matte PETG, Red",
+   "parts": [
+    "drawer_lower.part"
+   ],
+   "note": "Około {parts.mass as mass} na dolną niską szufladę",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Filament zwykły PETG, dowolny kolor",
    "parts": [
     "spring.part",
     "cam.part",
@@ -55,7 +102,7 @@
     "panel_key.part",
     "press_pad.part"
    ],
-   "note": "Około {parts.mass as mass} na zatrzaski, listwy panelu i nakładki śrub. Części nie widać z przodu, więc kolor dowolny.",
+   "note": "Około {parts.mass as mass} na zatrzaski, sprężyny, listwy panelu i nakładki śrub. Nie widać ich z przodu. Nie bierz matowego, bo te części się uginają.",
    "inputs": [
     "material = PETG"
    ]
@@ -100,7 +147,7 @@
    "steps": [
     {
      "title": "Wydrukuj najpierw jeden zatrzask",
-     "note": "Wszystkie pomarańczowe części drukuj dyszą 0,4 mm, są drobne i sprężyste.\nPołóż części tak, jak w pliku, bez podpór. Ramiona sprężyny mają być wygięte w łuk.\nUsuń nitki z toru krzywki.\nDrukuj po jednej sztuce. Resztę zrób po udanej próbie z szufladą.",
+     "note": "Sprężyny, krzywki, ramiona z trzpieniem, listwy panelu i nakładki śrub drukuj dyszą 0,4 mm ze zwykłego PETG. Są drobne i sprężyste.\nPołóż części tak, jak w pliku, bez podpór. Ramiona sprężyny mają być wygięte w łuk.\nUsuń nitki z toru krzywki.\nDrukuj po jednej sztuce. Resztę zrób po udanej próbie z szufladą.",
      "do": "printer_3d"
     }
    ]
@@ -108,7 +155,9 @@
   {
    "parts": [
     "shell_split.part",
-    "drawer.part"
+    "drawer.part",
+    "drawer_upper.part",
+    "drawer_lower.part"
    ],
    "inputs": [
     "method = print"
@@ -488,7 +537,7 @@
   },
   {
    "title": "Wsuń szuflady i sprawdź zatrzaski",
-   "note": "Wsuń każdą prosto, aż ząb z lewej przeskoczy za słupek.\nDociśnij gładkie pole z prawej: szuflada ma się zatrzasnąć, a po drugim naciśnięciu wysunąć.\nSprawdź to teraz, bo po montażu nie sięgniesz do tyłu.",
+   "note": "Wsuń każdą prosto, aż ząb z lewej przeskoczy za słupek.\nDociśnij gładki kwadrat z prawej: szuflada ma się zatrzasnąć, a po drugim naciśnięciu wysunąć.\nSprawdź to teraz, bo po montażu nie sięgniesz do tyłu.",
    "moves": [
     {
      "add": "tall_drawer",

@@ -1,8 +1,8 @@
 partdown 3
-part "Szuflada" {
+part "Szuflada wysoka" {
   material "PETG"
-  color "#8a9782"
-  // why: the fluted front prints as an upright wall in plain sight, so its layers are fine
+  color "#4ca98f"
+  // why: the front prints as an upright wall in plain sight, so its layers are fine
   made by print(walls: 2, infill: 15, layer: 0.2 mm)
   or made by print(process: "SLS"), material "PA12"
   param cell_w = 172.25 mm in 110..250 mm "Szerokość modułu"
@@ -11,25 +11,39 @@ part "Szuflada" {
   param shell_wall = 2.4 mm in 2..4 mm "Ścianka obudowy"
   param side = 1.8 mm in 1.6..3 mm "Grubość boków"
   param base = 2 mm in 1.6..3 mm "Grubość dna"
+  param square = 5 mm in 4..8 mm "Bok kwadratu na froncie"
+  param pitch = 7 mm in 6..11 mm "Rozstaw kwadratów"
+  param relief = 1 mm in 0.6..1.4 mm "Wysokość kwadratów"
   param barb = 2 mm in 1.2..2.2 mm "Ząb blokady wysuwu"
   let left = shell_wall + 2.6 mm
   let right = cell_w - shell_wall - 12.5 mm
   let face_l = shell_wall + 1 mm
   let face_r = cell_w - shell_wall - 1 mm
   let centre = (left + right) / 2
-  // The flutes swell and fade; the last ones are left out, so a smooth field shows where to press
-  let step = cell_w / 26
-  let flute_w = formula(k, is: 5.4 mm * abs(sin(180 deg * (k - 23.25) / 26)) * (0.72 + 0.28 * abs(sin(180 deg * (k - 23.25) / 26))))
-  let flute = formula(k, is: circle(r: 0.519 * flute_w(k), center: [step * k, -0.139 * flute_w(k)]))
+  // why: the sides of the squares lean 40 degrees, so their undersides print without supports
+  let foot = square + 2 * relief * tan(40 deg)
+  let face_w = face_r - face_l
+  let cols = floor((face_w - foot - 1.5 mm) / pitch) + 1
+  let rows = floor((height - foot - 1.5 mm) / pitch) + 1
+  let mid_x = (face_l + face_r) / 2
+  // why: pressing between the push spring in the middle and the latch on the right moves the drawer without twisting it
+  let key = 4
+  let key_x = mid_x + ((cols - 1) / 2 - 1 - (key - 1) / 2) * pitch
+  let key_row = floor((rows - key) * 0.35 + 0.5)
+  let key_z = height / 2 + (key_row + (key - 1) / 2 - (rows - 1) / 2) * pitch
 
-  // A plain front block that the flutes are cut into
+  // A plain front, set back by the height of the squares, so they end flush with the modules
   sketch face_plan on xy {
-    block = rect(face_r - face_l, 5 mm, center: [(face_l + face_r) / 2, 2.5 mm], corner: 1 mm)
+    block = rect(face_r - face_l, 5 mm - relief, center: [(face_l + face_r) / 2, (5 mm + relief) / 2], corner: 1 mm)
   }
   face = extrude(face_plan, height)
-  // Upright flutes print cleanly, since the drawer stands on its floor
-  sketch flute_plan on xy { flutes = flute(1) + flute(2) + flute(3) + flute(4) + flute(5) + flute(6) + flute(7) + flute(8) + flute(9) + flute(10) + flute(11) + flute(12) + flute(13) + flute(14) + flute(15) + flute(16) + flute(17) + flute(18) + flute(19) + flute(20) }
-  flutes = cut(flute_plan)
+  // The grid of small squares, and one large smooth square that shows where to press
+  sketch square_plan on xz(-relief) {
+    small = repeat(rect(foot, foot, corner: 1.2 mm), at: grid(center: [mid_x, height / 2], count: [cols, rows], step: [pitch, pitch]))
+    large = rect((key - 1) * pitch + foot, (key - 1) * pitch + foot, center: [key_x, key_z], corner: 1.2 mm)
+    squares = small + large
+  }
+  squares = extrude(square_plan, relief, draft: 40 deg)
 
   // The tray itself, with a small closed pocket for the springy tongue
   sketch box_plan on xy { all = rect(right - left, length - 4 mm, center: [centre, (length + 4 mm) / 2]) }

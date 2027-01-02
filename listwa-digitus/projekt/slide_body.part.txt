@@ -1,0 +1,17 @@
+partdown 3
+part "Prowadnica, listwa korpusu" {
+  bought
+  material "S235 steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#c9ced3"
+  designation "Prowadnica kulkowa Hettich KA 5632, 300 mm, pełny wysuw, 45 kg na parę, montaż boczny. Kup jedną parę"
+  // rough: outline from the maker's 46 x 12.7 mm; ball races and latches are left out
+  param side_x = 141 mm in 100..200 mm "Bok wózka od środka"
+  param room = 12.9 mm in 12.7..13.5 mm "Miejsce na prowadnicę"
+  param axis_z = 26 mm in 23..35 mm "Oś pod blatem"
+  let o = side_x + room
+  sketch section on xz(-2 mm) { c = polygon([[o, -axis_z - 23 mm], [o, -axis_z + 23 mm], [o - 9 mm, -axis_z + 23 mm], [o - 9 mm, -axis_z + 21.6 mm], [o - 1.4 mm, -axis_z + 21.6 mm], [o - 1.4 mm, -axis_z - 21.6 mm], [o - 9 mm, -axis_z - 21.6 mm], [o - 9 mm, -axis_z - 23 mm]]) }
+  rail = extrude(section, 298 mm, down: true)
+  holes = hole(rail.right, at: [[o, 37 mm, -axis_z], [o, 165 mm, -axis_z], [o, 261 mm, -axis_z]], d: 4.4 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seats = axis(holes, at: rail.left.near([o - 1.4 mm, 100 mm, -axis_z]))
+}

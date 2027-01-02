@@ -1,0 +1,21 @@
+partdown 3
+part "Narożnik tylny" {
+  material "S235JR" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#9aa1a8"
+  made by saw then drill
+  designation "Kątownik stalowy 50 x 50 x 4 mm, długość {length:mm}"
+  param length = 30 mm in 28..40 mm "Długość odcinka"
+  param t = 4 mm in 3..6 mm "Grubość kątownika"
+  // why: cut from the rest of the same bar, and drilled only near its tip, where a slam bends it least
+  sketch section on xy(-length / 2) { shape = path([0, 0], line([0, 50 mm]), line([-t, 50 mm]), line([-t, t + 6 mm]), arc([-t - 6 mm, t], radius: 6 mm, way: cw), line([-50 mm, t]), line([-50 mm, 0])) }
+  body = extrude(section, length)
+  side_bolts = hole(body.right, at: [[14 mm, 0], [37 mm, 0]], d: 4.5 mm)
+  face_bolts = hole(body.front, at: [[-43 mm, -9 mm], [-43 mm, 9 mm]], d: 4.5 mm)
+  corners = fillet(edges(near: [-50 mm, t / 2, length / 2]) + edges(near: [-50 mm, t / 2, -length / 2]) + edges(near: [-t / 2, 50 mm, length / 2]) + edges(near: [-t / 2, 50 mm, -length / 2]), 5 mm)
+  frame corner = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame n0 = place(origin: [-t, 14 mm, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame n1 = place(origin: [-t, 37 mm, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  // Outer face, for the back corners
+  frame e0 = place(origin: [-43 mm, 0, 9 mm], z: [0, -1, 0])
+  frame e1 = place(origin: [-43 mm, 0, -9 mm], z: [0, -1, 0])
+}

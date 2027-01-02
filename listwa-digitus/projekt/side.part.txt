@@ -1,0 +1,34 @@
+partdown 3
+part "Bok wózka" {
+  material "S235 steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#9aa0a6"
+  made by saw then drill
+  or made by laser
+  designation "Kątownik stalowy 30 x 30 x 4 mm, odcinek {length:mm}"
+  param length = 330 mm in 300..400 mm "Długość"
+  param leg = 30 mm in 30..40 mm "Szerokość ramienia"
+  param t = 4 mm in 3..4 mm "Grubość"
+  param side_x = 141 mm in 100..200 mm "Bok wózka od środka"
+  param top_z = 7 mm in 6..12 mm "Wierzch pod blatem"
+  param axis_z = 26 mm in 23..35 mm "Oś prowadnicy pod blatem"
+  param strip_back = 145 mm in 120..180 mm "Tył listwy za frontem"
+
+  // The slide screws to the hanging leg; the other leg points inward at the top and carries the cross bars
+  sketch section on xz { l = polygon([[side_x, -top_z], [side_x, -top_z - leg], [side_x - t, -top_z - leg], [side_x - t, -top_z - t], [side_x - leg, -top_z - t], [side_x - leg, -top_z]]) }
+  angle = extrude(section, length, down: true)
+  slide_holes = hole(angle.right, at: [[side_x, 37 mm, -axis_z], [side_x, 279 mm, -axis_z]], d: 4.5 mm)
+  // why: flat heads, since the slide covers them
+  post_holes = hole(angle.right, at: [[side_x, 9 mm, -26 mm], [side_x, 24 mm, -26 mm], [side_x, strip_back + 9 mm, -26 mm], [side_x, strip_back + 24 mm, -26 mm]], d: 4.5 mm, countersink_d: 8.4 mm)
+  bar_holes = hole(angle.top, at: [[side_x - 16 mm, 11 mm], [side_x - 16 mm, 27 mm], [side_x - 16 mm, length - 23 mm], [side_x - 16 mm, length - 7 mm]], d: 4.5 mm)
+
+  // The cable tray hangs here
+  tray_hole = hole(angle.top, at: [side_x - 22.5 mm, 265 mm], d: 4.5 mm)
+
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame zero_l = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame track = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame slide_nuts = axis(slide_holes, at: angle.left.near([side_x - t, 100 mm, -30 mm]))
+  frame post_heads = axis(post_holes, at: angle.right)
+  frame bar_heads = axis(bar_holes, at: angle.top)
+  frame tray_head = axis(tray_hole, at: angle.top)
+}

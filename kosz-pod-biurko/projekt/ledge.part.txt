@@ -1,0 +1,27 @@
+partdown 3
+part "Listwa z napisem" {
+  material "PETG"
+  color "#1729ab"
+  made by print(walls: 4, infill: 40, layer: 0.2 mm)
+  or made by print(process: "SLS"), material "PA12"
+  param half = 91.5 mm in 80..92 mm "Połowa długości listwy"
+  // Closes the gap behind the front and carries the front of the bin's rim on its slope
+  sketch section on yz(-half) { shape = polygon([[25.4 mm, -37 mm], [44 mm, -37 mm], [44 mm, -23 mm], [38 mm, -17 mm], [25.4 mm, -17 mm]]) }
+  body = extrude(section, 2 * half)
+  sketch pad_plan on xy(-37 mm) { pad = rect(97 mm, 6 mm, center: [0, 24 mm]) }
+  pad = extrude(pad_plan, 20 mm)
+  // Room for the heads of the screws that hold the front
+  sketch heads_plan on xz(-25.4 mm) { heads = repeat(rect(9 mm, 13 mm), at: [[86 mm, -25.5 mm], [58 mm, -25.5 mm], [-86 mm, -25.5 mm], [-58 mm, -25.5 mm]]) }
+  heads = cut(heads_plan, depth: 5 mm)
+  sketch screws_plan on xz(-20 mm) { screws = repeat(circle(d: 4.5 mm), at: [[35 mm, -28 mm], [-35 mm, -28 mm]]) }
+  screws = cut(screws_plan, depth: 30 mm)
+  sketch wells_plan on xz(-34 mm) { wells = repeat(circle(d: 8.6 mm), at: [[35 mm, -28 mm], [-35 mm, -28 mm]]) }
+  wells = cut(wells_plan, depth: 15 mm)
+  // why: this is read each time the drawer is open, before anything is thrown in
+  sketch note_plan on body.top { note = text("TYLKO ZIMNE ODPADY", height: 9 mm, font: bold, at: [0, 27 mm], align: center) }
+  note = cut(note_plan, depth: 0.6 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame s0 = place(origin: [35 mm, 34 mm, -28 mm], z: [0, 1, 0])
+  frame s1 = place(origin: [-35 mm, 34 mm, -28 mm], z: [0, 1, 0])
+  frame print_bed = place(origin: [0, 34 mm, -37 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

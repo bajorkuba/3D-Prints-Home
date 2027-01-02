@@ -1,0 +1,16 @@
+partdown 3
+part "Najazd blokady" {
+  material "PETG"
+  color "#685bc7"
+  made by print(walls: 3, infill: 60, layer: 0.2 mm)
+  or made by print(process: "SLS"), material "PA12"
+  param length = 54 mm in 44..70 mm "Długość"
+  param run = 18 mm in 14..30 mm "Długość najazdu"
+  // A slope that presses the plunger down, so that it finds its hole by itself
+  sketch side on yz { wedge = polygon([[0, 0], [run, 0], [run, -0.4 mm], [6 mm, -3.9 mm], [0, -3.9 mm]]) }
+  wedge = extrude(side, length, both: true)
+  screws = hole(wedge.bottom, at: [[-20 mm, -4 mm], [20 mm, -4 mm]], d: 4 mm, countersink_d: 7.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(screws, at: wedge.bottom)
+  frame print_bed = place(wedge.top, at: [0, run / 2])
+}

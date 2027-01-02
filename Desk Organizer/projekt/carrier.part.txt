@@ -1,12 +1,10 @@
 partdown 3
 part "Uchylna ramka panelu" {
   material "PETG"
-  color "#e9e3d6"
+  color "#685bc7"
   made by print(walls: 3, infill: 30, layer: 0.2 mm)
   or made by print(process: "SLS"), material "PA12"
   param width = 107.2 mm in 90..130 mm "Szerokość ramki"
-  // why: the module is this much wider; its width sets the rhythm of the flutes
-  param around = 6.8 mm in 4..12 mm "Moduł szerszy od ramki o"
   param height = 93.2 mm in 80..120 mm "Wysokość ramki"
   // rough: the outline comes from listings and the photo; the depth of the body is a guess
   param glass = 86 mm in 60..90 mm "Bok panelu"
@@ -31,12 +29,6 @@ part "Uchylna ramka panelu" {
   front = extrude(plate_plan, plate)
   // The top front edge is bevelled so that it clears the roof when the plate swings
   top_bevel = chamfer(edges(near: [0, -6 mm, top]), 1.5 mm)
-  // why: one flute on each side, in line with the other modules; a calm border keeps the thin rim over the glass whole
-  let step = (width + around) / 17
-  let flute_x = (width + around) / 2 - step
-  let flute_w = 2.4 mm + 3 mm * sin(180 deg / 17)
-  sketch flute_plan on xy { flutes = circle(r: 0.519 * flute_w, center: [flute_x, -6 mm -0.139 * flute_w]) + circle(r: 0.519 * flute_w, center: [-flute_x, -6 mm -0.139 * flute_w]) }
-  flutes = cut(flute_plan)
   // why: a thin rim over the black edge of the glass keeps the panel from falling out forwards; it goes in from behind
   sketch pocket_plan on xz(6 mm - rim) { pocket = rect(2 * half, 2 * half, center: [0, cz], corner: 4 mm) }
   pocket = cut(pocket_plan, depth: plate)

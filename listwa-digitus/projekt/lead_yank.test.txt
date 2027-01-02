@@ -1,0 +1,59 @@
+{
+ "title": "Przewód: wspornik",
+ "format": "5.163",
+ "target": 2,
+ "maxDeflection": "3 mm",
+ "body": "lock_bar",
+ "inputs": [
+  "lead_steel.drop",
+  "lock_bar.length"
+ ],
+ "partMaterial": "S235 steel",
+ "madeFor": {
+  "loads": "source=dagacqe2166136261;axis=z;parts=34kmh,2,2 4iv5w,2,0 5rywu,2,0 6xz18,2,0 78has,1,0 8yrpj,1,1 96pda,2,0 by65e,4,0 fh292,4,0 fqqeb,29,0 gzcab,44,4 hcw2r,2,0 hivz9,1,0 hjj5v,1,1 jwy96,2,0 lj2ox,2,0 my38c,1,0 n9af7,2,0 p1txc,1,0 pdnpq,1,0 ptq6d,2,2 qqin7,2,0 r0wcs,1,0 rvfg0,1,0 skaq5,29,6 tc0am,12,0 u0zxw,1,1 x6cjd,1,0 xh38p,2,1 z1rmq,2,0;34kmh:contact=-136,136,74.2,74.2,93.8,93.8 -15,15,-8.5,-8.5,8.5,8.5 -4,0,-4,0,-4,0;8yrpj:contact=-136,136,73.5,94.5 -15,15,-10.5,10.5 -4,0,-4,0;gzcab:contact=-136,136,-129,-129,121,121,-121,-121,129,129 -15,15,-11.5,-11.5,4.5,4.5,-4.5,-4.5,11.5,11.5 -4,0,-4,-4,-4,-4,-4,-4,-4,-4;hjj5v:contact=-136,136,77.1,90.9 -15,15,-6,6 -4,0,-4,0;ptq6d:contact=-136,136,-136,111,-111,136 -15,15,-15,-15,15,15 -4,0,-4,-4,0,0;skaq5:contact=-136,136,-128.8,-128.8,-109.8,-91.8,121.2,121.2,-121.2,-121.2,-102.2,-84.2,128.8,128.8 -15,15,-11.8,-11.8,-9.8,-9.8,4.2,4.2,-4.2,-4.2,-2.2,-2.2,11.8,11.8 -4,0,-4,-4,-4,-4,-4,-4,0,0,0,0,0,0;u0zxw:contact=-136,136,-78,60 -15,15,3,15 -4,0,-4,0;xh38p:contact=-136,136,-112,-82 -15,15,-15,15 -4,0,-4,-4;ptq6d:material=S235 steel;skaq5:material=8.8 steel;gzcab:material=8 steel;lead_steel.drop @ lead_steel.drop:mm1:31 @ lead_steel.drop=31;lock_bar.length @ lock_bar.length:mm1:272 @ lock_bar.length=272;xh38p:layout=5000,200.4,-15.8,173,-21.5,272,30,4;skaq5:layout=5300,201.9,-4,-59.4,-19.8,272,30,4;#=9lo170",
+  "touches": "0=1;0:ptq6d=1;0:skaq5=1;0:gzcab=0.35;1=1;1:ptq6d=1;1:skaq5=1;1:gzcab=0.35;2=1;2:xh38p=0.35;2:skaq5=1;3=1;3:xh38p=1",
+  "strength": "formed=;settings=1o5yncp;layers=;figures=1780105837;yield=235",
+  "answer": "source=dagacqe2166136261;axis=z;solid=1316170424;strength=2506472245;up=[0,0,1];asked=3118036058;seconds=7",
+  "edges": "1ezomnp=x -97~-97 -136~136 middle max0:-103.75 min1:-90.25,y 6~6 -15~13.5 near max:13.5 max0:-3.75,z -4~-4 -4~-4 near min:-4 min:-4|clip_holes hole [0,0,-1] from [-108.25,-8.25,-4] to [-103.75,-3.75,0] 0t7z-m3x4-279-sjdu-@f02r|clip_holes hole [0,0,-1] from [-90.25,-8.25,-4] to [-85.75,-3.75,0] 0t7z-s0yb-279-uzkt-@4u3g"
+ },
+ "partBox": [
+  [-136,-15,-4],
+  [136,15,0]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Śruby L",
+   "faces": [
+    "ends hole [0,0,-1] from [-127.25,-10.25,-4] to [-122.75,-5.75,0] 0t7z-lbb2-279-0nii-65j8-@c067",
+    "ends hole [0,0,-1] from [-127.25,5.75,-4] to [-122.75,10.25,0] 0t7z-bkrc-279-amcr-homn-@9pig"
+   ]
+  },
+  {
+   "name": "Śruby P",
+   "faces": [
+    "ends hole [0,0,-1] from [122.75,-10.25,-4] to [127.25,-5.75,0] 0t7z-em1k-279-homn-amcr-@0rgd",
+    "ends hole [0,0,-1] from [122.75,5.75,-4] to [127.25,10.25,0] 0t7z-seke-279-65j8-0nii-@fk7a"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Śruby wspornika",
+   "faces": [
+    "clip_holes hole [0,0,-1] from [-108.25,-8.25,-4] to [-103.75,-3.75,0] 0t7z-m3x4-279-sjdu-@f02r",
+    "clip_holes hole [0,0,-1] from [-90.25,-8.25,-4] to [-85.75,-3.75,0] 0t7z-s0yb-279-uzkt-@4u3g"
+   ],
+   "force": [0,"150 N","-422 N"]
+  },
+  {
+   "name": "Docisk wspornika",
+   "faces": [
+    "bar flat [0,0,-1] from [-136,-15,-4] to [136,13.5,-4] 0t7z-lpm3-98-@r9rl"
+   ],
+   "spot": ["-97 mm","6 mm","-4 mm"],
+   "force": [0,0,"422 N"]
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+partdown 3
+part "Wspornik przewodu" {
+  material "S235 steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#9aa0a6"
+  made by saw then drill
+  or made by laser
+  designation "Kątownik stalowy 50 x 50 x 5 mm, odcinek {length:mm}"
+  param length = 30 mm in 28..50 mm "Długość"
+  param pitch = 18 mm in 16..30 mm "Rozstaw otworów mocujących"
+  param mount_d = 4.5 mm in 4.5..5.5 mm "Otwory mocujące"
+  param near_y = 21 mm in 10..24 mm "Pierwszy otwór od ścianki"
+  param far_y = 21 mm in 18..40 mm "Drugi otwór od ścianki"
+  param drop = 31 mm in 20..43 mm "Otwór obejmy poniżej wierzchu"
+  // z = 0 lies under the steel bar or the desk, and the clip sits on the hanging leg's outer face, y = 0
+  sketch section on yz { l = polygon([[0, 0], [0, -50 mm], [-5 mm, -50 mm], [-5 mm, -5 mm], [-50 mm, -5 mm], [-50 mm, 0]]) }
+  angle = extrude(section, length, both: true)
+  mounts = hole(angle.top, at: [[-pitch / 2, -far_y], [pitch / 2, -near_y]], d: mount_d)
+  clip_hole = hole(angle.back.near([0, 0, -30 mm]), at: [0, 0, -drop], d: 5.5 mm)
+  // why: the lead runs past these corners
+  soft = fillet(edges(near: [-length / 2, -2.5 mm, -50 mm]) + edges(near: [length / 2, -2.5 mm, -50 mm]), 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame under = axis(mounts, at: angle.bottom.near([0, -24 mm, -5 mm]))
+  frame clip_seat = place(origin: [0, 0, -drop], z: [0, 1, 0], x: [0, 0, -1])
+  frame clip_nut = place(origin: [0, -5 mm, -drop], z: [0, -1, 0], x: [0, 0, 1])
+}

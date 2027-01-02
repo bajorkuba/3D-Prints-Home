@@ -1,0 +1,85 @@
+{
+ "title": "Oparcie: kątownik",
+ "format": "5.163",
+ "target": 2,
+ "maxDeflection": "2 mm",
+ "body": "angle_r",
+ "inputs": [
+  "angle_r.axis_z",
+  "angle_r.screw_x",
+  "angle_r.inner_x",
+  "abs(body_r.ymin - angle_r.ymin) < 3 mm"
+ ],
+ "partMaterial": "S235 steel",
+ "madeFor": {
+  "loads": "source=dagacqe2166136261;axis=z;parts=34kmh,2,0 4iv5w,2,0 5rywu,2,0 6xz18,2,0 78has,1,0 8yrpj,1,0 96pda,2,0 by65e,4,0 eron7,1,0 fh292,4,0 fqqeb,29,0 gzcab,44,3 hcw2r,2,0 hivz9,1,0 hjj5v,1,0 jwy96,2,1 lj2ox,2,0 my38c,1,0 n9af7,1,0 p1txc,1,0 pdnpq,1,0 ptq6d,2,0 qqin7,2,0 r0wcs,1,0 rvfg0,1,0 skaq5,29,3 tc0am,12,5 u0zxw,1,0 x6cjd,1,0 xh38p,2,0 z1rmq,2,0;gzcab:contact=153.9,203.9,158.9,158.9,158.9,163.9,163.9,163.9 1.5,301.5,33,161,257,41,169,265 -50,0,-29.5,-29.5,-29.5,-22.5,-22.5,-22.5;jwy96:contact=153.9,203.9,153.9,153.9 1.5,301.5,2,300 -50,0,-49,-3;skaq5:contact=153.9,203.9,153.9,153.9,153.9,164.5,164.5,164.5 1.5,301.5,33.2,161.2,257.2,40.8,168.8,264.8 -50,0,-29.8,-29.8,-29.8,-22.2,-22.2,-22.2;tc0am:contact=153.9,203.9,165.9,165.9,165.9,165.9,165.9,175.9,175.9,175.9,175.9,175.9 1.5,301.5,10,37,105,195,280,20,47,115,205,290 -50,0,-8.2,-8.2,-8.2,-8.2,-8.2,0,0,0,0,0;tc0am:material=Case-hardened steel;angle_r.axis_z @ angle_r.axis_z:mm1:26 @ angle_r.axis_z=26;angle_r.screw_x @ angle_r.screw_x:mm1:16 @ angle_r.screw_x=16;angle_r.inner_x @ angle_r.inner_x:mm1:153.9 @ angle_r.inner_x=153.9;abs(body_r.ymin - angle_r.ymin) < 3 mm @ body_r.ymin:mm1:2 angle_r.ymin:mm1:1.5 @ abs(body_r.ymin-angle_r.ymin) < 3=true;jwy96:layout=27400,149.4,0,151,-26,50,300,50;skaq5:layout=5300,201.9,-4,-34.4,-30.8,50,300,50;gzcab:layout=2560,201.8,-1.1,-98,-39.3,50,300,50;#=1e25bkn",
+  "touches": "0=1;0:tc0am=1;1=1;1:tc0am=1;2=1;2:tc0am=1;3=1;3:tc0am=1;4=1;4:tc0am=1;5=1;5:jwy96=0.32;5:skaq5=1;5:gzcab=0.29;6=1;6:jwy96=0.29;6:skaq5=1;6:gzcab=0.33;7=1;7:jwy96=0.3;7:skaq5=1;7:gzcab=0.32",
+  "strength": "formed=;settings=1o5yncp;layers=;figures=1780105837;yield=235",
+  "answer": "source=dagacqe2166136261;axis=z;solid=625124316;strength=2506472245;up=[0,0,1];asked=2654775229;seconds=10",
+  "edges": "noks20=x 147.5~147.5 153.9~158.9 near min:153.9 min:153.9,y 37~37 34.75~39.25 middle min:34.75 max:39.25,z -26~-26 -28.25~-23.75 middle min:-28.25 max:-23.75;lrnd3e=x 147.5~147.5 153.9~158.9 near min:153.9 min:153.9,y 165~165 162.75~167.25 middle min:162.75 max:167.25,z -26~-26 -28.25~-23.75 middle min:-28.25 max:-23.75;1xgcvb2=x 147.5~147.5 153.9~158.9 near min:153.9 min:153.9,y 261~261 258.75~263.25 middle min:258.75 max:263.25,z -26~-26 -28.25~-23.75 middle min:-28.25 max:-23.75"
+ },
+ "partBox": [
+  [153.9,1.5,-50],
+  [203.9,301.5,0]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Wkręt 1",
+   "faces": [
+    "desk_holes hole [0,0,-1] from [168.15,12.25,-5] to [173.65,17.75,0] 0t7z-k4dz-285-h66x-v3fr-@ki1s"
+   ]
+  },
+  {
+   "name": "Wkręt 2",
+   "faces": [
+    "desk_holes hole [0,0,-1] from [168.15,39.25,-5] to [173.65,44.75,0] 0t7z-mxic-285-mqb2-v3fr-@nbsn"
+   ]
+  },
+  {
+   "name": "Wkręt 3",
+   "faces": [
+    "desk_holes hole [0,0,-1] from [168.15,107.25,-5] to [173.65,112.75,0] 0t7z-8sm5-285-h66x-mgn7-@816m"
+   ]
+  },
+  {
+   "name": "Wkręt 4",
+   "faces": [
+    "desk_holes hole [0,0,-1] from [168.15,197.25,-5] to [173.65,202.75,0] 0t7z-s1d6-285-brh3-v3fr-@8hrp"
+   ]
+  },
+  {
+   "name": "Wkręt 5",
+   "faces": [
+    "desk_holes hole [0,0,-1] from [168.15,282.25,-5] to [173.65,287.75,0] 0t7z-q9qj-285-mgn7-v3fr-@b504"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Przednia śruba",
+   "faces": [
+    "slide_holes hole [1,0,0] from [153.9,34.75,-28.25] to [158.9,39.25,-23.75] 0t7z-kx01-314-dkdx-w0ko-@jyqe"
+   ],
+   "through": ["147.5 mm","37 mm","-26 mm"],
+   "force": [0,0,"-469 N"]
+  },
+  {
+   "name": "Środkowa śruba",
+   "faces": [
+    "slide_holes hole [1,0,0] from [153.9,162.75,-28.25] to [158.9,167.25,-23.75] 0t7z-nq4e-314-w0ko-i8ym-@epe5"
+   ],
+   "through": ["147.5 mm","165 mm","-26 mm"],
+   "force": [0,0,"-30 N"]
+  },
+  {
+   "name": "Tylna śruba",
+   "faces": [
+    "slide_holes hole [1,0,0] from [153.9,258.75,-28.25] to [158.9,263.25,-23.75] 0t7z-b6gb-314-dkdx-i8ym-@xn08"
+   ],
+   "through": ["147.5 mm","261 mm","-26 mm"],
+   "force": [0,0,"299 N"]
+  }
+ ]
+}

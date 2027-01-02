@@ -1,0 +1,67 @@
+{
+ "title": "Front: róg",
+ "format": "5.163",
+ "target": 2,
+ "maxDeflection": "4 mm",
+ "body": "front_r",
+ "inputs": [
+  "100 N * (front_r.hinge_x + 148 mm) / (2 * front_r.hinge_x)",
+  "front_r.plate",
+  "front_r.half_w",
+  "tie.length"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dagacqe2166136261;axis=z;parts=34kmh,2,0 4iv5w,2,0 5rywu,2,1 6xz18,2,1 78has,1,0 8yrpj,1,0 96pda,2,0 by65e,4,0 eron7,1,0 fh292,4,0 fqqeb,29,9 gzcab,44,1 hcw2r,2,1 hivz9,1,0 hjj5v,1,0 jwy96,2,0 lj2ox,2,0 my38c,1,0 n9af7,2,0 p1txc,1,0 pdnpq,1,0 ptq6d,2,0 qqin7,1,1 r0wcs,1,1 rvfg0,1,0 skaq5,29,0 tc0am,12,0 u0zxw,1,0 x6cjd,1,0 xh38p,2,0 z1rmq,2,0;5rywu:contact=0.5,159,117,129 -14,0,-3.2,-0.2 -89,-3,-30,-18;6xz18:contact=0.5,159,106,136 -14,0,-4,0 -89,-3,-88,-71;fqqeb:contact=0.5,159,11.2,65.7,71.6,131.8 -14,0,-9,-7.8,-0.7,0 -89,-3,-80.8,-72.7,-66.8,-50.2;gzcab:contact=0.5,159,58,66 -14,0,0,0 -89,-3,-57.5,-50.5;hcw2r:contact=0.5,159,106,136 -14,0,-4,0 -89,-3,-89,-84;qqin7:contact=0.5,159,0.5,0.5 -14,0,-14,0 -89,-3,-89,-3;r0wcs:contact=0.5,159,0.5,100 -14,0,-4,0 -89,-3,-89,-49;fqqeb:material=8.8 steel;100 N * (front_r.hinge_x + 148 mm) / (2 * front_r.hinge_x) @ front_r.hinge_x:mm1:121 @ 100*(front_r.hinge_x+148)/(2*front_r.hinge_x)=111.157;front_r.plate @ front_r.plate:mm1:7 @ front_r.plate=7;front_r.half_w @ front_r.half_w:mm1:158.5 @ front_r.half_w=158.5;tie.length @ tie.length:mm1:200 @ tie.length=200;r0wcs:layout=8000,0,0,-2,-69,158.5,14,86;fqqeb:layout=1980,111.6,2.1,-29.2,-94.8,158.5,14,86;#=1oqzff7",
+  "touches": "0=0.93;0:fqqeb=0.93;1=0;2=1;2:fqqeb=1",
+  "strength": "formed=",
+  "answer": "source=dagacqe2166136261;axis=z;solid=1013990610;strength=1316524995;up=[0,0,-1];asked=22979291;seconds=143",
+  "edges": "1oj5nnt=x 148~148 0.5~159 middle min0:155.5 min1:139,y -1~-1 -1~-1 near min:-1 min:-1,z -87.75~-87.75 -89~-3 middle min:-89 min2:-86.5|rim concave [0,1,0] from [155.5,-6,-86.5] to [156.5,-1,-85.5] 0t7z-rmna-157-pkrb-80bq-@qade|rim flat [-1,0,0] from [139,-6,-89] to [139,-1,-86.5] 0t7z-9ak9-100-1z36-ptqw-@telm|rim flat [0,0,1] from [139,-6,-86.5] to [155.5,-1,-86.5] 0t7z-ahhc-100-3lu7-@4jlb"
+ },
+ "partBox": [
+  [0.48,-14,-89],
+  [159,0,-3]
+ ],
+ "partUp": [0,0,-1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "allowances": [
+  {
+   "name": "matowy PETG, 30% mniej",
+   "strength": 0.7
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Łącznik stalowy",
+   "faces": [
+    "inserts hole [0,-1,0] from [11.95,-9.4,-56.05] to [16.05,-4,-51.95] 0t7z-ft6g-314-mgx8-9siy-@o99l",
+    "inserts hole [0,-1,0] from [11.95,-9.4,-80.05] to [16.05,-4,-75.95] 0t7z-kip0-314-ucdv-9siy-@t0pe",
+    "inserts hole [0,-1,0] from [37.95,-9.4,-80.05] to [42.05,-4,-75.95] 0t7z-c87e-314-2yvm-mgx8-@12wr",
+    "inserts hole [0,-1,0] from [63.95,-9.4,-80.05] to [68.05,-4,-75.95] 0t7z-vbsd-314-5o31-9siy-@cbtg",
+    "inserts hole [0,-1,0] from [87.95,-9.4,-56.05] to [92.05,-4,-51.95] 0t7z-swec-314-5o31-2yvm-@pos5",
+    "inserts hole [0,-1,0] from [87.95,-9.4,-80.05] to [92.05,-4,-75.95] 0t7z-742g-314-511q-2yvm-@dvpa"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Pociągnięcie za róg",
+   "faces": [
+    "top_slope flat [0,1,0] from [0.5,-1,-89] to [159,-1,-3] 0t7z-lpm3-5-@u0zg"
+   ],
+   "spot": ["148 mm","-1 mm","-87.75 mm"],
+   "force": [0,"-100 N",0],
+   "supports": false
+  },
+  {
+   "name": "Zawias",
+   "faces": [
+    "hinge_inserts hole [0,-1,0] from [110.95,-9.4,-79.05] to [115.05,-4,-74.95] 0t7z-m3x4-314-tj97-@gtrp",
+    "hinge_inserts hole [0,-1,0] from [126.95,-9.4,-79.05] to [131.05,-4,-74.95] 0t7z-s0yb-314-6pyw-@0ypq"
+   ],
+   "force": [0,"111.2 N",0],
+   "supports": false
+  }
+ ]
+}

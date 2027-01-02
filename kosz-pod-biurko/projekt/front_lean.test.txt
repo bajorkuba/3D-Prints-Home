@@ -1,0 +1,84 @@
+{
+ "title": "Oprzyj dłoń",
+ "format": "5.163",
+ "target": 2,
+ "body": "front",
+ "inputs": [
+  "front.width",
+  "abs(rail_r.ymin - front.ymin)"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dbd4uhr2166136261;axis=z;parts=3iv3f,2,0 3wjl1,1,0 96pda,2,0 9nu77,2,0 by65e,4,0 czyni,16,0 e4c2i,2,2 fchqb,1,0 fhec9,1,0 gjc97,14,10 gzcab,10,0 lchb9,2,0 n6vmw,2,0 ppi0t,1,1 rncw1,6,0 t3b50,2,2 tc0am,14,0 uzcx9,2,0 w6pbi,2,0 wi3sj,14,10;e4c2i:contact=-116,116,-101,51,-51,101 5,21,21,21,21,21 -103.5,-3,-49,-49,-19,-19;gjc97:contact=-116,116,-89.5,-3.5,3.5,89.5 5,21,13,13.2,21,21 -103.5,-3,-46.5,-36.3,-29.3,-21.5;ppi0t:contact=-116,116,-91.5,91.5 5,21,21,21 -103.5,-3,-37,-17;t3b50:contact=-116,116,-105,101,-101,105 5,21,21,21,21,21 -103.5,-3,-49,-49,-19,-19;wi3sj:contact=-116,116,-88.8,-2.8,2.8,88.8 5,21,11,11,21,21 -103.5,-3,-45.8,-35.6,-30,-22.2;gjc97:material=1018 steel;wi3sj:material=360 brass;e4c2i:material=S235JR;ppi0t:material=PETG;front.width @ front.width:mm1:232 @ front.width=232;abs(rail_r.ymin - front.ymin) @ rail_r.ymin:mm1:-274 front.ymin:mm1:-291 @ abs(rail_r.ymin-front.ymin)=17;t3b50:layout=17200,103,0,165,-34,232,16,100.5;#=vpg59a",
+  "touches": "0=1;0:gjc97=0.9;0:wi3sj=1;1=1;1:gjc97=0.9;1:wi3sj=1;2=1;2:e4c2i=1;2:ppi0t=0.56;3=1;3:e4c2i=1;3:ppi0t=0.56;4=0",
+  "strength": "formed=",
+  "answer": "source=dbd4uhr2166136261;axis=z;solid=2943292229;strength=2347631554;up=[0,0,1];asked=792339733;seconds=299",
+  "edges": "hnfomp=x 52~100 -105.17~105.17 median min0:83.2 max1:60.8,z -49~-19 -103.5~-3 middle min0:-27.8 max2:-40.2|inserts hole [0,1,0] from [83.2,10.5,-27.8] to [88.8,21,-22.2] 0t7z-0wve-314-pg5s-psjd-@n3jo|inserts hole [0,1,0] from [55.2,10.5,-45.8] to [60.8,21,-40.2] 0t7z-6zf6-314-psjd-ydxa-@vjtl|inserts hole [0,1,0] from [83.2,10.5,-45.8] to [88.8,21,-40.2] 0t7z-nibc-314-5rxz-sw8m-@zt6z;ikxatn=x -100~-52 -105.17~105.17 median max0:-83.2 min1:-60.8,z -49~-19 -103.5~-3 middle min0:-27.8 max2:-40.2|inserts hole [0,1,0] from [-88.8,10.5,-27.8] to [-83.2,21,-22.2] 0t7z-2oxe-314-weuv-0sru-@e4r4|inserts hole [0,1,0] from [-60.8,10.5,-45.8] to [-55.2,21,-40.2] 0t7z-gzvq-314-0sru-9f0r-@6ynp|inserts hole [0,1,0] from [-88.8,10.5,-45.8] to [-83.2,21,-40.2] 0t7z-padc-314-zkjo-i7l5-@1r3r;e69qr1=x 104~104 -116~116 near min0:106.59 min1:98.61,y 13~13 6~21 near min0:11.44 min2:13.52,z -3~-3 -3~-3 near min:-3 min:-3|slab flat [0.71,0.71,0] from [106.59,11.44,-103.5] to [115.56,20.41,-3] 0t7z-lpm3-141-@p4ce|warn flat [-1,0,0] from [98.61,10.5,-3.6] to [98.61,13.52,-3] 0t7z-bpib-100-2pv4-g1kd-@flg0|warn concave [0,0,-1] from [98.48,13.52,-3.6] to [98.61,14.39,-3] 0t7z-3o4x-101-49ax-4mcv-@flg0"
+ },
+ "partBox": [
+  [-116,5,-103.5],
+  [116,21,-3]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "60 s",
+ "allowances": [
+  {
+   "name": "Słabszy, matowy PETG (założenie)",
+   "strength": 0.7,
+   "stiffness": 0.9
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Wkładki prawe",
+   "faces": [
+    "inserts hole [0,1,0] from [83.2,10.5,-27.8] to [88.8,21,-22.2] 0t7z-0wve-314-pg5s-psjd-@n3jo",
+    "inserts hole [0,1,0] from [83.2,10.5,-45.8] to [88.8,21,-40.2] 0t7z-nibc-314-5rxz-sw8m-@zt6z",
+    "inserts hole [0,1,0] from [55.2,10.5,-27.8] to [60.8,21,-22.2] 0t7z-b78g-314-sw8m-ydxa-@gre2",
+    "inserts hole [0,1,0] from [55.2,10.5,-45.8] to [60.8,21,-40.2] 0t7z-6zf6-314-psjd-ydxa-@vjtl"
+   ]
+  },
+  {
+   "name": "Wkładki lewe",
+   "faces": [
+    "inserts hole [0,1,0] from [-88.8,10.5,-27.8] to [-83.2,21,-22.2] 0t7z-2oxe-314-weuv-0sru-@e4r4",
+    "inserts hole [0,1,0] from [-88.8,10.5,-45.8] to [-83.2,21,-40.2] 0t7z-padc-314-zkjo-i7l5-@1r3r",
+    "inserts hole [0,1,0] from [-60.8,10.5,-27.8] to [-55.2,21,-22.2] 0t7z-nxd8-314-i7l5-9f0r-@8vva",
+    "inserts hole [0,1,0] from [-60.8,10.5,-45.8] to [-55.2,21,-40.2] 0t7z-gzvq-314-0sru-9f0r-@6ynp"
+   ]
+  },
+  {
+   "name": "Stal z prawej",
+   "faces": [
+    "slab flat [0,1,0] from [-105.17,21,-103.5] to [105.17,21,-3] 0t7z-lpm3-89-@4akd"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["52 mm","100 mm"],
+    "z": ["-49 mm","-19 mm"]
+   }
+  },
+  {
+   "name": "Stal z lewej",
+   "faces": [
+    "slab flat [0,1,0] from [-105.17,21,-103.5] to [105.17,21,-3] 0t7z-lpm3-89-@4akd"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["-100 mm","-52 mm"],
+    "z": ["-49 mm","-19 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Dłoń na rogu",
+   "faces": [
+    "slab flat [0,0,1] from [-116,6,-3] to [116,21,-3] 0t7z-bk7m-79-uprp-gv2r-@yjwq"
+   ],
+   "spot": ["104 mm","13 mm","-3 mm"],
+   "force": [0,"-68 N","-200 N"]
+  }
+ ]
+}

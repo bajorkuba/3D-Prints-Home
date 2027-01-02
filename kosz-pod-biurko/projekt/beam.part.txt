@@ -1,0 +1,24 @@
+partdown 3
+part "Belka tylna" {
+  material "PETG"
+  color "#1729ab"
+  made by print(walls: 6, infill: 100, layer: 0.3 mm)
+  or made by print(process: "SLS"), material "PA12"
+  param half = 90.8 mm in 80..90.9 mm "Połowa długości belki"
+  // The slope at the top carries the back of the bin's rim
+  sketch section on yz(-half) { shape = polygon([[262 mm, -49 mm], [282 mm, -49 mm], [282 mm, -17 mm], [268 mm, -17 mm], [262 mm, -23 mm]]) }
+  body = extrude(section, 2 * half)
+  // why: the steel corners stand right behind it and take the push of a full bin; the screws only keep it in place
+  // Holes for brass M4 inserts, pressed in with a soldering iron
+  sketch inserts_plan on xz(-271.5 mm) { inserts = repeat(circle(d: 5.6 mm), at: [[58 mm, -43 mm], [58 mm, -25 mm], [-58 mm, -43 mm], [-58 mm, -25 mm]]) }
+  inserts = cut(inserts_plan, depth: 20 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame zero_l = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame track = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame i0 = place(origin: [58 mm, 282 mm, -43 mm], z: [0, 1, 0])
+  frame i1 = place(origin: [58 mm, 282 mm, -25 mm], z: [0, 1, 0])
+  frame i2 = place(origin: [-58 mm, 282 mm, -43 mm], z: [0, 1, 0])
+  frame i3 = place(origin: [-58 mm, 282 mm, -25 mm], z: [0, 1, 0])
+  // why: standing on its lower edge, its lines run along it and take the push of a full bin
+  frame print_bed = place(origin: [0, 272 mm, -49 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

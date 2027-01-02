@@ -1,0 +1,16 @@
+partdown 3
+part "Prowadnica, listwa wózka" {
+  bought
+  material "S235 steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#c9ced3"
+  designation ""
+  param side_x = 141 mm in 100..200 mm "Bok wózka od środka"
+  param axis_z = 26 mm in 23..35 mm "Oś pod blatem"
+  let o = side_x
+  sketch section on xz(-2 mm) { c = polygon([[o, -axis_z - 15 mm], [o, -axis_z + 15 mm], [o + 4.8 mm, -axis_z + 15 mm], [o + 4.8 mm, -axis_z + 13.6 mm], [o + 1.4 mm, -axis_z + 13.6 mm], [o + 1.4 mm, -axis_z - 13.6 mm], [o + 4.8 mm, -axis_z - 13.6 mm], [o + 4.8 mm, -axis_z - 15 mm]]) }
+  rail = extrude(section, 298 mm, down: true)
+  // why: Hettich's drawing puts the KA 5632/300 drawer holes 37 and 279 mm behind the drawer's front edge
+  holes = hole(rail.left, at: [[o, 37 mm, -axis_z], [o, 279 mm, -axis_z]], d: 4.4 mm)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seats = axis(holes, at: rail.right.near([o + 1.4 mm, 100 mm, -axis_z]))
+}

@@ -1,0 +1,29 @@
+partdown 3
+part "Kątownik pod blat" {
+  material "S235 steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#9aa0a6"
+  made by saw then drill
+  or made by laser
+  designation "Kątownik stalowy 50 x 50 x 5 mm, odcinek {length:mm}"
+  param length = 300 mm in 250..400 mm "Długość"
+  param leg = 50 mm in 45..60 mm "Szerokość ramienia"
+  param t = 5 mm in 4..6 mm "Grubość"
+  param inner_x = 153.9 mm in 120..200 mm "Płaszczyzna prowadnicy od środka"
+  param start = 1.5 mm in 0..20 mm "Cofnięcie za front"
+  param axis_z = 26 mm in 23..35 mm "Oś prowadnicy pod blatem"
+  param screw_x = 16 mm in 12..40 mm "Wkręty od pionowej ścianki"
+
+  // One leg lies under the desk and the other hangs down; z = 0 is the desk's underside
+  sketch section on xz(-start) { l = polygon([[inner_x, 0], [inner_x + leg, 0], [inner_x + leg, -t], [inner_x + t, -t], [inner_x + t, -leg], [inner_x, -leg]]) }
+  angle = extrude(section, length, down: true)
+  // why: two screws sit near the front, where leaning on the open drawer pulls hardest, and all are close to the hanging leg
+  let wood = [[inner_x + t + screw_x - 4 mm, 15 mm], [inner_x + t + screw_x - 4 mm, 42 mm], [inner_x + t + screw_x - 4 mm, 110 mm], [inner_x + t + screw_x - 4 mm, 200 mm], [inner_x + t + screw_x - 4 mm, 285 mm]]
+  desk_holes = hole(angle.top, at: wood, d: 5.5 mm)
+  // why: Hettich's drawing puts the KA 5632/300 body holes 37, 165 and 261 mm behind the front edge
+  slide_holes = hole(angle.left, at: [[inner_x, 37 mm, -axis_z], [inner_x, 165 mm, -axis_z], [inner_x, 261 mm, -axis_z]], d: 4.5 mm)
+
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame wood_seats = axis(desk_holes, at: angle.bottom.near([inner_x + t + 20 mm, 100 mm, -t]))
+  frame slide_seats = axis(slide_holes, at: angle.left)
+  frame nut_seats = axis(slide_holes, at: angle.right.near([inner_x + t, 100 mm, -30 mm]))
+}

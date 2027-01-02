@@ -1,0 +1,13 @@
+partdown 3
+part "Trzpień ustalający, gałka" {
+  bought
+  material "S235 steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#26282b"
+  designation ""
+  param stroke = 5 mm in 4..6 mm "Wysunięcie trzpienia"
+  // z = 0 is the end of the thread
+  sketch side on xz { half = polygon([[0, stroke], [2.1 mm, stroke], [2.5 mm, stroke - 0.4 mm], [2.5 mm, -22.2 mm], [5 mm, -22.2 mm], [5 mm, -32 mm], [10.5 mm, -32 mm], [10.5 mm, -44 mm], [9.5 mm, -45 mm], [0, -45 mm]]) }
+  body = revolve(side, axis: y)
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame knob_top = place(origin: [0, 0, -32 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

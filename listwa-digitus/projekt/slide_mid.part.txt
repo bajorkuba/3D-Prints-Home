@@ -1,0 +1,14 @@
+partdown 3
+part "Prowadnica, listwa środkowa" {
+  bought
+  material "S235 steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#aeb4ba"
+  designation ""
+  param side_x = 141 mm in 100..200 mm "Bok wózka od środka"
+  param axis_z = 26 mm in 23..35 mm "Oś pod blatem"
+  let o = side_x + 8.4 mm
+  sketch section on xz(-4 mm) { c = polygon([[o, -axis_z - 19.5 mm], [o, -axis_z + 19.5 mm], [o - 5.6 mm, -axis_z + 19.5 mm], [o - 5.6 mm, -axis_z + 18.1 mm], [o - 1.4 mm, -axis_z + 18.1 mm], [o - 1.4 mm, -axis_z - 18.1 mm], [o - 5.6 mm, -axis_z - 18.1 mm], [o - 5.6 mm, -axis_z - 19.5 mm]]) }
+  rail = extrude(section, 290 mm, down: true)
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame track = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

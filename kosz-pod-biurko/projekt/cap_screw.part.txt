@@ -1,0 +1,13 @@
+partdown 3
+part "Śruba M4 z łbem walcowym" {
+  material "1018 steel"
+  color "#aeb2b6"
+  bought
+  designation "ISO 4762 M4 x {length:mm}, łeb walcowy na imbus 3 mm"
+  param length = 10 mm in 8..40 mm "Długość"
+  sketch half on xz { shape = polygon([[0, -length], [2 mm, -length], [2 mm, 0], [3.5 mm, 0], [3.5 mm, 4 mm], [0, 4 mm]]) }
+  body = revolve(half, axis: y)
+  sketch key_plan on xy(4 mm) { key = ngon(6, across: 3 mm) }
+  key = cut(key_plan, depth: 2 mm)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

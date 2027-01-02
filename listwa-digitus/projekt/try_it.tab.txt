@@ -1,12 +1,13 @@
 {
  "title": "Try it",
+ "about": "Wysuń listwę, opuść front i wepnij lampkę",
  "show": "world",
- "format": "4.160",
+ "format": "4.163",
  "physics": 8,
  "result": "simulated",
  "place": {
   "like": "living_room",
-  "wall": "620 mm"
+  "wall": "760 mm"
  },
  "floor": {
   "z": "-725 mm"
@@ -23,8 +24,8 @@
      ],
      "at": [
       0,
-      "-(strip.size - 17 mm) / 2",
-      0
+      "strip.face_y + 17 mm + (strip.size - 17 mm) / 2",
+      "-strip.mid_z"
      ]
     },
     {
@@ -35,8 +36,8 @@
      ],
      "at": [
       0,
-      "-strip.size + 8.5 mm",
-      "1 * (strip.size / 2 - 1.5 mm)"
+      "strip.face_y + 8.5 mm",
+      "-strip.mid_z + strip.size / 2 - 1.5 mm"
      ]
     },
     {
@@ -47,8 +48,8 @@
      ],
      "at": [
       0,
-      "-strip.size + 8.5 mm",
-      "-1 * (strip.size / 2 - 1.5 mm)"
+      "strip.face_y + 8.5 mm",
+      "-strip.mid_z - strip.size / 2 + 1.5 mm"
      ]
     },
     {
@@ -59,8 +60,8 @@
      ],
      "at": [
       "-2 * strip.pitch",
-      "-strip.size + 8.5 mm",
-      0
+      "strip.face_y + 8.5 mm",
+      "-strip.mid_z"
      ]
     },
     {
@@ -71,8 +72,8 @@
      ],
      "at": [
       "-1 * strip.pitch",
-      "-strip.size + 8.5 mm",
-      0
+      "strip.face_y + 8.5 mm",
+      "-strip.mid_z"
      ]
     },
     {
@@ -83,8 +84,8 @@
      ],
      "at": [
       "0 * strip.pitch",
-      "-strip.size + 8.5 mm",
-      0
+      "strip.face_y + 8.5 mm",
+      "-strip.mid_z"
      ]
     },
     {
@@ -95,8 +96,8 @@
      ],
      "at": [
       "1 * strip.pitch",
-      "-strip.size + 8.5 mm",
-      0
+      "strip.face_y + 8.5 mm",
+      "-strip.mid_z"
      ]
     },
     {
@@ -107,8 +108,8 @@
      ],
      "at": [
       "2 * strip.pitch",
-      "-strip.size + 8.5 mm",
-      0
+      "strip.face_y + 8.5 mm",
+      "-strip.mid_z"
      ]
     }
    ]
@@ -117,6 +118,16 @@
  "joints": {
   "pull": {
    "start": 0
+  },
+  "fold": {
+   "start": 0,
+   "friction": "0.07 N·m"
+  },
+  "release_pull": {
+   "start": 0,
+   "spring": "2 N/mm",
+   "rest": "-5 mm",
+   "damping": "0.02 N·s/mm"
   }
  },
  "props": {
@@ -125,14 +136,14 @@
    "material": "oak",
    "at": [
     0,
-    "300 mm",
+    "333 mm",
     "11 mm"
    ],
    "shapes": [
     {
      "box": [
-      "800 mm",
-      "640 mm",
+      "1200 mm",
+      "700 mm",
       "22 mm"
      ],
      "round": "3 mm",
@@ -146,55 +157,81 @@
    "shapes": [
     {
      "box": [
-      "40 mm",
-      "40 mm",
-      "725 mm"
+      "80 mm",
+      "60 mm",
+      "690 mm"
      ],
      "at": [
-      "-370 mm",
-      "10 mm",
-      "-362.5 mm"
+      "-470 mm",
+      "340 mm",
+      "-375 mm"
      ],
-     "color": "#e9e6df"
+     "color": "#d9dadb"
     },
     {
      "box": [
-      "40 mm",
-      "40 mm",
-      "725 mm"
+      "80 mm",
+      "640 mm",
+      "30 mm"
      ],
      "at": [
-      "-370 mm",
-      "590 mm",
-      "-362.5 mm"
+      "-470 mm",
+      "340 mm",
+      "-710 mm"
      ],
-     "color": "#e9e6df"
+     "color": "#d9dadb"
     },
     {
      "box": [
-      "40 mm",
-      "40 mm",
-      "725 mm"
+      "70 mm",
+      "560 mm",
+      "30 mm"
      ],
      "at": [
-      "370 mm",
-      "10 mm",
-      "-362.5 mm"
+      "-470 mm",
+      "340 mm",
+      "-15 mm"
      ],
-     "color": "#e9e6df"
+     "color": "#d9dadb"
     },
     {
      "box": [
-      "40 mm",
-      "40 mm",
-      "725 mm"
+      "80 mm",
+      "60 mm",
+      "690 mm"
      ],
      "at": [
-      "370 mm",
-      "590 mm",
-      "-362.5 mm"
+      "470 mm",
+      "340 mm",
+      "-375 mm"
      ],
-     "color": "#e9e6df"
+     "color": "#d9dadb"
+    },
+    {
+     "box": [
+      "80 mm",
+      "640 mm",
+      "30 mm"
+     ],
+     "at": [
+      "470 mm",
+      "340 mm",
+      "-710 mm"
+     ],
+     "color": "#d9dadb"
+    },
+    {
+     "box": [
+      "70 mm",
+      "560 mm",
+      "30 mm"
+     ],
+     "at": [
+      "470 mm",
+      "340 mm",
+      "-15 mm"
+     ],
+     "color": "#d9dadb"
     }
    ]
   },
@@ -202,8 +239,8 @@
    "material": "steel",
    "mass": "1.6 kg",
    "at": [
-    "250 mm",
-    "130 mm",
+    "330 mm",
+    "200 mm",
     "22 mm"
    ],
    "shapes": [
@@ -295,8 +332,8 @@
   "laptop": {
    "model": "laptop",
    "at": [
-    "-110 mm",
-    "130 mm",
+    "-60 mm",
+    "210 mm",
     "22 mm"
    ],
    "mass": "1.4 kg"
@@ -305,7 +342,7 @@
    "model": "mug",
    "at": [
     "-330 mm",
-    "60 mm",
+    "130 mm",
     "22 mm"
    ]
   },
@@ -315,7 +352,12 @@
    "at": [
     "strip",
     "-1.5 * strip.pitch",
-    "-strip.size",
+    "strip.face_y + 0 mm",
+    "-strip.mid_z + 0 mm"
+   ],
+   "turn": [
+    0,
+    "-45 deg",
     0
    ],
    "shapes": [
@@ -330,7 +372,7 @@
       0
      ],
      "at": [
-      0,
+      "0 mm",
       "7.5 mm",
       0
      ],
@@ -347,7 +389,7 @@
       0
      ],
      "at": [
-      0,
+      "0 mm",
       "-12 mm",
       0
      ],
@@ -400,43 +442,11 @@
       0
      ],
      "at": [
-      0,
+      "0 mm",
       "-28 mm",
       0
      ],
      "color": "#f2f0ea"
-    },
-    {
-     "tube": [
-      [
-       0,
-       "-32 mm",
-       0
-      ],
-      [
-       0,
-       "-46 mm",
-       "-14 mm"
-      ],
-      [
-       0,
-       "-48 mm",
-       "-70 mm"
-      ],
-      [
-       "6 mm",
-       "-20 mm",
-       "-170 mm"
-      ],
-      [
-       "12 mm",
-       "60 mm",
-       "-300 mm"
-      ]
-     ],
-     "d": "7 mm",
-     "color": "#f2f0ea",
-     "ghost": true
     }
    ]
   },
@@ -446,7 +456,12 @@
    "at": [
     "strip",
     "-0.5 * strip.pitch",
-    "-strip.size",
+    "strip.face_y + 0 mm",
+    "-strip.mid_z + 0 mm"
+   ],
+   "turn": [
+    0,
+    "-45 deg",
     0
    ],
    "shapes": [
@@ -461,7 +476,7 @@
       0
      ],
      "at": [
-      0,
+      "0 mm",
       "7.5 mm",
       0
      ],
@@ -478,7 +493,7 @@
       0
      ],
      "at": [
-      0,
+      "0 mm",
       "-12 mm",
       0
      ],
@@ -531,43 +546,11 @@
       0
      ],
      "at": [
-      0,
+      "0 mm",
       "-28 mm",
       0
      ],
      "color": "#3a3d42"
-    },
-    {
-     "tube": [
-      [
-       0,
-       "-32 mm",
-       0
-      ],
-      [
-       0,
-       "-46 mm",
-       "-14 mm"
-      ],
-      [
-       0,
-       "-48 mm",
-       "-70 mm"
-      ],
-      [
-       "6 mm",
-       "-20 mm",
-       "-170 mm"
-      ],
-      [
-       "12 mm",
-       "60 mm",
-       "-300 mm"
-      ]
-     ],
-     "d": "7 mm",
-     "color": "#3a3d42",
-     "ghost": true
     }
    ]
   },
@@ -575,9 +558,14 @@
    "material": "ABS",
    "mass": "45 g",
    "at": [
-    "150 mm",
-    "-20 mm",
+    "210 mm",
+    "20 mm",
     "42 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    0
    ],
    "shapes": [
     {
@@ -591,7 +579,7 @@
       0
      ],
      "at": [
-      0,
+      "0 mm",
       "7.5 mm",
       0
      ],
@@ -608,7 +596,7 @@
       0
      ],
      "at": [
-      0,
+      "0 mm",
       "-12 mm",
       0
      ],
@@ -661,7 +649,7 @@
       0
      ],
      "at": [
-      0,
+      "0 mm",
       "-28 mm",
       0
      ],
@@ -680,9 +668,9 @@
      0
     ],
     [
-     "330 mm",
-     "-84 mm",
-     "26 mm"
+     "400 mm",
+     "-22 mm",
+     "30 mm"
     ],
     [
      "lamp",
@@ -692,32 +680,105 @@
     ]
    ],
    "color": "#d8643c",
-   "d": "7 mm",
-   "length": "850 mm"
+   "d": "6 mm",
+   "length": "1150 mm"
+  },
+  {
+   "path": [
+    [
+     "charger",
+     0,
+     "-33 mm",
+     0
+    ],
+    [
+     "strip",
+     "-1.5 * strip.pitch",
+     "70 mm",
+     "-28 mm"
+    ],
+    [
+     "strip",
+     "-1.5 * strip.pitch",
+     "200 mm",
+     "-32 mm"
+    ],
+    [
+     "-90 mm",
+     "420 mm",
+     "-14 mm"
+    ]
+   ],
+   "color": "#f2f0ea",
+   "d": "5 mm",
+   "length": "800 mm"
+  },
+  {
+   "path": [
+    [
+     "laptop_plug",
+     0,
+     "-33 mm",
+     0
+    ],
+    [
+     "strip",
+     "-0.5 * strip.pitch",
+     "70 mm",
+     "-28 mm"
+    ],
+    [
+     "strip",
+     "-0.5 * strip.pitch",
+     "200 mm",
+     "-32 mm"
+    ],
+    [
+     "-60 mm",
+     "420 mm",
+     "-14 mm"
+    ]
+   ],
+   "color": "#3a3d42",
+   "d": "6 mm",
+   "length": "800 mm"
   },
   {
    "path": [
     [
      "strip",
-     "124 mm",
-     "-14 mm",
-     0
+     "-124 mm",
+     "strip.face_y + strip.size / 2",
+     "-strip.mid_z"
     ],
     [
-     "bumper_r",
-     "125 mm",
-     "rail_r.length + 10 mm",
-     "-28 mm"
+     "strip",
+     "-164 mm",
+     "225 mm",
+     "-63 mm"
     ],
     [
-     "125 mm",
-     "600 mm",
-     "-120 mm"
+     "lead_steel",
+     "-12 mm",
+     "6.5 mm",
+     "-48.5 mm"
+    ],
+    [
+     "lead_steel",
+     "6 mm",
+     "6.5 mm",
+     "-48.5 mm"
+    ],
+    [
+     "anchor_steel",
+     "-6 mm",
+     "6.5 mm",
+     "-60.5 mm"
     ]
    ],
    "color": "#26282b",
-   "d": "8 mm",
-   "length": "760 mm"
+   "d": "9 mm",
+   "length": "730 mm"
   }
  ],
  "grips": {
@@ -775,21 +836,39 @@
     0
    ]
   },
-  "carriage": {
+  "tie": {
    "kind": "edge",
    "at": [
-    "72 mm",
-    "5 mm",
-    "carriage.zmin + 6 mm"
+    "35 mm",
+    "-2 mm",
+    "-87 mm"
    ],
    "from": [
-    0.2,
+    0.1,
     -1,
-    -0.9
+    -0.8
    ],
    "thumb": [
     0,
     -1,
+    0
+   ]
+  },
+  "release": {
+   "kind": "pinch",
+   "at": [
+    0,
+    0,
+    "-8 mm"
+   ],
+   "from": [
+    0,
+    -1,
+    -0.4
+   ],
+   "thumb": [
+    1,
+    0,
     0
    ]
   }
@@ -801,8 +880,8 @@
     "from": [
      "strip",
      0,
-     "-strip.size",
-     0
+     "strip.face_y",
+     "-strip.mid_z"
     ]
    }
   },
@@ -820,22 +899,21 @@
  },
  "camera": {
   "from": [
-   "28 deg",
-   "6 deg"
+   "24 deg",
+   "10 deg"
   ],
   "at": [
-   "30 mm",
-   "-60 mm",
-   "10 mm"
+   "40 mm",
+   "-130 mm",
+   "-20 mm"
   ],
-  "span": "820 mm"
+  "span": "900 mm"
  },
  "scenes": [
   {
-   "title": "Podłącz lampkę",
-   "duration": "9 s",
+   "title": "Wepnij lampkę",
+   "duration": "18 s",
    "expect": [
-    "travel of strip under 10 mm",
     "charger on strip",
     "laptop_plug on strip",
     "lamp_plug on strip"
@@ -847,60 +925,133 @@
    "steps": [
     {
      "t": "0.5 s",
-     "for": "1.3 s",
+     "for": "1.6 s",
      "drive": "pull",
-     "to": "119 mm",
-     "grip": "carriage",
-     "button": "Wysuń listwę"
-    },
-    {
-     "t": "2.4 s",
-     "for": "0.8 s",
-     "drive": "pull",
-     "to": "119 mm",
-     "hand": false,
-     "button": "Wepnij lampkę"
+     "to": "290 mm",
+     "grip": "tie",
+     "button": "Wysuń, aż kliknie"
     },
     {
      "t": "3 s",
-     "for": "1.3 s",
-     "carry": "lamp_plug",
-     "to": [
-      "strip",
-      "0.5 * strip.pitch",
-      "-strip.size - 45 mm",
-      0
-     ],
-     "turn": [
-      0,
-      0,
-      0
-     ]
+     "for": "1.2 s",
+     "drive": "fold",
+     "to": "180 deg",
+     "hand": false,
+     "button": "Opuść front"
     },
     {
-     "t": "4.3 s",
-     "for": "0.7 s",
+     "t": "5 s",
+     "for": "1.4 s",
      "carry": "lamp_plug",
      "to": [
       "strip",
       "0.5 * strip.pitch",
-      "-strip.size - 0.5 mm",
-      "-0.5 mm"
+      "strip.face_y + -210 mm",
+      "-strip.mid_z + 0 mm"
      ],
      "turn": [
       0,
+      "-45 deg",
+      0
+     ],
+     "lift": "30 mm",
+     "button": "Wepnij lampkę"
+    },
+    {
+     "t": "6.4 s",
+     "for": "1.2 s",
+     "carry": "lamp_plug",
+     "to": [
+      "strip",
+      "0.5 * strip.pitch",
+      "strip.face_y + -20 mm",
+      "-strip.mid_z + 0 mm"
+     ],
+     "turn": [
       0,
+      "-45 deg",
       0
      ],
      "lift": 0
     },
     {
-     "t": "6.6 s",
-     "for": "1.5 s",
+     "t": "7.6 s",
+     "for": "0.8 s",
+     "carry": "lamp_plug",
+     "to": [
+      "strip",
+      "0.5 * strip.pitch",
+      "strip.face_y + -0.5 mm",
+      "-strip.mid_z + -0.3 mm"
+     ],
+     "turn": [
+      0,
+      "-45 deg",
+      0
+     ],
+     "lift": 0
+    },
+    {
+     "t": "10.5 s",
+     "for": "1.2 s",
+     "drive": "fold",
+     "to": 0,
+     "hand": false,
+     "hold": "999 s",
+     "button": "Zwolnij i schowaj"
+    },
+    {
+     "t": "12.3 s",
+     "for": "0.5 s",
+     "drive": "release_pull",
+     "to": "5 mm",
+     "grip": "release",
+     "hold": "1 s"
+    },
+    {
+     "t": "13 s",
+     "for": "1.8 s",
      "drive": "pull",
      "to": 0,
-     "grip": "carriage",
-     "button": "Schowaj wszystko"
+     "hand": false
+    }
+   ]
+  },
+  {
+   "title": "Pchnij mocno",
+   "duration": "6 s",
+   "joints": {
+    "pull": {
+     "start": "290 mm"
+    },
+    "fold": {
+     "start": "180 deg"
+    }
+   },
+   "expect": [
+    "travel of strip under 6 mm"
+   ],
+   "inputs": [
+    "42 mm <= strip.pitch <= 50 mm",
+    "43 mm <= strip.size <= 46 mm"
+   ],
+   "steps": [
+    {
+     "t": "1 s",
+     "for": "2 s",
+     "push": [
+      "strip",
+      "1.5 * strip.pitch",
+      "strip.face_y",
+      "-strip.mid_z"
+     ],
+     "force": [
+      0,
+      "100 N",
+      0
+     ],
+     "ramp": "0.6 s",
+     "button": "Pchnij siłą 100 N"
     }
    ]
   }

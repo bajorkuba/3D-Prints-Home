@@ -1,0 +1,19 @@
+partdown 3
+part "Tabliczka z ostrzeżeniem" {
+  material "PETG"
+  color "#fff13f"
+  made by print(walls: 2, infill: 100, layer: 0.2 mm)
+  or made by print(process: "SLS"), material "PA12"
+  param length = 214 mm in 200..230 mm "Długość"
+  param t = 1.4 mm in 1..2 mm "Grubość"
+  // why: it lies on the front bar, in plain sight whenever the drawer is open
+  sketch plan on xy { plate = rect(length, 28 mm, corner: 2 mm) }
+  plate = extrude(plan, t)
+  sketch words on plate.top { one = text("Zamknij szufladę, zanim ruszysz biurkiem", height: 6.4 mm, font: bold, at: [0, 3.4 mm], align: center) }
+  raised = extrude(words, 0.6 mm)
+  sketch words_2 on plate.top { two = text("Tu tylko kable i wtyczki, bez zasilaczy", height: 6.4 mm, font: bold, at: [0, -9.4 mm], align: center) }
+  raised_2 = extrude(words_2, 0.6 mm)
+  color raised.end + raised_2.end "#1729ab"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

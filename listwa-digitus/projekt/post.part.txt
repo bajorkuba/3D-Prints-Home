@@ -1,0 +1,41 @@
+partdown 3
+part "Słupek" {
+  material "S235 steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#9aa0a6"
+  made by saw then drill
+  or made by laser
+  designation "Kątownik stalowy 30 x 30 x 4 mm, odcinek {length:mm}"
+  param rear: count = 0 in 0..1 "0: przód, 1: tył (trzyma listwę)"
+  param leg = 30 mm in 30..40 mm "Szerokość ramienia"
+  param t = 4 mm in 3..4 mm "Grubość"
+  param side_x = 137 mm in 100..200 mm "Ścianka boku od środka"
+  param face_y = 0 mm in 0..200 mm "Lico za frontem"
+  param top_z = 15 mm in 12..25 mm "Wierzch pod blatem"
+  param length = 73 mm in 65..105 mm "Długość"
+  param ear_x = 118.25 mm in 112..122 mm "Otwory listwy od środka"
+  param ear_pitch = 31.75 mm in 20..34 mm "Rozstaw otworów listwy"
+  param mid_z = 63 mm in 50..80 mm "Środek listwy pod blatem"
+  param hinge_x = 121 mm in 110..130 mm "Środek zawiasu"
+  param hinge_z = 77 mm in 65..100 mm "Śruby zawiasu pod blatem"
+  let low_z = top_z + length
+
+  // One leg bolts to the side, and the other faces the user
+  sketch section on xy(-low_z) { l = polygon([[side_x, face_y], [side_x - leg, face_y], [side_x - leg, face_y + t], [side_x - t, face_y + t], [side_x - t, face_y + leg], [side_x, face_y + leg]]) }
+  angle = extrude(section, low_z - top_z)
+  side_holes = hole(angle.right, at: [[side_x, face_y + 9 mm, -26 mm], [side_x, face_y + 24 mm, -26 mm]], d: 4.5 mm)
+  // Front posts carry the hinges, and rear posts the strip's own rack angles
+  let front_at = [[hinge_x - 8 mm, 0, -hinge_z], [hinge_x + 8 mm, 0, -hinge_z]]
+  let rear_at = [[ear_x, face_y, -mid_z + ear_pitch / 2], [ear_x, face_y, -mid_z - ear_pitch / 2]]
+  face_holes = hole(angle.front, at: [front_at, rear_at][rear], d: [3.4 mm, 5.5 mm][rear])
+  // why: in the right front post this is the earth stud, where an electrician can add a bonding wire
+  earth_hole = hole(angle.right, at: [side_x, face_y + 18 mm, -mid_z + 9 mm], d: 5.5 mm)
+
+  // why: these corners hang at knee height
+  knee_corners = fillet(edges(near: [side_x - leg, face_y + t / 2, -low_z]) + edges(near: [side_x - t / 2, face_y + leg, -low_z]), 8 mm)
+
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame side_nuts = axis(side_holes, at: angle.left.near([side_x - t, face_y + 15 mm, -50 mm]))
+  frame face_nuts = axis(face_holes, at: angle.back.near([side_x - 15 mm, face_y + t, -50 mm]))
+  frame earth_out = axis(earth_hole, at: angle.right)
+  frame earth_in = axis(earth_hole, at: angle.left.near([side_x - t, face_y + 15 mm, -50 mm]))
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Poprzeczka przednia" {
+  material "S235 steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#9aa0a6"
+  made by saw then drill
+  or made by laser
+  designation "Płaskownik stalowy 30 x 4 mm, odcinek {length:mm}"
+  param length = 272 mm in 200..380 mm "Długość"
+  param bolt_x = 125 mm in 100..190 mm "Śruby od środka"
+  sketch plan on xy { bar = rect(length, 30 mm) }
+  bar = extrude(plan, 4 mm, down: true)
+  ends = hole(bar.top, at: [[-bolt_x, -8 mm], [-bolt_x, 8 mm], [bolt_x, -8 mm], [bolt_x, 8 mm]], d: 4.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame nuts = axis(ends, at: bar.bottom)
+}

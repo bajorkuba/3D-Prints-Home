@@ -1,0 +1,55 @@
+partdown 3
+part "Front" {
+  material "PETG"
+  color "#4ca98f"
+  // why: it prints lying on its back: the squares come out crisp on top, and no layer can split between the steel corners and a hand
+  made by print(walls: 6, infill: 100, layer: 0.2 mm)
+  or made by print(process: "SLS"), material "PA12"
+  param width = 232 mm in 224..232 mm "Szerokość frontu"
+  param height = 100.5 mm in 90..125 mm "Wysokość frontu"
+  param gap = 3 mm in 2..8 mm "Szczelina pod blatem"
+  param grip = 120 mm in 90..130 mm "Szerokość uchwytu na palce"
+  param square = 5 mm in 4..8 mm "Bok kwadratu na froncie"
+  param pitch = 7 mm in 6..11 mm "Rozstaw kwadratów"
+  param relief = 1 mm in 0.6..1.4 mm "Wysokość kwadratów"
+  let low = -gap - height
+  let side = width / 2
+
+  // why: 15 mm solid, and its ends stay close to the sides of the drawer, so a hand on the corner hardly bends it.
+  // The back of each end slopes at 45 degrees: nothing to hook a finger behind while the drawer closes.
+  sketch slab_plan on xy(low) { slab = polygon([[-side, 6 mm], [side, 6 mm], [side, 11 mm], [side - 10 mm, 21 mm], [-side + 10 mm, 21 mm], [-side, 11 mm]], corner: [1.5 mm, 1.5 mm, 1.5 mm, 2 mm, 2 mm, 1.5 mm]) }
+  slab = extrude(slab_plan, height)
+
+  // Raised squares, centred on the face
+  let mid = low + height / 2
+  // why: leaning sides leave no sharp edges
+  let foot = square + 2 * relief * tan(40 deg)
+  let cols = floor((width - foot - 4 mm) / pitch) + 1
+  let rows = floor((height - foot - 1.5 mm) / pitch) + 1
+  sketch square_plan on xz(-6 mm) { squares = repeat(rect(foot, foot, corner: 1.2 mm), at: grid(center: [0, mid], count: [cols, rows], step: [pitch, pitch])) }
+  squares = extrude(square_plan, relief, draft: 40 deg)
+
+  // why: steel corners are screwed flat to its back, so no thin printed lug carries the load
+  // Holes for brass M4 inserts, pressed in with a soldering iron
+  sketch inserts_plan on xz(-10.5 mm) { inserts = repeat(circle(d: 5.6 mm), at: [[86 mm, -25 mm], [86 mm, -43 mm], [58 mm, -25 mm], [58 mm, -43 mm], [-86 mm, -25 mm], [-86 mm, -43 mm], [-58 mm, -25 mm], [-58 mm, -43 mm], [35 mm, -28 mm], [-35 mm, -28 mm]]) }
+  inserts = cut(inserts_plan, depth: 20 mm)
+  // Finger groove across the back: reach under the front, hook your fingers in and pull
+  sketch groove_plan on yz(-grip / 2) { groove = polygon([[21.1 mm, low + 17 mm], [15 mm, low + 17 mm], [15 mm, low + 29 mm], [21.1 mm, low + 35.1 mm]]) }
+  groove = cut(groove_plan, depth: grip, from: -grip)
+  // why: this is read each time the drawer is open, before the desk moves
+  sketch warn_plan on slab.top { warn = text("Zamknij szufladę, zanim ruszysz biurkiem", height: 6.5 mm, font: bold, at: [0, 10.5 mm], align: center) }
+  warn = cut(warn_plan, depth: 0.6 mm)
+
+  frame zero = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame i0 = place(origin: [86 mm, 21 mm, -25 mm], z: [0, 1, 0])
+  frame i1 = place(origin: [86 mm, 21 mm, -43 mm], z: [0, 1, 0])
+  frame i2 = place(origin: [58 mm, 21 mm, -25 mm], z: [0, 1, 0])
+  frame i3 = place(origin: [58 mm, 21 mm, -43 mm], z: [0, 1, 0])
+  frame i4 = place(origin: [-86 mm, 21 mm, -25 mm], z: [0, 1, 0])
+  frame i5 = place(origin: [-86 mm, 21 mm, -43 mm], z: [0, 1, 0])
+  frame i6 = place(origin: [-58 mm, 21 mm, -25 mm], z: [0, 1, 0])
+  frame i7 = place(origin: [-58 mm, 21 mm, -43 mm], z: [0, 1, 0])
+  frame i8 = place(origin: [35 mm, 21 mm, -28 mm], z: [0, 1, 0])
+  frame i9 = place(origin: [-35 mm, 21 mm, -28 mm], z: [0, 1, 0])
+  frame print_bed = place(origin: [0, 21 mm, mid], z: [0, 1, 0], x: [1, 0, 0])
+}

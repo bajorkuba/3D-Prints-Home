@@ -1,11 +1,11 @@
 partdown 3
-part "Wkręt do drewna 4 mm" {
+part "Wkręt do blatu" {
   bought
-  material "1018 steel"
-  designation "Wkręt do drewna 4 x {length:mm}, łeb płaski od spodu (panhead)"
-  param length = 20 mm in 16..40 mm "Długość"
-  param seat = 7 mm in 4..20 mm "Głębokość pod blatem"
-  sketch side on xz { half = polygon([[0, -3 mm], [3.6 mm, -3 mm], [4 mm, -2.4 mm], [4 mm, 0], [1.9 mm, 0], [1.9 mm, length - 4 mm], [0, length]]) }
+  material "Case-hardened steel" (density: 7850 kg/m3, modulus: 205 GPa, yield: 600 MPa)
+  color "#d4d8dc"
+  designation "Wkręt do płyty wiórowej 5 x {length:mm}, łeb płaski od spodu (panhead)"
+  param length = 20 mm in 16..30 mm "Długość"
+  sketch side on xz { half = polygon([[0, 3.2 mm], [3.6 mm, 3.2 mm], [5 mm, 2 mm], [5 mm, 0], [2.4 mm, 0], [2.4 mm, 4 mm - length], [0, -length]]) }
   body = revolve(side, axis: y)
-  frame under = place(origin: [0, 0, seat], z: [0, 0, -1], x: [1, 0, 0])
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

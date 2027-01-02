@@ -1,28 +1,35 @@
 {
  "title": "Try it",
  "show": "world",
- "format": "4.160",
+ "format": "4.163",
  "physics": 8,
  "result": "simulated",
  "place": "garage",
- "materials": {
-  "Tin": {
-   "like": "aluminum"
-  }
- },
  "floor": {
   "z": "-720 mm"
  },
- "about": "Papier i ścinki do kosza, gorąca cyna do metalowej puszki",
+ "about": "Papier, ścinki i wystudzone resztki do kosza",
  "design": {
   "fixed": true,
   "hollow": [
-   "bin",
-   "cup",
-   "can",
-   "slider",
-   "nose"
-  ]
+   "bin"
+  ],
+  "standIns": {
+   "front": [
+    {
+     "box": [
+      "front.width",
+      "15 mm",
+      "front.height"
+     ],
+     "at": [
+      0,
+      "13.5 mm",
+      "-front.gap - front.height / 2"
+     ]
+    }
+   ]
+  }
  },
  "joints": {
   "pull": {
@@ -31,26 +38,6 @@
   }
  },
  "props": {
-  "desk": {
-   "fixed": true,
-   "material": "oak",
-   "at": [
-    0,
-    "254 mm",
-    "14 mm"
-   ],
-   "shapes": [
-    {
-     "box": [
-      "1200 mm",
-      "700 mm",
-      "28 mm"
-     ],
-     "round": "3 mm",
-     "color": "#c79a63"
-    }
-   ]
-  },
   "legs": {
    "fixed": true,
    "material": "steel",
@@ -68,7 +55,7 @@
      ],
      "at": [
       "-550 mm",
-      "-55 mm",
+      "60 mm",
       "-360 mm"
      ],
      "color": "#3f4a50"
@@ -81,7 +68,7 @@
      ],
      "at": [
       "550 mm",
-      "-55 mm",
+      "60 mm",
       "-360 mm"
      ],
      "color": "#3f4a50"
@@ -94,7 +81,7 @@
      ],
      "at": [
       "-550 mm",
-      "560 mm",
+      "640 mm",
       "-360 mm"
      ],
      "color": "#3f4a50"
@@ -107,7 +94,7 @@
      ],
      "at": [
       "550 mm",
-      "560 mm",
+      "640 mm",
       "-360 mm"
      ],
      "color": "#3f4a50"
@@ -136,7 +123,7 @@
    "friction": 0.8,
    "at": [
     "110 mm",
-    "-30 mm",
+    "55 mm",
     "55 mm"
    ],
    "shapes": [
@@ -169,7 +156,7 @@
    "friction": 0.8,
    "at": [
     "180 mm",
-    "20 mm",
+    "110 mm",
     "50 mm"
    ],
    "shapes": [
@@ -201,7 +188,7 @@
    "mass": "3 g",
    "at": [
     "30 mm",
-    "-50 mm",
+    "45 mm",
     "30 mm"
    ],
    "shapes": [
@@ -240,6 +227,26 @@
      ],
      "d": "3 mm",
      "color": "#e4572e"
+    }
+   ]
+  },
+  "tabletop": {
+   "fixed": true,
+   "material": "oak",
+   "at": [
+    0,
+    "349.5 mm",
+    "14.2 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "1200 mm",
+      "700 mm",
+      "28.8 mm"
+     ],
+     "round": "3 mm",
+     "color": "#c79a63"
     }
    ]
   }
@@ -289,17 +296,17 @@
     0
    ]
   },
-  "nose": {
+  "front": {
    "kind": "hook",
    "at": [
-    "70 mm",
-    "-130 mm",
-    "-12 mm"
+    "40 mm",
+    "17 mm",
+    "-86 mm"
    ],
    "from": [
     0,
-    -1,
-    0
+    -0.7,
+    -0.7
    ],
    "thumb": [
     1,
@@ -311,14 +318,14 @@
  "camera": {
   "from": [
    "30 deg",
-   "24 deg"
+   "26 deg"
   ],
   "at": [
    "20 mm",
-   "-160 mm",
+   "-140 mm",
    "-40 mm"
   ],
-  "span": "760 mm"
+  "span": "800 mm"
  },
  "scenes": [
   {
@@ -331,15 +338,15 @@
     "joint of pull under 3 mm"
    ],
    "inputs": [
-    "bin.depth >= 90 mm"
+    "main.bin_depth >= 60 mm"
    ],
    "steps": [
     {
      "t": "0.6 s",
-     "for": "1.2 s",
+     "for": "1.4 s",
      "drive": "pull",
-     "to": "205 mm",
-     "grip": "nose",
+     "to": "294 mm",
+     "grip": "front",
      "button": "Wysuń kosz"
     },
     {
@@ -383,122 +390,8 @@
      "for": "1.2 s",
      "drive": "pull",
      "to": "1 mm",
-     "grip": "nose",
+     "grip": "front",
      "button": "Zasuń kosz"
-    }
-   ]
-  },
-  {
-   "title": "Gorąca cyna",
-   "duration": "8 s",
-   "expect": [
-    "solder on can",
-    "tail on can"
-   ],
-   "inputs": [
-    "can.can_h >= 30 mm"
-   ],
-   "camera": {
-    "from": [
-     "-28 deg",
-     "38 deg"
-    ],
-    "at": [
-     "-20 mm",
-     "-260 mm",
-     "0 mm"
-    ],
-    "span": "420 mm"
-   },
-   "joints": {
-    "pull": {
-     "start": "204 mm"
-    }
-   },
-   "props": {
-    "paper": {
-     "on": "bin",
-     "at": [
-      "-20 mm",
-      "0 mm",
-      "-93 mm"
-     ]
-    },
-    "note": {
-     "on": "bin",
-     "at": [
-      "40 mm",
-      "10 mm",
-      "-98 mm"
-     ]
-    },
-    "scrap": null,
-    "solder": {
-     "material": "Tin",
-     "mass": "2 g",
-     "at": [
-      "-60 mm",
-      "-70 mm",
-      "31 mm"
-     ],
-     "shapes": [
-      {
-       "ball": [
-        "8 mm",
-        "7 mm",
-        "6 mm"
-       ],
-       "color": "#d5dade",
-       "finish": "metal"
-      }
-     ]
-    },
-    "tail": {
-     "material": "Tin",
-     "mass": "1 g",
-     "at": [
-      "-30 mm",
-      "-60 mm",
-      "30 mm"
-     ],
-     "shapes": [
-      {
-       "box": [
-        "12 mm",
-        "3 mm",
-        "3 mm"
-       ],
-       "round": "1 mm",
-       "color": "#c8ced3",
-       "finish": "metal"
-      }
-     ]
-    }
-   },
-   "steps": [
-    {
-     "t": "0.8 s",
-     "for": "1.3 s",
-     "carry": "solder",
-     "to": [
-      "can",
-      0,
-      0,
-      "34 mm"
-     ],
-     "button": "Wrzuć kroplę cyny"
-    },
-    {
-     "t": "3.4 s",
-     "for": "1.3 s",
-     "carry": "tail",
-     "to": [
-      "can",
-      "5 mm",
-      0,
-      "34 mm"
-     ],
-     "button": "Wrzuć obcięte końcówki"
     }
    ]
   }

@@ -1,7 +1,7 @@
 partdown 3
 part "Listwa blokująca panel" {
   material "PETG"
-  color "#d9793f"
+  color "#e5322d"
   made by print(walls: 4, infill: 100)
   or made by print(process: "SLS"), material "PA12"
   param length = 92 mm in 60..120 mm "Długość listwy"

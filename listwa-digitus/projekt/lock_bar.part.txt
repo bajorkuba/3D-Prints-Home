@@ -1,0 +1,26 @@
+partdown 3
+part "Poprzeczka z blokadą" {
+  material "S235 steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#9aa0a6"
+  made by saw then drill
+  or made by laser
+  designation "Płaskownik stalowy 30 x 4 mm, odcinek {length:mm}"
+  param length = 272 mm in 200..380 mm "Długość"
+  param bolt_x = 125 mm in 100..190 mm "Śruby od środka"
+  param lock_x = 84 mm in 60..95 mm "Blokada od środka"
+  sketch plan on xy { bar = rect(length, 30 mm) }
+  bar = extrude(plan, 4 mm, down: true)
+  ends = hole(bar.top, at: [[-bolt_x, -8 mm], [-bolt_x, 8 mm], [bolt_x, -8 mm], [bolt_x, 8 mm]], d: 4.5 mm)
+  // The steel plunger that locks the open drawer is clamped here between two nuts
+  lock_hole = hole(bar.top, at: [lock_x, 0], d: 10.2 mm)
+  // The steel bracket that holds the lead hangs here
+  clip_holes = hole(bar.top, at: [[-106 mm, -6 mm], [-88 mm, -6 mm]], d: 4.5 mm)
+  // why: nothing that passes this bar may meet a sawn edge
+  rear_round = fillet(edges(bar.back, bar.top) + edges(bar.back, bar.bottom), 1.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame nuts = axis(ends, at: bar.bottom)
+  frame lock_seat = axis(lock_hole, at: bar.top)
+  frame clip_heads = axis(clip_holes, at: bar.top)
+  frame clip_seat = place(origin: [-97 mm, 15 mm, -4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame trim_seat = place(origin: [-9 mm, 15 mm, -2 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

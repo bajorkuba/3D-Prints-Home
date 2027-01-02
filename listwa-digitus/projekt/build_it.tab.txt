@@ -1,26 +1,1380 @@
-{"title": "Build it", "about": "Wydrukuj części i zamontuj je pod blatem", "show": "build", "format": "4.160",
+{
+ "title": "Build it",
+ "about": "Przytnij stal, wydrukuj front i zmontuj wózek",
+ "show": "build",
+ "format": "4.163",
  "buy": [
-  {"name": "Filament {material}, pomarańczowy", "parts": ["carriage.part", "bumper.part"], "note": "Około {parts.mass as mass} plus zapas. Wózek drukuj tylko z PETG: PLA mięknie od ok. 55 °C.", "inputs": ["material = PETG"]},
-  {"name": "Filament {material}, kremowy", "parts": ["rail.part", "keeper.part"], "note": "Około {parts.mass as mass} plus zapas. Szyny drukuj tylko z PETG: PLA pod stałym obciążeniem może się z latami odkształcić.", "inputs": ["material = PETG"]},
-  {"name": "Opaski kablowe, szer. do 4,8 mm, dł. ok. 200 mm", "count": 4, "note": "Dwie do przewodu i dwie zapasowe."}],
- "tools": ["Miarka i ołówek", "Kątownik", "Suwmiarka", "Wkrętarka z bitem do wkrętów", "Wiertło 2,5 mm do drewna", "Klucz imbusowy 2,5 mm", "Obcinaczki"],
- "inputs": ["bumper.rail_length = rail.length", "0.2 mm <= rail.gap <= 0.7 mm", "0.2 mm <= rail.drop <= 0.6 mm", "12 mm <= carriage.window <= 18 mm"],
+  {
+   "name": "Kątownik stalowy 50 × 50 × 5 mm, 1 m",
+   "size": [
+    "1000 mm",
+    "50 mm",
+    "50 mm"
+   ],
+   "color": "#9aa0a6",
+   "holdable": [
+    "60 mm",
+    0
+   ],
+   "kerf": "2 mm",
+   "pieces": [
+    "desk_angle.part",
+    "cable_angle.part"
+   ],
+   "step": {
+    "mark": {
+     "title": "Odmierz kątowniki 50 mm",
+     "note": "Odmierz każdy odcinek od prostego końca i zaznacz go rysikiem.",
+     "do": [
+      "tape_measure",
+      "scriber"
+     ]
+    },
+    "title": "Przytnij kątowniki 50 mm",
+    "note": "Zamocuj pręt w imadle tuż przy linii.\nTnij piłą do metalu, powoli, całą długością brzeszczotu.\nMożesz też zamówić cięcie w hurtowni stali.",
+    "do": {
+     "tool": "hacksaw",
+     "in": "vise"
+    }
+   }
+  },
+  {
+   "name": "Kątownik stalowy 30 × 30 × 4 mm, 1 m",
+   "size": [
+    "1000 mm",
+    "30 mm",
+    "30 mm"
+   ],
+   "color": "#9aa0a6",
+   "holdable": [
+    "40 mm",
+    0
+   ],
+   "kerf": "2 mm",
+   "pieces": [
+    "side.part",
+    "post.part"
+   ],
+   "step": {
+    "mark": {
+     "title": "Odmierz boki i słupki",
+     "note": "Odmierz każdy odcinek od prostego końca i zaznacz go rysikiem.",
+     "do": [
+      "tape_measure",
+      "scriber"
+     ]
+    },
+    "title": "Przytnij boki i słupki",
+    "note": "Zamocuj pręt w imadle tuż przy linii.\nTnij piłą do metalu, powoli, całą długością brzeszczotu.\nMożesz też zamówić cięcie w hurtowni stali.",
+    "do": {
+     "tool": "hacksaw",
+     "in": "vise"
+    }
+   }
+  },
+  {
+   "name": "Płaskownik stalowy 30 × 4 mm, 1 m",
+   "size": [
+    "1000 mm",
+    "30 mm",
+    "4 mm"
+   ],
+   "color": "#9aa0a6",
+   "holdable": [
+    "40 mm",
+    0
+   ],
+   "kerf": "2 mm",
+   "pieces": [
+    "bar.part",
+    "lock_bar.part",
+    "strike.part"
+   ],
+   "step": {
+    "mark": {
+     "title": "Odmierz płaskowniki 30 mm",
+     "note": "Odmierz każdy odcinek od prostego końca i zaznacz go rysikiem.",
+     "do": [
+      "tape_measure",
+      "scriber"
+     ]
+    },
+    "title": "Przytnij płaskowniki 30 mm",
+    "note": "Zamocuj pręt w imadle tuż przy linii.\nTnij piłą do metalu, powoli, całą długością brzeszczotu.\nMożesz też zamówić cięcie w hurtowni stali.",
+    "do": {
+     "tool": "hacksaw",
+     "in": "vise"
+    }
+   }
+  },
+  {
+   "name": "Płaskownik stalowy 40 × 4 mm, 0,5 m",
+   "size": [
+    "500 mm",
+    "40 mm",
+    "4 mm"
+   ],
+   "color": "#9aa0a6",
+   "holdable": [
+    "40 mm",
+    0
+   ],
+   "kerf": "2 mm",
+   "pieces": [
+    "tie.part"
+   ],
+   "step": {
+    "mark": {
+     "title": "Odmierz łącznik frontu",
+     "note": "Odmierz każdy odcinek od prostego końca i zaznacz go rysikiem.",
+     "do": [
+      "tape_measure",
+      "scriber"
+     ]
+    },
+    "title": "Przytnij łącznik frontu",
+    "note": "Zamocuj pręt w imadle tuż przy linii.\nTnij piłą do metalu, powoli, całą długością brzeszczotu.\nMożesz też zamówić cięcie w hurtowni stali.",
+    "do": {
+     "tool": "hacksaw",
+     "in": "vise"
+    }
+   }
+  },
+  {
+   "name": "{material} SUNLU High Speed Matte, pomarańczowy #ed7334",
+   "parts": [
+    "front.part"
+   ],
+   "note": "Około {parts.mass as mass} na obie połówki, plus brim.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} SUNLU High Speed Matte, fioletowy #685bc7",
+   "parts": [
+    "tray.part",
+    "ramp.part"
+   ],
+   "note": "Około {parts.mass as mass}, plus brim.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} SUNLU High Speed Matte, czerwony #bc2726",
+   "parts": [
+    "release.part"
+   ],
+   "note": "Około {parts.mass as mass}.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} SUNLU High Speed Matte, żółty #fff13f",
+   "parts": [
+    "label.part"
+   ],
+   "note": "Około {parts.mass as mass}. Litery w dowolnym ciemnym kolorze, np. niebieskim.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Podkładki zębate M4 (DIN 6797)",
+   "count": 30,
+   "note": "Pod nakrętki ramy. Zęby przebijają się do gołej stali."
+  },
+  {
+   "name": "Podkładki zębate M5 (DIN 6797)",
+   "count": 8,
+   "note": "Pod nakrętki uchwytów listwy i śruby uziemienia."
+  },
+  {
+   "name": "Linka miedziana 4 mm², żółto-zielona, giętka, 20 cm, z oczkami M4 i M5",
+   "count": 1,
+   "note": "Łączy stal frontu z ramą. Zaciska i sprawdza ją elektryk."
+  },
+  {
+   "name": "Cienka taśma dwustronna piankowa",
+   "count": 1,
+   "note": "Do tabliczki."
+  },
+  {
+   "name": "Mufki mosiężne M3 do wtapiania, na otwór 4,1 mm, dł. do 5 mm",
+   "count": 20,
+   "note": "Potrzeba 16, reszta na próbę."
+  },
+  {
+   "name": "Klej epoksydowy dwuskładnikowy",
+   "count": 1,
+   "note": "Do magnesów."
+  },
+  {
+   "name": "Lakier antykorozyjny w sprayu",
+   "count": 1,
+   "note": "Najlepiej jasnoszary. Styków uziemienia nie maluj."
+  }
+ ],
+ "tools": [
+  "Miarka, rysik i punktak",
+  "Kątownik",
+  "Suwmiarka",
+  "Imadło i piła do metalu",
+  "Wiertarka, najlepiej stołowa",
+  "Wiertła do metalu 3,4 / 3,6 / 4,1 / 4,5 / 5,5 / 6 / 10,2 mm",
+  "Pogłębiacz stożkowy 90°",
+  "Pilnik",
+  "Wiertło 3 mm do drewna",
+  "Klucze imbusowe 2 / 2,5 / 3 mm",
+  "Klucze płaskie 5,5 / 7 / 8 / 17 mm",
+  "Śrubokręt",
+  "Lutownica z grotem do mufek",
+  "Okulary ochronne i rękawice"
+ ],
+ "inputs": [
+  "main.face_y = 100 mm",
+  "main.mid_z = 63 mm",
+  "side_r.t = 4 mm",
+  "angle_r.t = 5 mm"
+ ],
  "before": [
-  {"title": "Zmierz listwę przed drukiem", "note": "Producent podaje tylko obrys 254 × 45 × 45 mm. Reszta w modelu to założenia.\nZmierz przekrój profilu, rozstaw gniazd i miejsce wyjścia przewodu.\nProfil ma wejść w otwór o wysokości {carriage.strip_h as length}, a zaczepy przy końcach nie mogą zasłaniać gniazd.\nJeśli coś się nie zgadza, najpierw popraw model.", "do": {"tool": "calipers", "in": "mat", "scrap": ["220 mm", "45 mm", "45 mm", "#b9bec4"], "on": "all"}},
-  {"title": "Sprawdź miejsce pod blatem", "note": "Blat: drewno lub płyta, min. 18 mm.\nSzyny zaczynają się 20 mm za przednią krawędzią, a wsunięte wtyczki chowają się wtedy ok. 8 cm pod blatem. Od niej w głąb potrzebujesz ok. 50 cm wolnego miejsca, bo wózek wsuwa się w szyny od tyłu.\nNa szerokość zostaw ok. 30 cm, bez ramy, szuflad i przewodów."}],
+  {
+   "title": "Zmierz kupioną listwę",
+   "note": "Zrób to przed cięciem i drukiem. Producent podaje tylko 254 × 45 × 45 mm, reszta w modelu to założenia.\nPrzy zakupie sprawdź, czy gniazda mają przesłony. Producent o nich nie pisze.\nZmierz długość profilu, rozstaw gniazd, otwory w jej kątownikach, średnicę przewodu i miejsce jego wyjścia.\nWpisz je w parametry modelu. Jeśli przewód nie wychodzi z końca profilu, popraw model.",
+   "do": {
+    "tool": "calipers",
+    "in": "mat",
+    "scrap": [
+     "220 mm",
+     "45 mm",
+     "45 mm",
+     "#b9bec4"
+    ],
+    "on": "all"
+   }
+  },
+  {
+   "title": "Sprawdź, czy przewód sięgnie do ściany",
+   "note": "Zrób to, zanim przetniesz stal.\nPodnieś biurko najwyżej, jak się da. Przyłóż listwę na jej miejsce i zostaw 72 cm przewodu na pętlę.\nReszta, ok. 1,3 m, ma luźno sięgnąć do uziemionego gniazdka.\nJeśli nie sięga, zatrzymaj się. Nie dokładaj przedłużacza ani drugiej listwy.",
+   "do": {
+    "tool": "tape_measure",
+    "does": "nothing",
+    "scrap": [
+     "1300 mm",
+     "20 mm",
+     "9 mm",
+     "#26282b"
+    ],
+    "on": "all"
+   }
+  },
+  {
+   "title": "Sprawdź miejsce pod blatem",
+   "note": "Blat: drewno lub płyta, min. 18 mm.\nSzerokość: ok. 41 cm wolnego od ramy.\nGłębokość: ok. 42 cm od przedniej krawędzi, a za tym jeszcze 4 cm na łuk przewodu.\nWysokość: 9 cm, a z opuszczonym frontem 17 cm.\nRama biurka i silniki nie mogą wchodzić w to miejsce na żadnej wysokości."
+  }
+ ],
  "making": [
-  {"parts": ["rail.part"], "inputs": ["method = print"], "steps": [{"title": "Wydrukuj szyny na stojąco", "note": "Zostaw je pionowo, przednim końcem na stole: warstwy nie rozrywają się wtedy, gdy ktoś oprze się o wózek.\nDodaj brim 8 mm i zwolnij druk, bo szyny są wysokie i wąskie.\nWypełnienie 100% zostaw tak, jak jest w pliku.", "do": "printer_3d"}]},
-  {"parts": ["carriage.part"], "inputs": [
-   "method = print"], "steps": [
-   {"title": "Wydrukuj wózek na stojąco", "note": "Zostaw go na lewym boku, tak jak leży w pliku: warstwy biegną wtedy wzdłuż obciążenia.\nDodaj brim, bo wydruk jest wysoki.\nPo wydruku oczyść skośne krawędzie, które jeżdżą w szynach.", "do": "printer_3d"}]}],
+  {
+   "parts": [
+    "desk_angle.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Otwory w kątownikach pod blat",
+     "note": "Zrób lewy i prawy jako lustrzane odbicie.\nOtwory na prowadnicę odrysuj z samej prowadnicy, przodem do przodu.\nNapunktuj środki.",
+     "do": {
+      "tool": "ruler",
+      "pen": "scriber",
+      "on": "desk_holes + slide_holes"
+     }
+    },
+    {
+     "title": "Wywierć kątowniki pod blat",
+     "note": "Załóż okulary. Stal przykręć do stołu, nie trzymaj jej w ręce.\nNajpierw 3 mm, potem 5,5 mm do wkrętów i 4,5 mm do prowadnicy.",
+     "do": {
+      "tool": "drill_press",
+      "in": "clamps",
+      "on": "desk_holes + slide_holes"
+     }
+    },
+    {
+     "title": "Usuń zadziory",
+     "note": "Spiłuj wszystkie krawędzie i przeciągnij pogłębiaczem po otworach.\nOstry brzeg przetnie przewód albo skórę.",
+     "do": {
+      "tool": "file",
+      "in": "vise",
+      "on": "outline"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "side.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Zaznacz otwory w bokach",
+     "note": "Zrób lewy i prawy jako lustrzane odbicie.\nOtwory prowadnicy odrysuj z jej wewnętrznej listwy.",
+     "do": {
+      "tool": "ruler",
+      "pen": "scriber",
+      "on": "slide_holes + post_holes + bar_holes + tray_hole"
+     }
+    },
+    {
+     "title": "Wywierć boki",
+     "note": "Wszystkie 4,5 mm, od pilota 3 mm.",
+     "do": {
+      "tool": "drill_press",
+      "in": "clamps",
+      "on": "slide_holes + post_holes.wall + bar_holes + tray_hole"
+     }
+    },
+    {
+     "title": "Pogłęb otwory słupków",
+     "note": "Od zewnątrz, aż łeb M4 schowa się cały.",
+     "do": {
+      "tool": "countersink",
+      "in": "clamps",
+      "on": "post_holes.countersink"
+     }
+    },
+    {
+     "title": "Usuń zadziory",
+     "note": "Spiłuj wszystkie krawędzie i przeciągnij pogłębiaczem po otworach.\nOstry brzeg przetnie przewód albo skórę.",
+     "do": {
+      "tool": "file",
+      "in": "vise",
+      "on": "outline"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "post.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Zaznacz otwory w słupkach",
+     "note": "Dwa przednie i dwa tylne, w parach lustrzanych.\nOtwory w licu tylnych słupków odrysuj z kątowników kupionej listwy.",
+     "do": {
+      "tool": "ruler",
+      "pen": "scriber",
+      "on": "side_holes + face_holes + earth_hole"
+     }
+    },
+    {
+     "title": "Wywierć słupki",
+     "note": "Boczne 4,5 mm. Przednie lico 3,4 mm, tylne lico 5,5 mm.\nOtwór 5,5 mm z boku, na śrubę uziemienia, jest potrzebny tylko w prawym przednim.",
+     "do": {
+      "tool": "drill_press",
+      "in": "clamps",
+      "on": "side_holes + face_holes + earth_hole"
+     }
+    },
+    {
+     "title": "Usuń zadziory",
+     "note": "Spiłuj wszystkie krawędzie i przeciągnij pogłębiaczem po otworach.\nOstry brzeg przetnie przewód albo skórę.",
+     "do": {
+      "tool": "file",
+      "in": "vise",
+      "on": "outline"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cable_angle.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Wywierć wsporniki przewodu",
+     "note": "Jeden dłuższy, 40 mm, idzie pod blat: otwory 5,5 mm.\nDrugi, 30 mm, idzie na wózek: dwa otwory 4,5 mm i jeden 5,5 mm.",
+     "do": {
+      "tool": "drill_press",
+      "in": "clamps",
+      "on": "mounts + clip_hole"
+     }
+    },
+    {
+     "title": "Zaokrąglij ich dolne rogi",
+     "note": "Przewód biegnie tuż obok. Żadna krawędź nie może być ostra.",
+     "do": {
+      "tool": "file",
+      "in": "vise",
+      "on": "outline"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "bar.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Wywierć przednią poprzeczkę",
+     "note": "Skręć ją na chwilę ściskami z bokami i wierć 4,5 mm przez oba naraz.",
+     "do": {
+      "tool": "drill_press",
+      "in": "clamps",
+      "on": "ends"
+     }
+    },
+    {
+     "title": "Usuń zadziory",
+     "note": "Spiłuj wszystkie krawędzie i przeciągnij pogłębiaczem po otworach.\nOstry brzeg przetnie przewód albo skórę.",
+     "do": {
+      "tool": "file",
+      "in": "vise",
+      "on": "outline"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "lock_bar.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Wywierć poprzeczkę z blokadą",
+     "note": "Małe otwory 4,5 mm. Duży otwór 10,2 mm powiększaj stopniowo.",
+     "do": {
+      "tool": "drill_press",
+      "in": "clamps",
+      "on": "ends + lock_hole + clip_holes"
+     }
+    },
+    {
+     "title": "Zaokrąglij tylną krawędź",
+     "note": "Cała długość, góra i dół. Obok przechodzi przewód.",
+     "do": {
+      "tool": "file",
+      "in": "vise",
+      "on": "rear_round"
+     }
+    },
+    {
+     "title": "Usuń zadziory",
+     "note": "Spiłuj wszystkie krawędzie i przeciągnij pogłębiaczem po otworach.\nOstry brzeg przetnie przewód albo skórę.",
+     "do": {
+      "tool": "file",
+      "in": "vise",
+      "on": "outline"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "tie.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Wywierć łącznik frontu",
+     "note": "Otwory 3,4 mm odrysuj z wydrukowanych połówek.\nOtwór uziemienia 4,5 mm.",
+     "do": {
+      "tool": "drill_press",
+      "in": "clamps",
+      "on": "screws.wall + earth_hole.wall"
+     }
+    },
+    {
+     "title": "Pogłęb łącznik",
+     "note": "Łby mają się schować. Otwór uziemienia pogłębiasz z drugiej strony.",
+     "do": {
+      "tool": "countersink",
+      "in": "clamps",
+      "on": "screws.countersink + earth_hole.countersink"
+     }
+    },
+    {
+     "title": "Zaokrąglij krawędź uchwytu",
+     "note": "Za nią ciągną palce.",
+     "do": {
+      "tool": "file",
+      "in": "vise",
+      "on": "grip_round"
+     }
+    },
+    {
+     "title": "Usuń zadziory",
+     "note": "Spiłuj wszystkie krawędzie i przeciągnij pogłębiaczem po otworach.\nOstry brzeg przetnie przewód albo skórę.",
+     "do": {
+      "tool": "file",
+      "in": "vise",
+      "on": "outline"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "strike.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Wywierć zaczep blokady",
+     "note": "Środkowy otwór dokładnie 6 mm: większy da luz, mniejszy nie wpuści trzpienia.\nBoczne 4 mm.",
+     "do": {
+      "tool": "drill_press",
+      "in": "clamps",
+      "on": "pin_hole + screws.wall"
+     }
+    },
+    {
+     "title": "Pogłęb zaczep",
+     "note": "Łby wkrętów mają się schować.",
+     "do": {
+      "tool": "countersink",
+      "in": "clamps",
+      "on": "screws.countersink"
+     }
+    },
+    {
+     "title": "Usuń zadziory",
+     "note": "Spiłuj wszystkie krawędzie i przeciągnij pogłębiaczem po otworach.\nOstry brzeg przetnie przewód albo skórę.",
+     "do": {
+      "tool": "file",
+      "in": "vise",
+      "on": "outline"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "front.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Wysusz filament",
+     "note": "Każdy PETG susz przed drukiem ok. 8 godzin w 65 °C, w suszarce do filamentu. Wilgotny daje kruche połączenia warstw.\nDrukuj prosto z suszarki albo z zamkniętego AMS."
+    },
+    {
+     "title": "Wydrukuj dwie połówki frontu",
+     "note": "Na stojąco, dolną krawędzią na stole, bez podpór, z brimem 6 mm.\nWypełnienie 100% i 4 ścianki zostaw, bo od nich zależy wytrzymałość.\nDruga połówka jest lustrzana.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "label.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Wydrukuj tabliczkę",
+     "note": "Napisem do góry, dyszą 0,4 mm.\nOd wysokości 1,4 mm zmień filament na ciemny, żeby litery było widać.",
+     "do": "printer_3d"
+    }
+   ]
+  }
+ ],
  "steps": [
-  {"title": "Narysuj linie szyn pod blatem", "note": "Najłatwiej pracować na odwróconym, pustym biurku. Od spodu poproś kogoś o przytrzymanie.\nNarysuj linię 20 mm od przedniej krawędzi.\nProstopadle do niej narysuj dwie linie odległe o {rail_r.xmax - rail_l.xmin as length}. To zewnętrzne krawędzie szyn.", "do": {"tool": "square", "scrap": ["600 mm", "500 mm", "18 mm", "plywood"], "along": [[["-250 mm", "-230 mm", "18 mm"], ["250 mm", "-230 mm", "18 mm"]], [["-126 mm", "-230 mm", "18 mm"], ["-126 mm", "90 mm", "18 mm"]], [["126 mm", "-230 mm", "18 mm"], ["126 mm", "90 mm", "18 mm"]]]}},
-  {"title": "Przykręć prawą szynę", "note": "Koniec z szerokim ogranicznikiem skieruj do siebie, a rowek do środka.\nZaznacz otwory. Nawierć blat wiertłem 2,5 mm na głębokość 11 mm; głębokość oznacz taśmą na wiertle.\nW grubą ściankę przy rowku wkręć {long_r.count} wkrętów 4 × 30 mm, a w cienki pas od środka {wood_r.count} wkręty 4 × 20 mm.\nNiski moment, tylko do oparcia łba. Zamienione lub dłuższe wkręty mogą przebić blat.", "inputs": ["rail.screw_d >= 4.2 mm"], "moves": [{"on": "rail_r", "up": "-z"}, {"add": "long_r", "on": "rail_r", "from": "-z", "by": "screw", "with": "cordless"}, {"add": "wood_r", "on": "rail_r", "from": "-z", "by": "screw", "with": "cordless"}]},
-  {"title": "Przykręć lewą szynę", "note": "Przyłóż ją do drugiej linii, równo z prawą z przodu.\nNawierć otwory tak samo.\nWkręć te same wkręty co po prawej, ale jeszcze ich nie dociągaj.", "moves": [{"add": "rail_l", "on": "rail_r", "from": "-z"}, {"add": "long_l", "on": "rail_l", "from": "-z", "by": "screw", "with": "cordless"}, {"add": "wood_l", "on": "rail_l", "from": "-z", "by": "screw", "with": "cordless"}]},
-  {"title": "Wsuń wózek od tyłu", "note": "Wsuń pusty wózek w oba rowki od tylnego końca szyn.\nPrzesuń go kilka razy do ogranicznika i z powrotem, aż lewa szyna ustawi się równolegle.\nDociągnij jej wkręty i sprawdź ruch jeszcze raz.\nGdy ociera, lekko przeszlifuj skosy wózka.", "moves": [{"add": "carriage", "on": "rail_r", "from": "+y"}]},
-  {"title": "Przykręć tylne odbojniki", "note": "Dosuń je do końców szyn, szczelinami na opaski na zewnątrz.\nNawierć i wkręć po dwa wkręty 4 × 20 mm.\nBez odbojników wózek może wypaść tyłem, więc nie pomijaj tego kroku.", "moves": [{"add": ["bumper_r", "bumper_l"], "on": "rail_r", "from": "-z"}, {"add": "wood_stop_r", "on": "bumper_r", "from": "-z", "by": "screw", "with": "cordless"}, {"add": "wood_stop_l", "on": "bumper_l", "from": "-z", "by": "screw", "with": "cordless"}]},
-  {"title": "Wsuń nakrętki w rowki wózka", "note": "Ustaw biurko normalnie i wysuń wózek do oporu.\nZ każdego boku wsuń po jednej nakrętce M4 w górny i dolny rowek, ok. 6 mm od krawędzi.", "moves": [{"up": "+z", "add": "nuts_r", "on": "carriage", "from": "+x"}, {"add": "nuts_l", "on": "carriage", "from": "-x"}]},
-  {"title": "Włóż listwę od przodu", "note": "Listwa musi być odłączona od prądu.\nPrzełóż przewód do tyłu przez wycięcie po prawej stronie wózka.\nWsuń listwę do oporu, gniazdami do siebie. Nie rozkręcaj jej i nie wierć w obudowie.", "moves": [{"add": "strip", "on": "carriage", "from": "-y"}]},
-  {"title": "Zablokuj listwę zaczepami", "note": "Przyłóż zaczepy obok skrajnych gniazd i traf śrubami M4 × 16 w nakrętki.\nDokręcaj je kluczem na zmianę, do wyczuwalnego oporu.\nSzarp listwę ręką: nie powinna się ruszać.", "moves": [{"add": ["keeper_r", "keeper_l"], "on": "strip", "from": "-y"}, {"add": "bolts_r", "on": "keeper_r", "from": "-y", "by": "screw", "with": "hex_key"}, {"add": "bolts_l", "on": "keeper_l", "from": "-y", "by": "screw", "with": "hex_key"}]},
-  {"title": "Przypnij przewód z pętlą", "note": "Pierwszą opaską przypnij przewód do skośnej ścianki wózka.\nZostaw za nią ok. 32 cm luźnej pętli, żeby nie zwisała na kolana, i drugą opaską przypnij przewód do prawego odbojnika.\nZaciskaj tak, by nie zgniatać izolacji. Obetnij końcówki opasek.\nŁuki o promieniu co najmniej 4 cm.", "wires": [{"color": "#26282b", "d": "8 mm", "ends": ["attached", "attached"], "from": ["strip", "124 mm", "-14 mm", 0], "via": [["carriage", "91 mm", "73 mm", "-95 mm"]], "to": ["bumper_r", "116 mm", "260 mm", "-30 mm"]}]},
-  {"title": "Sprawdź ruch i podłącz listwę", "note": "Bez prądu wysuń i wsuń wózek 10 razy. Pętla nie może się napinać, ocierać o wkręty ani wchodzić w szyny.\nWepnij i wyjmij wtyczkę w skrajnym gnieździe.\nDopiero wtedy podłącz listwę wprost do gniazda w ścianie, nie do przedłużacza. Razem najwyżej 16 A. Nie podłączaj tu grzejników ani innych urządzeń dużej mocy.\nPrzy wpinaniu przytrzymaj wózek i dociśnij wtyczkę do końca. Szerokie ładowarki, których zaczep nie pozwala docisnąć, wyjmij.\nNie opieraj się na wysuniętym wózku i nie kładź na nim ani obok gorącej lutownicy.\nPrzewód z uszkodzoną izolacją: odłącz listwę i jej nie używaj.", "do": {"tool": "hand", "on": "carriage"}}]}
+  {
+   "title": "Pomaluj stal, ale zostaw gołe styki",
+   "note": "Listwa jest uziemiona przez swój profil, a rama tylko przez styk z nią.\nZaklej taśmą przed malowaniem: miejsca pod uchwytami listwy, styki słupków z bokami, boków z poprzeczkami i wokół otworów na śruby.\nPo malowaniu sprawdź, że w tych miejscach jest czysta, goła stal.\nPod każdą nakrętkę ramy daj podkładkę zębatą.",
+   "show": [
+    "side_r"
+   ]
+  },
+  {
+   "title": "Wtop mufki we fronty",
+   "note": "Przećwicz jedną mufkę na próbnym wydruku.\nGrot ok. 240 °C, lekki nacisk, mufka równo z powierzchnią.\nW każdej połówce jest 8 mufek.\nWywietrz pokój i nie dotykaj grotu ani gorącej mufki.",
+   "do": {
+    "tool": "soldering_iron",
+    "does": "nothing",
+    "on": "front_r.inserts + front_r.hinge_inserts"
+   },
+   "moves": [
+    {
+     "on": "front_r",
+     "up": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Wklej magnesy w oba fronty",
+   "note": "Magnes 12 × 3 mm ma się schować w gnieździe.\nBiegun jest obojętny, bo trzyma się stali.\nPołknięte magnesy są groźne: trzymaj je z dala od dzieci.",
+   "moves": [
+    {
+     "add": "magnet_r",
+     "on": "front_r",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "magnet_l",
+     "on": "front_l",
+     "from": "-y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Połącz połówki frontu stalą",
+   "note": "Ułóż połówki kwadratami w dół na równym stole, z 1 mm szczeliny.\nNajpierw włóż od spodu płaskownika śrubę uziemienia M4 × 12. Potem nie da się już jej dołożyć.\nPrzykręć płaskownik: {s_tie.count} śrub M3 × 8, lekko, bo mufkę łatwo obrócić.\nDolna krawędź stali to uchwyt: zaokrąglij ją pilnikiem.",
+   "moves": [
+    {
+     "add": "front_l",
+     "on": "front_r",
+     "from": "-x"
+    },
+    {
+     "add": "s_earth_front",
+     "on": "tie",
+     "from": "+y"
+    },
+    {
+     "add": "n_earth_front",
+     "on": "s_earth_front",
+     "from": "-y",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "tie",
+     "on": "front_r",
+     "from": "-y"
+    },
+    {
+     "add": "s_tie",
+     "on": "tie",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Zepnij boki dwiema poprzeczkami",
+   "note": "Obie poprzeczki idą pod górne ramiona boków.\nPoprzeczka z dużym otworem 10,2 mm idzie z tyłu, otworem na prawo.\nZmierz obie przekątne. Mają być równe, zanim dokręcisz śruby M4 × 16.",
+   "moves": [
+    {
+     "on": "side_r",
+     "up": "+z"
+    },
+    {
+     "add": "front_bar",
+     "on": "side_r",
+     "from": "-z"
+    },
+    {
+     "add": "lock_bar",
+     "on": "side_r",
+     "from": "-z"
+    },
+    {
+     "add": "side_l",
+     "on": "front_bar",
+     "from": "+z"
+    },
+    {
+     "add": "s_bar_r",
+     "on": "side_r",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "s_bar_l",
+     "on": "side_l",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "n_bar_f",
+      "n_bar_b"
+     ],
+     "on": "s_bar_r",
+     "from": "-z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Przykręć słupki do boków",
+   "note": "Dłuższe słupki, z otworami 5,5 mm w licu, idą z tyłu. Krótsze z przodu.\nŚruby M4 × 16 z łbem stożkowym od zewnątrz, nakrętki od środka.\nŁby muszą się schować w stali, bo leży na nich prowadnica.",
+   "moves": [
+    {
+     "add": [
+      "post_fr",
+      "post_br"
+     ],
+     "on": "side_r",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "post_fl",
+      "post_bl"
+     ],
+     "on": "side_l",
+     "from": "-z"
+    },
+    {
+     "add": "s_post_r",
+     "on": "side_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "s_post_l",
+     "on": "side_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "n_post_fr",
+      "n_post_br"
+     ],
+     "on": "s_post_r",
+     "from": "-x",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": [
+      "n_post_fl",
+      "n_post_bl"
+     ],
+     "on": "s_post_l",
+     "from": "+x",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Załóż wąskie listwy prowadnic",
+   "note": "Wysuń prowadnice i zwolnij zaczepy, żeby wyjąć z nich wewnętrzne listwy.\nPrzyłóż je 2 mm za przodem boków i przykręć M4 × 12.\nObie muszą stać równo.",
+   "moves": [
+    {
+     "add": "run_r",
+     "on": "side_r",
+     "from": "+x"
+    },
+    {
+     "add": "run_l",
+     "on": "side_l",
+     "from": "-x"
+    },
+    {
+     "add": "s_run_r",
+     "on": "run_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "s_run_l",
+     "on": "run_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "n_run_r",
+     "on": "s_run_r",
+     "from": "-x",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "n_run_l",
+     "on": "s_run_l",
+     "from": "+x",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Przykręć listwę za jej uchwyty",
+   "note": "Listwa musi być odłączona od prądu. Nie rozkręcaj jej i nie wierć w niej.\nWłóż ją od dołu, gniazdami do siebie, przewodem w lewo. Jeśli przewód wychodzi z prawej, obróć listwę o 180°.\nCztery śruby M5 × 25, goła stal do gołej stali, podkładki zębate pod nakrętki.\nSprawdź, czy nic nie zasłania skrajnych gniazd.",
+   "moves": [
+    {
+     "add": "strip",
+     "on": "post_br",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "s_ear_top",
+      "s_ear_low"
+     ],
+     "on": "strip",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "n_ear_r",
+      "n_ear_l"
+     ],
+     "on": "s_ear_top",
+     "from": "+y",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Osadź trzpień blokady",
+   "note": "Nakręć na gwint jedną nakrętkę M10 × 1, włóż go od dołu i dołóż drugą od góry.\nGwint ma wystawać {lock.above as length} nad poprzeczkę.\nPociągnij gałkę: trzpień ma się cofnąć cały i sam wrócić.",
+   "moves": [
+    {
+     "add": "lock_nuts[1]",
+     "on": "lock",
+     "from": "+z"
+    },
+    {
+     "add": "pin",
+     "on": "lock",
+     "from": "-z"
+    },
+    {
+     "add": "lock",
+     "on": "lock_bar",
+     "from": "-z"
+    },
+    {
+     "add": "lock_nuts[0]",
+     "on": "lock",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Nasuń czerwony uchwyt",
+   "note": "Nasuń go od przodu na gałkę.\nJeśli spada, daj kroplę kleju na gałkę, nigdy na trzpień.",
+   "moves": [
+    {
+     "add": "release",
+     "on": "pin",
+     "from": "-z",
+     "slide": [
+      0,
+      "-36 mm",
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Zawieś fioletowe koryto",
+   "note": "Podnieś je od dołu, trochę z tyłu, i nasuń do przodu. Dno ma leżeć na dwóch dolnych śrubach listwy.\nNa górne śruby załóż osobne nakrętki M5, ledwo dokręcone.\nPrzez kolumny przechodzą śruby M4 × 80, a pod dnem są szerokie podkładki i nakrętki. Plastik ma być ściśnięty, nie rozciągany.\nTu leżą tylko kable. Zasilacze grzeją się, a PETG mięknie, więc trzymaj je poza korytem.",
+   "moves": [
+    {
+     "add": "tray",
+     "on": "strip",
+     "from": "-z",
+     "slide": [
+      0,
+      "17 mm",
+      0
+     ]
+    },
+    {
+     "add": "n_lug_r",
+     "on": "tray",
+     "from": "+z",
+     "slide": [
+      "-32 mm",
+      "10 mm",
+      0
+     ],
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "n_lug_l",
+     "on": "tray",
+     "from": "+z",
+     "slide": [
+      "32 mm",
+      "10 mm",
+      0
+     ],
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "s_tray",
+     "on": "side_r",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "wide_washers",
+     "on": "tray",
+     "from": "-z"
+    },
+    {
+     "add": "n_tray",
+     "on": "wide_washers",
+     "from": "-z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Przykręć wspornik przewodu i osłonę",
+   "note": "Wspornik idzie pod tylną poprzeczkę, po lewej, dwie śruby M4 × 16.\nWciśnij gumowy profil na tylną krawędź poprzeczki.\nPrzejedź palcem po wszystkich krawędziach obok. Nic nie może drapać.",
+   "moves": [
+    {
+     "add": "lead_steel",
+     "on": "lock_bar",
+     "from": "+y"
+    },
+    {
+     "add": "s_steel",
+     "on": "lock_bar",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "n_steel",
+     "on": "lead_steel",
+     "from": "-z",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "trim",
+     "on": "lock_bar",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Złap przewód na wózku",
+   "note": "Poprowadź przewód szerokim łukiem na zewnątrz lewego słupka, pod prowadnicą, do tylnego wspornika.\nKażdy łuk ma mieć promień co najmniej 4 cm. Przewód nie może dotykać stali.\nMiejsce wspornika ustal dopiero na kupionej listwie, bo wyjście przewodu w modelu to założenie.\nGuma ma trzymać przewód, ale go nie zgniatać.",
+   "moves": [
+    {
+     "add": "lead_clip",
+     "on": "lead_steel",
+     "from": "+y"
+    },
+    {
+     "add": "n_clip[0]",
+     "on": "lead_steel",
+     "from": "-z"
+    },
+    {
+     "add": "s_clip[0]",
+     "on": "lead_clip",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Przykręć zawiasy i front",
+   "note": "Stałe skrzydła idą na przednie słupki, śruby M3 × 10.\nDrugie skrzydła przykręć do frontu, śruby M3 × 6.\nFront ma się trzymać na magnesach, a po pociągnięciu za górę opadać do samego dołu.",
+   "moves": [
+    {
+     "add": "leaf_ra",
+     "on": "post_fr",
+     "from": "-y"
+    },
+    {
+     "add": "leaf_la",
+     "on": "post_fl",
+     "from": "-y"
+    },
+    {
+     "add": "s_hinge_r",
+     "on": "leaf_ra",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "s_hinge_l",
+     "on": "leaf_la",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "n_hinge_r",
+     "on": "s_hinge_r",
+     "from": "+y",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "n_hinge_l",
+     "on": "s_hinge_l",
+     "from": "+y",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "leaf_rb",
+     "on": "leaf_ra",
+     "from": "-z"
+    },
+    {
+     "add": "leaf_lb",
+     "on": "leaf_la",
+     "from": "-z"
+    },
+    {
+     "add": "front_r",
+     "on": "leaf_rb",
+     "from": "-z"
+    },
+    {
+     "add": "s_leaf_r",
+     "on": "leaf_rb",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "s_leaf_l",
+     "on": "leaf_lb",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Skręć prowadnice z kątownikami",
+   "note": "Przesuń środkową listwę, żeby odsłonić otwory.\nPrzykręć zewnętrzną listwę do pionowego ramienia, śrubami M4 × 12.\nPrzody mają być równo. Powstaje lewa i prawa sztuka.",
+   "moves": [
+    {
+     "add": "body_r",
+     "on": "angle_r",
+     "from": "-x"
+    },
+    {
+     "add": "body_l2",
+     "on": "angle_l",
+     "from": "+x"
+    },
+    {
+     "add": "s_body_r",
+     "on": "body_r",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "s_body_l",
+     "on": "body_l2",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "n_body_r",
+     "on": "s_body_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "n_body_l",
+     "on": "s_body_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "mid_r",
+     "on": "body_r",
+     "from": "-y"
+    },
+    {
+     "add": "mid_l",
+     "on": "body_l2",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Wkręć kątowniki w blat",
+   "note": "Blat: drewno lub płyta, co najmniej 18 mm. Pracuj we dwoje.\nKątowniki równolegle, {2 * angle_r.inner_x as length} między pionowymi ramionami. Sprawdź to wózkiem.\nOtwory 3 mm na głębokość 12 mm, oznacz ją taśmą na wiertle.\nPo {wood_r.count} wkrętów 5 × 20 mm na stronę. Dłuższe mogą przebić blat.\nWkręcaj ręcznie, żeby nie zerwać gwintu w płycie.",
+   "moves": [
+    {
+     "add": "angle_l",
+     "on": "angle_r",
+     "from": "-z"
+    },
+    {
+     "add": "wood_r",
+     "on": "angle_r",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "wood_l",
+     "on": "angle_l",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Przykręć zaczep blokady",
+   "note": "Włóż wózek na próbę i wysuń go, zostawiając 1 cm do oporu.\nOdbij trzpień na blacie, potem wyjmij wózek.\nOtwór 6 mm zaczepu ma wypaść dokładnie na śladzie.\nDwa wkręty 3,5 × 16. Fioletowy najazd idzie tuż za zaczepem, grubym końcem do niego.",
+   "moves": [
+    {
+     "add": "strike",
+     "on": "angle_r",
+     "from": "-z"
+    },
+    {
+     "add": "strike_screws",
+     "on": "strike",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "ramp",
+     "on": "strike",
+     "from": "-z"
+    },
+    {
+     "add": "ramp_screws",
+     "on": "ramp",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Włóż wózek w prowadnice",
+   "note": "Wsuń obie wewnętrzne listwy równo i prosto, aż zaskoczą.\nPchnij do końca, potem wysuń. Trzpień ma wskoczyć z kliknięciem.\nŻeby go zwolnić, sięgnij od spodu za koryto i pociągnij czerwony kapturek w dół.\nJeśli chodzi ciężko, poluzuj wkręty lewego kątownika i ustaw go równolegle.",
+   "moves": [
+    {
+     "add": "run_r",
+     "on": "mid_r",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Złap przewód pod blatem",
+   "note": "Wspornik przykręć 5 cm za wsuniętym wózkiem, dwa wkręty 5 × 20.\nMiędzy obejmą wózka a obejmą pod blatem zostaw ok. 42 cm przewodu.\nPrzy wsuwaniu pętla kładzie się w korycie. Ma mieć promień co najmniej 4 cm i nie dotykać stali.\nDo ściany zostaje ok. 1,3 m.",
+   "moves": [
+    {
+     "add": "anchor_steel",
+     "on": "ramp",
+     "from": "-z"
+    },
+    {
+     "add": "anchor_screws",
+     "on": "anchor_steel",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "anchor",
+     "on": "anchor_steel",
+     "from": "-x"
+    },
+    {
+     "add": "s_clip[1]",
+     "on": "anchor",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "n_clip[1]",
+     "on": "s_clip[1]",
+     "from": "+x",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ],
+   "wires": [
+    {
+     "color": "#26282b",
+     "d": "9 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "strip",
+      "-124 mm",
+      "122.5 mm",
+      "-63 mm"
+     ],
+     "via": [
+      [
+       "strip",
+       "-164 mm",
+       "165 mm",
+       "-63.5 mm"
+      ],
+      [
+       "strip",
+       "-164 mm",
+       "290 mm",
+       "-63.5 mm"
+      ],
+      [
+       "lead_clip",
+       "17.5 mm",
+       "8 mm",
+       "6.5 mm"
+      ]
+     ],
+     "to": [
+      "anchor",
+      "17.5 mm",
+      "-8 mm",
+      "6.5 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Naklej tabliczkę z ostrzeżeniem",
+   "note": "Na przednią poprzeczkę, napisem do siebie, taśmą dwustronną.\nMa być widoczna zawsze, gdy szuflada jest otwarta.",
+   "moves": [
+    {
+     "add": "label",
+     "on": "front_bar",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Oddaj uziemienie elektrykowi",
+   "note": "Zanim cokolwiek podłączysz, elektryk łączy żółto-zieloną linką śrubę na słupku ze śrubą na froncie.\nMierzy ciągłość od styku ochronnego wtyczki do wszystkich słupków, obu poprzeczek i stali frontu.\nJeśli wynik jest zły, dodaje przewód ochronny do śruby na słupku. Listwy nikt nie otwiera ani nie wierci.\nSprawdza też, że gniazdko w ścianie ma uziemienie i wyłącznik różnicowoprądowy 30 mA.",
+   "moves": [
+    {
+     "add": "s_earth",
+     "on": "post_fr",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "n_earth",
+     "on": "s_earth",
+     "from": "-x",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ],
+   "wires": [
+    {
+     "color": "#7fae3a",
+     "d": "4 mm",
+     "ends": [
+      "screw",
+      "screw"
+     ],
+     "from": [
+      "s_earth",
+      0,
+      0,
+      "-12 mm"
+     ],
+     "to": [
+      "s_earth_front",
+      0,
+      0,
+      "-11 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Wypróbuj wydruki ręką",
+   "note": "Wtyczka listwy jest poza gniazdkiem. Przytrzymaj blat.\nPociągnij front za stalową krawędź z siłą ok. 10 kg, 10 razy. Pomoże waga bagażowa.\nPociągnij też lekko za każdy róg i naciśnij koryto dłonią.\nJeśli coś trzeszczy, bieleje albo pęka, wydrukuj to od nowa z suchego filamentu.",
+   "show": [
+    "front_r"
+   ]
+  },
+  {
+   "title": "Sprawdź ruch bez prądu",
+   "note": "Wysuń i wsuń wózek 20 razy z wpiętymi wtyczkami. Nic nie może ocierać ani się naprężać.\nRaz podnieś i opuść biurko z wysuniętą szufladą: stań z boku, a pod blatem nie ma krzesła, nóg ani nikogo innego.\nZablokuj wózek i pchnij wtyczkę w skrajne gniazdo. Wózek ma stać.\nDokręć wszystko po tygodniu, a potem co pół roku.",
+   "show": [
+    "front_r"
+   ]
+  },
+  {
+   "title": "Ustaw dolną granicę biurka",
+   "note": "Wsunięta szuflada sięga 9 cm pod blat, a otwarta z opuszczonym frontem 17 cm.\nUsiądź, zmierz wysokość ud i ustaw w sterowniku biurka taką dolną granicę, żeby wsunięta szuflada ich nie dotykała.\nZawsze zamknij szufladę, zanim ruszysz biurkiem. Inaczej może przygnieść nogi.",
+   "show": [
+    "label"
+   ]
+  },
+  {
+   "title": "Podłącz do gniazdka w ścianie",
+   "note": "Prąd może zabić: wtyczkę włóż wprost do gniazdka z uziemieniem, nigdy do innej listwy.\nRazem najwyżej 16 A, czyli ok. 3600 W. Nie podłączaj tu grzejnika ani czajnika.\nNie opieraj się na wysuniętym wózku.\nJeśli listwa nie ma przesłon w gniazdach, przy dzieciach trzymaj szufladę zamkniętą.\nPo zalaniu albo przy uszkodzonym przewodzie wyłącz bezpiecznik i nie używaj listwy.",
+   "show": [
+    "strip"
+   ]
+  }
+ ],
+ "flexible": [
+  "pin"
+ ]
+}
