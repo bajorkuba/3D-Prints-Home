@@ -1,7 +1,7 @@
 partdown 3
 part "Front" {
   material "PETG"
-  color "#4ca98f"
+  color "#f08fb4"
   // why: it prints lying on its back: the squares come out crisp on top, and no layer can split between the steel corners and a hand
   made by print(walls: 6, infill: 100, layer: 0.2 mm)
   or made by print(process: "SLS"), material "PA12"

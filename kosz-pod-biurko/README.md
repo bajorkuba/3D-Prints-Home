@@ -28,11 +28,13 @@ Kosz ok. 2,8 l na worek, na kupnych stalowych prowadnicach (wysuw ok. 30 cm). Na
 
 Wysuszony PETG, bez podpór, dysza 0,6 mm. Ścianki, wypełnienie i warstwa są w plikach 3MF.
 
-| Plik w `druk/` | Warstwa | Kolor (SUNLU) | Ok. |
+| Plik w `druk/` | Warstwa | Kolor na próbę | Ok. |
 |---|---|---|---|
-| `1-mietowy-front` | 0,2 | Mint Green | 433 g |
-| `2-mietowy-kosz` | 0,3 | Mint Green | 220 g |
-| `3-niebieski`: belka tylna, listwa z napisem, 2 osłony | 0,2 i 0,3 | Klein Blue | 249 g |
+| `1-rozowy-front` | 0,2 | różowy | 433 g |
+| `2-zolty-kosz` | 0,3 | żółty | 220 g |
+| `3-niebieski`: belka tylna, listwa z napisem, 2 osłony | 0,2 i 0,3 | ciemnoniebieski | 249 g |
+
+Części z plików 2 i 3 prawie nie widać, gdy szuflada jest zamknięta. Przy zmianie kolorów wystarczy wydrukować nowy front i 2 osłony; do frontu potrzeba wtedy 10 nowych wkładek M4.
 
 Ścianek i wypełnienia nie zmniejszaj, bo od nich zależy wytrzymałość.
 

@@ -1,7 +1,7 @@
 partdown 3
 part "Kosz" {
   material "PETG"
-  color "#4ca98f"
+  color "#f5c62c"
   // why: three lines of a 0.6 nozzle give this wall
   made by print(walls: 3, infill: 15, layer: 0.3 mm)
   or made by print(process: "SLS"), material "PA12"
